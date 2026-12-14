@@ -37,7 +37,7 @@ const fileName = (code: Lang) => `${basics.name.replaceAll(' ', '-')}-CV-${code.
   </p>
   <p class="stacks">
     <span class="visually-hidden">{t(lang, 'home.stacks')}: </span>
-    {basics.stacks.slice(0, 2).join(' · ')}<br />{basics.stacks.slice(2).join(' · ')}
+    {basics.stacks.slice(0, 2).join(' · ')}<br /><span class="join" aria-hidden="true"> · </span>{basics.stacks.slice(2).join(' · ')}
   </p>
 </div>
 
@@ -92,6 +92,9 @@ const fileName = (code: Lang) => `${basics.name.replaceAll(' ', '-')}-CV-${code.
     transform: rotate(-3deg);
     transform-origin: right top;
   }
+  .stacks .join {
+    display: none;
+  }
   @media (max-width: 1180px) {
     .stacks {
       position: static;
@@ -103,7 +106,24 @@ const fileName = (code: Lang) => `${basics.name.replaceAll(' ', '-')}-CV-${code.
       transform-origin: left center;
     }
   }
+  /* Phones: a tighter top, so at least half of the vertical diagram shows in the first viewport. */
   @media (max-width: 560px) {
+    .intro-block {
+      gap: 1rem;
+      padding-top: 0.5rem;
+    }
+    .intro {
+      font-size: 1.125rem;
+    }
+    .stacks {
+      font-size: 1.0625rem;
+    }
+    .stacks br {
+      display: none;
+    }
+    .stacks .join {
+      display: inline;
+    }
     .links {
       margin-left: 0;
     }

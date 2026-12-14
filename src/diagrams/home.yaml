@@ -27,8 +27,9 @@ nodes:
     wide: { x: 529, y: 390, w: 240, h: 70 }
     narrow: { x: 200, y: 566, w: 152, h: 76 }
 edges:
-  # On a phone the notes sit in the gap on the left, so this arrow runs down the right-hand lane.
-  - { from: screens, to: apis, narrow: { along: 278 } }
+  # On a phone the notes sit in the gap on the left, so this arrow runs down the right-hand lane,
+  # with the TEF move coming back up beside it.
+  - { from: screens, to: apis, narrow: { along: 306 } }
   - { from: apis, to: database }
   - { from: apis, to: kafka }
 notes:
@@ -53,9 +54,12 @@ notes:
     mark: true
     wide: { x: 800, y: 360 }
     narrow: { x: 8, y: 678 }
+  # A move, drawn as one: the pen arrow runs from the APIs back to the screens, under the request arrow.
   - id: tef
+    from: apis
     target: screens
     text: { en: "card payments (TEF) moved to the front-end", pt: "pagamento com cartão (TEF) levado pro front-end" }
     case: tef-payments
-    wide: { x: 24, y: 350 }
-    narrow: { x: 8, y: 192 }
+    wide: { x: 170, y: 326, along: 288 }
+    # On a phone the text keeps the left gap, so a short pen line ties it to the arrow in the right lane.
+    narrow: { x: 8, y: 192, along: 276, tie: true }

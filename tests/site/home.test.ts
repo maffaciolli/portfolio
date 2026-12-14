@@ -80,6 +80,19 @@ describe('home', () => {
     expect(phone).toMatch(/\.narrow[^{]*\{display:block/);
   });
 
+  // A line's highlighter painted after the line above it covers that line's descenders ("entry" read "entru").
+  it.each(PAGES)('%s paints every highlighter of a note before any of its text', (file) => {
+    const marked = page(file).querySelectorAll('figure.diagram g.note.marked');
+    expect(marked.length).toBeGreaterThan(0);
+    for (const note of marked) {
+      const texts = note.querySelectorAll('text');
+      const lastFlood = texts.findLastIndex((t) => t.hasAttribute('filter'));
+      const firstPlain = texts.findIndex((t) => !t.hasAttribute('filter'));
+      expect(lastFlood).toBeGreaterThanOrEqual(0);
+      expect(firstPlain).toBeGreaterThan(lastFlood);
+    }
+  });
+
   it.each(PAGES)('%s lists the published case studies', (file, prefix) => {
     const work = page(file).querySelector('#work');
     const links = work?.querySelectorAll('a').map((a) => a.getAttribute('href')) ?? [];

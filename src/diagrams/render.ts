@@ -42,7 +42,7 @@ export class DiagramError extends Error {
 /** Sizes in diagram units. The svg scales to its column, so these are proportions of the viewBox. */
 const TYPE = {
   wide: { title: 30, detail: 22, note: 24, wrap: 38, pad: 28, gap: 8, head: 12 },
-  narrow: { title: 20, detail: 15, note: 18, wrap: 30, pad: 16, gap: 6, head: 9 },
+  narrow: { title: 20, detail: 17, note: 18, wrap: 30, pad: 16, gap: 6, head: 9 },
 } as const;
 
 /**
@@ -95,10 +95,13 @@ function facing(from: Box, to: Box): Side {
   return ty > fy ? 'bottom' : 'top';
 }
 
-/** A point `gap` outside `side` of `box`, as close to `along` as the middle 60% of that side allows. */
-function anchor(box: Box, side: Side, along: number, gap: number): Point {
-  const onX = clamp(along, box.x + box.w * 0.2, box.x + box.w * 0.8);
-  const onY = clamp(along, box.y + box.h * 0.2, box.y + box.h * 0.8);
+/**
+ * A point `gap` outside `side` of `box`, as close to `along` as the side allows: its middle 60% by default,
+ * or all but the outer 8% at each end for a lane the layout names, so two lanes can run side by side.
+ */
+function anchor(box: Box, side: Side, along: number, gap: number, inset = 0.2): Point {
+  const onX = clamp(along, box.x + box.w * inset, box.x + box.w * (1 - inset));
+  const onY = clamp(along, box.y + box.h * inset, box.y + box.h * (1 - inset));
   switch (side) {
     case 'left':
       return [box.x - gap, onY];
@@ -120,8 +123,9 @@ const isAcross = (side: Side) => side === 'left' || side === 'right';
 function link(from: Box, to: Box, gapFrom: number, gapTo: number, lane?: number): [Point, Point] {
   const side = facing(from, to);
   const axis = isAcross(side) ? 1 : 0;
-  const start = anchor(from, side, lane ?? centerOf(to)[axis], gapFrom);
-  return [start, anchor(to, OPPOSITE[side], start[axis], gapTo)];
+  const inset = lane === undefined ? 0.2 : 0.08;
+  const start = anchor(from, side, lane ?? centerOf(to)[axis], gapFrom, inset);
+  return [start, anchor(to, OPPOSITE[side], start[axis], gapTo, inset)];
 }
 
 /** A slightly bowed pen line from `start` to `end`, plus an arrowhead at `end`. */
@@ -201,6 +205,7 @@ function validate(def: DiagramDef, state: string | undefined): void {
     if (noteIds.has(note.id)) issues.push(`${def.id}: duplicate note "${note.id}"`);
     noteIds.add(note.id);
     if (!nodeIds.has(note.target)) issues.push(`${def.id}: note ${note.id} points to missing node "${note.target}"`);
+    if (note.from && !nodeIds.has(note.from)) issues.push(`${def.id}: note ${note.id} starts at missing node "${note.from}"`);
   }
   if (issues.length > 0) throw new DiagramError(issues);
 }
@@ -266,9 +271,10 @@ export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramMode
   const notes: NoteModel[] = [];
   for (const note of def.notes) {
     const target = boxes.get(note.target);
-    if (!shown(note.in) || !target) continue;
+    const origin = note.from ? boxes.get(note.from) : undefined;
+    if (!shown(note.in) || !target || (note.from && !origin)) continue;
     const result = note.result ? RESULTS[note.result] : undefined;
-    const { x, y } = note[layout];
+    const { x, y, along, tie } = note[layout];
     const lines = wrap(noteTokens(note.text[lang], result, lang), type.wrap);
     const size = type.note;
     const baselines = lines.map((_, i) => y + size * (0.9 + i * LINE));
@@ -277,10 +283,28 @@ export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramMode
     fitsWidth(`note ${note.id}`, x + Math.max(...lines.map((line) => line.length * size * FIT_EM)));
     if (block.y + block.h > height) unfit.push(`${where}: note ${note.id} runs past the bottom edge`);
 
-    const [start, end] = link(block, target, type.gap / 2, type.gap);
+    // A move is drawn as the pen arrow between the two nodes; any other note points from its text.
+    const [start, end] = origin ? link(origin, target, type.gap, type.gap, along) : link(block, target, type.gap / 2, type.gap);
     const ref = `note:${note.id}`;
     const { line, head } = arrow(start, end, `${def.id}:${ref}`, type.head);
     strokes.push({ d: line, kind: 'leader', ref }, { d: head, kind: 'arrowhead', ref });
+
+    // Ties the text of a move to its arrow: from just past the last line (measured generously, so it never
+    // starts inside the text) across to the arrow, or from the top of the text up or down to it.
+    if (origin && tie) {
+      const last = lines.length - 1;
+      const vertical = Math.abs(end[1] - start[1]) > Math.abs(end[0] - start[0]);
+      const [a, b]: [Point, Point] = vertical
+        ? [
+            [x + lines[last]!.length * size * FIT_EM + type.gap, baselines[last]! - size * 0.3],
+            [start[0] + (start[0] > x ? -type.gap : type.gap), baselines[last]! - size * 0.3],
+          ]
+        : [
+            [x + size, start[1] < y ? y - type.gap / 2 : block.y + block.h + type.gap / 2],
+            [x + size, start[1] + (start[1] < y ? type.gap : -type.gap)],
+          ];
+      strokes.push({ d: pathOf(generator.line(a[0], a[1], b[0], b[1], { ...PEN, seed: seedOf(`${def.id}:${ref}:tie`) })), kind: 'leader', ref });
+    }
 
     const slug = result?.case ?? note.case;
     notes.push({

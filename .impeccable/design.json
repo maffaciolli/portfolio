@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T00:00:00Z",
+  "title": "Design System: maffaciolli.dev",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Notebook Paper", "canonical": "#fbfaf7", "tonalRamp": ["oklch(15% 0.002 85)", "oklch(25% 0.003 85)", "oklch(35% 0.004 85)", "oklch(45% 0.005 85)", "oklch(55% 0.005 85)", "oklch(65% 0.005 85)", "oklch(80% 0.004 85)", "oklch(95% 0.003 85)"] },
+      "ink": { "role": "neutral", "displayName": "Drafting Ink", "canonical": "#1d1d1f", "tonalRamp": ["oklch(15% 0.003 286)", "oklch(25% 0.004 286)", "oklch(35% 0.005 286)", "oklch(45% 0.006 286)", "oklch(55% 0.006 286)", "oklch(65% 0.005 286)", "oklch(80% 0.004 286)", "oklch(95% 0.002 286)"] },
+      "muted": { "role": "neutral", "displayName": "Pencil Grey", "canonical": "#5f5f66", "tonalRamp": ["oklch(15% 0.006 286)", "oklch(25% 0.008 286)", "oklch(35% 0.01 286)", "oklch(45% 0.011 286)", "oklch(55% 0.011 286)", "oklch(65% 0.01 286)", "oklch(80% 0.007 286)", "oklch(95% 0.003 286)"] },
+      "pen": { "role": "primary", "displayName": "Ballpoint Blue", "canonical": "#3a5bd9", "tonalRamp": ["oklch(15% 0.06 268)", "oklch(25% 0.1 268)", "oklch(35% 0.14 268)", "oklch(45% 0.17 268)", "oklch(55% 0.18 268)", "oklch(65% 0.15 268)", "oklch(80% 0.09 268)", "oklch(95% 0.025 268)"] },
+      "mark": { "role": "secondary", "displayName": "Highlighter Yellow", "canonical": "#ffe66d", "tonalRamp": ["oklch(15% 0.03 98)", "oklch(25% 0.05 98)", "oklch(35% 0.07 98)", "oklch(45% 0.09 98)", "oklch(55% 0.11 98)", "oklch(65% 0.13 98)", "oklch(80% 0.14 98)", "oklch(95% 0.08 98)"] },
+      "on-mark": { "role": "neutral", "displayName": "On-Mark Ink", "canonical": "#1d1d1f", "tonalRamp": ["oklch(15% 0.003 286)", "oklch(25% 0.004 286)", "oklch(35% 0.005 286)", "oklch(45% 0.006 286)", "oklch(55% 0.006 286)", "oklch(65% 0.005 286)", "oklch(80% 0.004 286)", "oklch(95% 0.002 286)"] },
+      "rule": { "role": "neutral", "displayName": "Hairline Rule", "canonical": "color-mix(in srgb, #1d1d1f 14%, transparent)" },
+      "paper-dark": { "role": "neutral", "displayName": "Graphite Paper", "canonical": "#1e1f22", "tonalRamp": ["oklch(15% 0.005 270)", "oklch(25% 0.007 270)", "oklch(35% 0.008 270)", "oklch(45% 0.009 270)", "oklch(55% 0.009 270)", "oklch(65% 0.008 270)", "oklch(80% 0.006 270)", "oklch(95% 0.003 270)"] },
+      "ink-dark": { "role": "neutral", "displayName": "Chalk Ink", "canonical": "#ecebe6", "tonalRamp": ["oklch(15% 0.003 95)", "oklch(25% 0.004 95)", "oklch(35% 0.005 95)", "oklch(45% 0.006 95)", "oklch(55% 0.007 95)", "oklch(65% 0.007 95)", "oklch(80% 0.007 95)", "oklch(95% 0.006 95)"] },
+      "muted-dark": { "role": "neutral", "displayName": "Pencil Grey on Graphite", "canonical": "#a3a29c", "tonalRamp": ["oklch(15% 0.004 100)", "oklch(25% 0.005 100)", "oklch(35% 0.006 100)", "oklch(45% 0.007 100)", "oklch(55% 0.008 100)", "oklch(65% 0.008 100)", "oklch(80% 0.007 100)", "oklch(95% 0.004 100)"] },
+      "pen-dark": { "role": "primary", "displayName": "Ballpoint Blue on Graphite", "canonical": "#9db0ff", "tonalRamp": ["oklch(15% 0.05 272)", "oklch(25% 0.08 272)", "oklch(35% 0.11 272)", "oklch(45% 0.13 272)", "oklch(55% 0.14 272)", "oklch(65% 0.13 272)", "oklch(80% 0.1 272)", "oklch(95% 0.03 272)"] },
+      "mark-dark": { "role": "secondary", "displayName": "Highlighter Yellow on Graphite", "canonical": "#e9cf5c", "tonalRamp": ["oklch(15% 0.03 95)", "oklch(25% 0.05 95)", "oklch(35% 0.07 95)", "oklch(45% 0.09 95)", "oklch(55% 0.11 95)", "oklch(65% 0.13 95)", "oklch(80% 0.14 95)", "oklch(95% 0.07 95)"] },
+      "rule-dark": { "role": "neutral", "displayName": "Hairline Rule on Graphite", "canonical": "color-mix(in srgb, #ecebe6 14%, transparent)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name on the home page, once." },
+      "headline": { "displayName": "Headline", "purpose": "A case study's title." },
+      "lead": { "displayName": "Lead", "purpose": "The home intro sentence (max about 33em); case leads run clamp(1.125rem, 1rem + 0.5vw, 1.375rem)." },
+      "title": { "displayName": "Title", "purpose": "Section headings in the margin column and case-prose subheads." },
+      "title-sm": { "displayName": "Title Small", "purpose": "Case titles in the Work list." },
+      "body": { "displayName": "Body", "purpose": "Prose, lists and skill items at a 68ch measure; 600 for result lines and link rows, 700 for names." },
+      "label": { "displayName": "Label", "purpose": "Nav, meta lines, periods, footer and the action row; tabular figures for dates." },
+      "caption": { "displayName": "Caption", "purpose": "Muted diagram captions on the home page." },
+      "hand-note": { "displayName": "Hand Note", "purpose": "Things jotted in pen blue: the hero stacks (1.5rem, 1.25rem at 1180px and on case pages, 1.0625rem at 560px) and the Before/After labels (1.5rem)." },
+      "hand-label": { "displayName": "Hand Label", "purpose": "Diagram node titles. Diagram text is sized in viewBox units: wide title 30, detail 22, note 24; narrow 20, 17, 18." },
+      "hand-display": { "displayName": "Hand Display", "purpose": "The 404 numeral, in pen blue, rotated -4deg." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The pen's curve: diagram draw-on, note write-in, annotation lift, theme icon rotation." },
+      { "name": "state", "value": "0.15s ease-out", "purpose": "Every interactive state change: link underline color, button fill, border and text color, toggle color." },
+      { "name": "draw", "value": "0.8s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Stroke reveal by dash offset for diagram boxes, edges and leader lines; arrowheads use 0.4s." },
+      { "name": "write", "value": "0.6s-0.7s cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Left-to-right clip reveal of diagram labels (0.6s) and notes with their highlighter (0.7s)." },
+      { "name": "draw-sequence", "value": "boxes +120ms each (pass 2 +200ms, titles +350ms); edges from 700ms; arrowheads from 950ms; notes from 1200ms +150ms each; note text from 1400ms", "purpose": "System order: the pen draws the boxes, then the connections, then writes the annotations. Plays once on load." },
+      { "name": "annotation-lift", "value": "0.2s cubic-bezier(0.16, 1, 0.3, 1); translate(-5px, -5px); stroke-width 3", "purpose": "Hover or focus on a linked diagram note retraces its target box in pen and lifts it." },
+      { "name": "theme-flip", "value": "0.3s cubic-bezier(0.16, 1, 0.3, 1); rotate(180deg)", "purpose": "The theme toggle icon turns when dark is on." },
+      { "name": "reduced-motion", "value": "prefers-reduced-motion: reduce -> animation: none; transition: none", "purpose": "The diagram is simply drawn and the toggle icon does not rotate; smooth scrolling only without reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "stacks-in-flow", "value": "1180px" },
+      { "name": "single-column", "value": "720px" },
+      { "name": "phone", "value": "560px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-filled button for the one main action on a view (Download CV).",
+      "html": "<a class=\"ds-btn\" href=\"#\">Download CV</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.625rem 1.25rem; border: 1.5px solid var(--ink, #1d1d1f); border-radius: 10px; background: var(--ink, #1d1d1f); color: var(--paper, #fbfaf7); font-family: var(--font-text, Figtree), system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; text-decoration: none; transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out; } .ds-btn:hover { background: var(--pen, #3a5bd9); border-color: var(--pen, #3a5bd9); color: var(--paper, #fbfaf7); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--pen, #3a5bd9); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outlined ink button beside the primary (the CV in the other language).",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">CV em português</a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.625rem 1.25rem; border: 1.5px solid var(--ink, #1d1d1f); border-radius: 10px; background: transparent; color: var(--ink, #1d1d1f); font-family: var(--font-text, Figtree), system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; text-decoration: none; transition: border-color 0.15s ease-out, color 0.15s ease-out; } .ds-btn-ghost:hover { border-color: var(--pen, #3a5bd9); color: var(--pen, #3a5bd9); } .ds-btn-ghost:active { transform: translateY(1px); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--pen, #3a5bd9); outline-offset: 3px; }"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Wordmark left; muted section links, EN / PT switch and the theme toggle right. Section links hide at 720px.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\">maffaciolli.dev</a><nav class=\"ds-nav\"><ul class=\"ds-sections\"><li><a href=\"#\">Experience</a></li><li><a href=\"#\">CV</a></li><li><a href=\"#\">Contact</a></li></ul><p class=\"ds-lang\"><a href=\"#\" aria-current=\"page\">EN</a><span aria-hidden=\"true\">/</span><a href=\"#\">PT</a></p><button type=\"button\" class=\"ds-theme\" aria-pressed=\"false\" aria-label=\"Dark theme\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.25\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"/><path d=\"M12 3.75a8.25 8.25 0 0 1 0 16.5z\" fill=\"currentColor\"/></svg></button></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; font-family: var(--font-text, Figtree), system-ui, sans-serif; font-size: 0.9375rem; font-weight: 500; color: var(--ink, #1d1d1f); } .ds-brand { color: inherit; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; } .ds-nav { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 1.75rem); } .ds-sections { display: flex; gap: 1.75rem; margin: 0; padding: 0; list-style: none; color: var(--muted, #5f5f66); } .ds-sections a, .ds-lang a { color: inherit; text-decoration: none; } .ds-sections a:hover, .ds-lang a:hover { color: var(--ink, #1d1d1f); text-decoration-line: underline; text-underline-offset: 0.22em; } .ds-lang { display: flex; align-items: center; gap: 0.375rem; margin: 0; color: var(--muted, #5f5f66); } .ds-lang a { padding: 0.25rem 0.125rem; } .ds-lang a[aria-current='page'] { color: var(--ink, #1d1d1f); font-weight: 700; } .ds-theme { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: -0.5rem -0.5rem -0.5rem 0; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--muted, #5f5f66); cursor: pointer; transition: color 0.15s ease-out; } .ds-theme:hover { color: var(--ink, #1d1d1f); } .ds-theme svg { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-theme[aria-pressed='true'] svg { transform: rotate(180deg); } .ds-header a:focus-visible, .ds-theme:focus-visible { outline: 2px solid var(--pen, #3a5bd9); outline-offset: 3px; border-radius: 3px; } @media (max-width: 720px) { .ds-sections { display: none; } }"
+    },
+    {
+      "name": "Highlighted Result",
+      "kind": "chip",
+      "refersTo": "highlight",
+      "description": "The highlighter stroke under a measured result: lower band in light, near-full band in dark.",
+      "html": "<p class=\"ds-result\"><mark class=\"ds-mark\">SPED ECD fiscal filing: ~1 h → ~8 min</mark></p>",
+      "css": ".ds-result { margin: 0; font-family: var(--font-text, Figtree), system-ui, sans-serif; font-size: 1.0625rem; font-weight: 600; line-height: 1.55; color: var(--ink, #1d1d1f); } .ds-mark { color: var(--mark-ink, #1d1d1f); background: linear-gradient(transparent var(--mark-band, 55%), var(--mark, #ffe66d) var(--mark-band, 55%)); padding-inline: 0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }"
+    },
+    {
+      "name": "Notebook Section",
+      "kind": "card",
+      "refersTo": "section-heading",
+      "description": "The page container: hairline rule on top, heading in the left margin, content beside it at the measure. Collapses to one column at 720px.",
+      "html": "<section class=\"ds-section\"><h2>Skills</h2><dl class=\"ds-section-body\"><div><dt>Backend</dt><dd>C# · .NET · Python · Django · FastAPI</dd></div><div><dt>Frontend</dt><dd>TypeScript · Vue · Nuxt · Angular</dd></div></dl></section>",
+      "css": ".ds-section { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); row-gap: 1.5rem; padding-block: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--rule, color-mix(in srgb, #1d1d1f 14%, transparent)); font-family: var(--font-text, Figtree), system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.55; color: var(--ink, #1d1d1f); } .ds-section > h2 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; } .ds-section-body { display: grid; gap: 1.25rem; max-width: 68ch; margin: 0; } .ds-section-body div { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0.25rem 1.5rem; } .ds-section-body dt { font-weight: 700; } .ds-section-body dd { margin: 0; } @media (max-width: 720px) { .ds-section { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 560px) { .ds-section-body div { grid-template-columns: minmax(0, 1fr); } }"
+    },
+    {
+      "name": "Experience Row",
+      "kind": "custom",
+      "description": "Ruled list row: muted tabular period, company in 700, role in muted.",
+      "html": "<ol class=\"ds-rows\"><li><span class=\"ds-period\">May 2024 – Feb 2026</span><span class=\"ds-job\"><strong>Company</strong><span class=\"ds-role\">Senior Software Engineer</span></span></li><li><span class=\"ds-period\">Nov 2021 – May 2024</span><span class=\"ds-job\"><strong>Company</strong><span class=\"ds-role\">Software Engineer</span></span></li></ol>",
+      "css": ".ds-rows { margin: 0; padding: 0; list-style: none; font-family: var(--font-text, Figtree), system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.55; color: var(--ink, #1d1d1f); } .ds-rows li { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0.25rem 1.5rem; padding-block: 0.875rem; border-bottom: 1px solid var(--rule, color-mix(in srgb, #1d1d1f 14%, transparent)); } .ds-rows li:first-child { padding-top: 0; } .ds-period { padding-top: 0.125rem; color: var(--muted, #5f5f66); font-size: 0.9375rem; font-variant-numeric: tabular-nums; } .ds-job { display: flex; flex-wrap: wrap; column-gap: 0.75rem; } .ds-job strong { font-weight: 700; } .ds-role { color: var(--muted, #5f5f66); }"
+    },
+    {
+      "name": "Hand Annotation",
+      "kind": "custom",
+      "refersTo": "hand-annotation",
+      "description": "Words jotted in pen: Kalam in pen blue at a slight angle. Annotates; never labels a control.",
+      "html": "<p class=\"ds-jot\">.NET · Python/Django<br>Angular · Vue</p>",
+      "css": ".ds-jot { margin: 0; font-family: var(--font-hand, Kalam), cursive; font-size: 1.5rem; line-height: 1.3; color: var(--pen, #3a5bd9); text-align: right; transform: rotate(-3deg); transform-origin: right top; }"
+    },
+    {
+      "name": "Contact Address",
+      "kind": "custom",
+      "refersTo": "contact-email",
+      "description": "The e-mail set large with a 2px pen-blue underline; turns pen blue on hover.",
+      "html": "<a class=\"ds-email\" href=\"#\">hello@example.dev</a>",
+      "css": ".ds-email { display: inline-block; font-family: var(--font-text, Figtree), system-ui, sans-serif; font-size: clamp(1.5rem, 1rem + 2.6vw, 3rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; overflow-wrap: anywhere; color: var(--ink, #1d1d1f); text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; text-decoration-color: var(--pen, #3a5bd9); transition: text-decoration-color 0.15s ease-out; } .ds-email:hover { color: var(--pen, #3a5bd9); } .ds-email:focus-visible { outline: 2px solid var(--pen, #3a5bd9); outline-offset: 3px; border-radius: 3px; }"
+    },
+    {
+      "name": "Diagram Node and Note",
+      "kind": "custom",
+      "description": "Signature: a double-pass pen box with Kalam title and detail, and a highlighted pen note with a leader arrow. In the product the strokes are generated by rough.js at build time; this snippet approximates one box.",
+      "html": "<svg class=\"ds-diagram\" viewBox=\"0 0 420 250\" role=\"img\" aria-label=\"Diagram node with annotation\"><path class=\"ds-box\" d=\"M40 120 C140 118 260 121 380 119 C381 150 379 190 381 222 C280 224 150 221 41 223 C39 190 41 150 40 120\"/><path class=\"ds-box ds-p2\" d=\"M42 118 C150 121 270 118 378 121 C380 160 378 195 379 220 C270 222 140 224 39 221 C41 185 38 150 42 118\"/><text class=\"ds-title\" x=\"64\" y=\"164\" font-size=\"30\">APIs</text><text class=\"ds-detail\" x=\"64\" y=\"200\" font-size=\"22\">.NET 10 · Django · FastAPI</text><rect class=\"ds-flood\" x=\"36\" y=\"14\" width=\"336\" height=\"34\"/><text class=\"ds-note\" x=\"40\" y=\"40\" font-size=\"24\">fiscal filing: ~1 h → ~8 min</text><path class=\"ds-leader\" d=\"M200 54 C202 76 199 96 201 110\"/><path class=\"ds-leader\" d=\"M194 100 L201 111 L207 100\"/></svg>",
+      "css": ".ds-diagram { display: block; width: 100%; max-width: 420px; height: auto; } .ds-diagram path { fill: none; stroke-linecap: round; stroke-linejoin: round; } .ds-box { stroke: var(--ink, #1d1d1f); stroke-width: 2.2; } .ds-box.ds-p2 { stroke-width: 1.2; opacity: 0.4; } .ds-leader { stroke: var(--pen, #3a5bd9); stroke-width: 2; } .ds-diagram text { font-family: var(--font-hand, Kalam), cursive; fill: var(--ink, #1d1d1f); } .ds-title { font-weight: 700; } .ds-flood { fill: var(--mark, #ffe66d); } .ds-note { fill: var(--on-mark, #1d1d1f); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineer's Notebook",
+    "overview": "The site is a page torn from a working engineer's notebook. Smooth near-white paper, near-black ink, set text in a clean humanist sans, and one hand-drawn system diagram in which the real before/after numbers are written in blue pen and run over with a yellow highlighter. The register is familiar and restrained with one strong idea: everything set is quiet and orderly, so the one thing drawn by hand carries the story. Dark mode is the same notebook on graphite paper with chalk-white ink; the theme follows the system unless the visitor's toggle stored a choice, applied before first paint.\n\nDensity is calm and editorial. Sections read like notebook pages: a hairline rule across the page, the section heading in the left margin, the content beside it at a reading measure. There are no cards, no shadows and no decorative fills; structure comes from rules, the margin column, weight and the muted ink. Motion is a single authored moment: the pen draws the diagram once on load, in system order, and the annotations are written in after it. Everything else only changes state, quickly.\n\nThe build extends one point of the direction contract: the handwriting face is not confined to diagrams. It appears wherever something is \"written in pen\" (the stacks jotted in the hero corner, the stack line on a case page, the Before/After labels above case diagrams, the 404 numeral), always in pen blue. That extension is now the rule.",
+    "keyCharacteristics": [
+      "Two inks on paper (ink and muted), plus a blue pen and a yellow highlighter with strictly separate jobs.",
+      "Figtree for every set word; Kalam only for what is written by hand.",
+      "Hand-drawn strokes are generated (rough.js, seeded, double-pass boxes), never decorative clip-art.",
+      "Margin-heading sections divided by hairline rules; no cards, no shadows.",
+      "One entrance animation, the diagram drawing itself; fully static under reduced motion.",
+      "Light and dark are equal citizens with their own tuned pen and highlighter values."
+    ],
+    "rules": [
+      { "name": "The Highlighter Rule", "body": "Yellow goes only under a measured result (or a text selection). If the phrase has no number or concrete outcome behind it, it does not get highlighted.", "section": "colors" },
+      { "name": "The Pen Rule", "body": "Blue is the hand that annotates and the cue that something responds. It marks handwriting, leader lines, hover, focus and the caret; it never becomes a background, a section color or body text.", "section": "colors" },
+      { "name": "The Two Papers Rule", "body": "Light and dark each carry their own pen and highlighter values (#3a5bd9 / #9db0ff, #ffe66d / #e9cf5c, band 55% / 8%). Never reuse a light value on graphite paper.", "section": "colors" },
+      { "name": "The One Hand Rule", "body": "Kalam is only for words written by the pen: diagram content, jotted stacks, Before/After labels, the 404 scribble. Never for nav, buttons, headings, body or data.", "section": "typography" },
+      { "name": "The Set Text Rule", "body": "Hierarchy comes from Figtree's weight and negative tracking at large sizes, not from extra families, uppercase labels or color.", "section": "typography" },
+      { "name": "The Margin Heading Rule", "body": "A section's heading lives in the left margin, beside its content, under a hairline rule. Don't center section headings or put them above full-width content on wide screens.", "section": "layout" },
+      { "name": "The Flat Paper Rule", "body": "No box-shadows, no blurred glows, no layered panels. If something must respond, it is redrawn in pen, recolored or underlined.", "section": "elevation" },
+      { "name": "The Pen Line Rule", "body": "Hand-drawn shapes are generated strokes from the diagram renderer, never hand-placed SVG decoration, borders made to look sketchy, or rounded boxes.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do keep the page to paper, ink and muted ink; reserve pen blue (#3a5bd9 / #9db0ff) for annotations and interactive response.",
+      "Do put highlighter yellow (#ffe66d / #e9cf5c) only under measured results, as a hard-stop band, never as a block fill.",
+      "Do set every word in Figtree and let weight (400 to 700) and negative tracking (down to -0.03em) carry hierarchy.",
+      "Do write in Kalam, in pen blue, only what reads as handwritten annotation.",
+      "Do lay sections out as margin heading plus content at 68ch, divided by a 14% ink hairline.",
+      "Do draw any new diagram through the diagram renderer (seeded, double-pass boxes, wide and narrow layouts) so it matches the existing hand.",
+      "Do keep interactive targets at least 2.75rem and use the 2px pen focus outline at a 3px offset.",
+      "Do make motion state-only (0.15s ease-out) outside the diagram's draw-on, and remove it under reduced motion."
+    ],
+    "donts": [
+      "Don't use cards, tiles or boxed panels for content; list items under rules are the container.",
+      "Don't add box-shadows, glows or blurred elevation.",
+      "Don't use gradients as decoration; the highlighter's hard-stop band is the only gradient in the system.",
+      "Don't use Kalam for headings, nav, buttons or data, or set it in any color other than pen blue outside diagrams.",
+      "Don't highlight claims without a number or concrete outcome behind them.",
+      "Don't add a second entrance animation, scroll-triggered reveals or looping motion; the diagram drawing itself is the one authored moment.",
+      "Don't hand-place sketchy SVG ornaments or round the corners of hand-drawn boxes."
+    ]
+  }
+}

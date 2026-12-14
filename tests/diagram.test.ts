@@ -126,6 +126,88 @@ describe('renderDiagram', () => {
     expect(() => renderDiagram(offEdge, { layout: 'wide', lang: 'en', published: none })).toThrow(/past the right edge/);
   });
 
+  it('lets a named lane reach the outer part of a side', () => {
+    const def = DiagramSchema.parse({
+      id: 'outer',
+      size: { wide: { w: 960, h: 400 }, narrow: { w: 360, h: 400 } },
+      nodes: ['top', 'bottom'].map((id, i) => ({
+        id,
+        label: { en: id, pt: id },
+        wide: { x: 40 + i * 600, y: 100, w: 240, h: 100 },
+        narrow: { x: 16, y: 20 + i * 240, w: 328, h: 80 },
+      })),
+      edges: [{ from: 'top', to: 'bottom', narrow: { along: 304 } }],
+    });
+    const edge = renderDiagram(def, { layout: 'narrow', lang: 'en', published: none }).strokes.find((s) => s.kind === 'edge')!;
+    const [x] = /^M\s*(-?[\d.]+)/.exec(edge.d)!.slice(1).map(Number);
+    expect(Math.abs(x! - 304)).toBeLessThan(8);
+  });
+
+  it("draws a note's arrow from the node it names, along its lane", () => {
+    const def = DiagramSchema.parse({
+      id: 'move',
+      size: { wide: { w: 960, h: 400 }, narrow: { w: 360, h: 600 } },
+      nodes: [
+        { id: 'left', label: { en: 'L', pt: 'L' }, wide: { x: 40, y: 100, w: 240, h: 100 }, narrow: { x: 16, y: 20, w: 328, h: 80 } },
+        { id: 'right', label: { en: 'R', pt: 'R' }, wide: { x: 600, y: 100, w: 240, h: 100 }, narrow: { x: 16, y: 400, w: 328, h: 80 } },
+      ],
+      notes: [
+        {
+          id: 'moved',
+          from: 'right',
+          target: 'left',
+          text: { en: 'moved left', pt: 'movido' },
+          wide: { x: 300, y: 240, along: 180 },
+          narrow: { x: 16, y: 200 },
+        },
+      ],
+    });
+    const leader = renderDiagram(def, { layout: 'wide', lang: 'en', published: none }).strokes.find(
+      (s) => s.kind === 'leader' && s.ref === 'note:moved',
+    )!;
+    const [x, y] = /^M\s*(-?[\d.]+)[\s,]+(-?[\d.]+)/.exec(leader.d)!.slice(1).map(Number);
+    // Leaves the left side of `right` (x = 600 minus the gap) at the lane, not the note's text block.
+    expect(Math.abs(x! - 592)).toBeLessThan(8);
+    expect(Math.abs(y! - 180)).toBeLessThan(8);
+  });
+
+  it('ties a move note to its arrow where the layout asks', () => {
+    const def = DiagramSchema.parse({
+      id: 'tie',
+      size: { wide: { w: 960, h: 400 }, narrow: { w: 360, h: 600 } },
+      nodes: [
+        { id: 'top', label: { en: 'T', pt: 'T' }, wide: { x: 40, y: 100, w: 240, h: 100 }, narrow: { x: 16, y: 20, w: 328, h: 80 } },
+        { id: 'low', label: { en: 'L', pt: 'L' }, wide: { x: 600, y: 100, w: 240, h: 100 }, narrow: { x: 16, y: 400, w: 328, h: 80 } },
+      ],
+      notes: [
+        {
+          id: 'moved',
+          from: 'low',
+          target: 'top',
+          text: { en: 'moved up', pt: 'subiu' },
+          wide: { x: 300, y: 240, along: 180 },
+          narrow: { x: 16, y: 200, along: 280, tie: true },
+        },
+      ],
+    });
+    const leaders = (layout: 'wide' | 'narrow') =>
+      renderDiagram(def, { layout, lang: 'en', published: none }).strokes.filter((s) => s.kind === 'leader' && s.ref === 'note:moved');
+    expect(leaders('wide')).toHaveLength(1);
+    const narrow = leaders('narrow');
+    expect(narrow).toHaveLength(2);
+    // The tie leaves just past the end of the text ("moved up", 8 characters) and stops short of the lane.
+    const [x, y] = /^M\s*(-?[\d.]+)[\s,]+(-?[\d.]+)/.exec(narrow[1]!.d)!.slice(1).map(Number);
+    expect(x!).toBeGreaterThan(16 + 8 * 18 * 0.44);
+    expect(x!).toBeLessThan(200);
+    expect(y!).toBeGreaterThan(200);
+    expect(y!).toBeLessThan(200 + 18 * 1.2);
+  });
+
+  it('rejects a note whose from node does not exist', () => {
+    const def = minimal({ notes: [{ ...securityNote, from: 'ghost' }] });
+    expect(() => renderDiagram(def, { layout: 'wide', lang: 'en', published: none })).toThrow(/ghost/);
+  });
+
   it('rejects a note whose target does not exist', () => {
     const def = minimal({ notes: [{ ...securityNote, target: 'ghost' }] });
     expect(() => renderDiagram(def, { layout: 'wide', lang: 'en', published: none })).toThrow(/ghost/);

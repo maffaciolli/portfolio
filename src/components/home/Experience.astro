@@ -69,5 +69,9 @@ const { experience } = localize(getCv(), lang, null);
     .period {
       order: 1;
     }
+    /* Company, role and dates on their own lines in every row, whatever the length of the names. */
+    .job {
+      flex-direction: column;
+    }
   }
 </style>

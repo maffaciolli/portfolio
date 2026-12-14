@@ -64,17 +64,27 @@ const highlighter = (layout: string) => `hl-${def.id}-${state ?? 'all'}-${layout
               {noteStrokes(model, n.id).map((s) => (
                 <path pathLength="1" class={`s-${s.kind}`} data-ref={s.ref} d={s.d} />
               ))}
+              {/* Every line's highlighter first, as invisible copies of the text, so no flood covers the line above. */}
+              {n.mark && (
+                <g class="floods" aria-hidden="true">
+                  {n.lines.map((line, j) => (
+                    <text class="note-text note-flood" x={n.x} y={n.baselines[j]} font-size={n.size} filter={`url(#${highlighter(layout)})`}>
+                      {line}
+                    </text>
+                  ))}
+                </g>
+              )}
               {n.href ? (
                 <a href={n.href} data-target={n.target}>
                   {n.lines.map((line, j) => (
-                    <text class="note-text" x={n.x} y={n.baselines[j]} font-size={n.size} filter={n.mark ? `url(#${highlighter(layout)})` : undefined}>
+                    <text class="note-text" x={n.x} y={n.baselines[j]} font-size={n.size}>
                       {line}
                     </text>
                   ))}
                 </a>
               ) : (
                 n.lines.map((line, j) => (
-                  <text class="note-text" x={n.x} y={n.baselines[j]} font-size={n.size} filter={n.mark ? `url(#${highlighter(layout)})` : undefined}>
+                  <text class="note-text" x={n.x} y={n.baselines[j]} font-size={n.size}>
                     {line}
                   </text>
                 ))
@@ -144,6 +154,9 @@ const highlighter = (layout: string) => `hl-${def.id}-${state ?? 'all'}-${layout
   }
   .marked .note-text {
     fill: var(--on-mark, #1d1d1f);
+  }
+  .marked .note-flood {
+    fill: transparent;
   }
   .hl-flood {
     flood-color: var(--mark, #ffe66d);
