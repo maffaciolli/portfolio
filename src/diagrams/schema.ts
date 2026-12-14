@@ -1,0 +1,53 @@
+import { z } from 'astro/zod';
+import { CASE_SLUGS } from '../data/cases.ts';
+import { RESULT_IDS } from '../data/results.ts';
+
+const nonEmpty = z.string().trim().min(1);
+const localized = z.strictObject({ en: nonEmpty, pt: nonEmpty });
+const box = z.strictObject({ x: z.number(), y: z.number(), w: z.number().positive(), h: z.number().positive() });
+const point = z.strictObject({ x: z.number(), y: z.number() });
+const size = z.strictObject({ w: z.number().positive(), h: z.number().positive() });
+/** States an element belongs to (e.g. ["after"]). Absent means every state. */
+const states = z.array(nonEmpty).optional();
+
+/**
+ * A hand-drawn diagram as data. Each element has a wide (desktop) and a narrow (phone) position.
+ * `states` (e.g. [before, after]) lets one file draw the before and the after on the same grid.
+ */
+export const DiagramSchema = z.strictObject({
+  id: nonEmpty,
+  states,
+  size: z.strictObject({ wide: size, narrow: size }),
+  nodes: z
+    .array(
+      z.strictObject({
+        id: nonEmpty,
+        label: localized,
+        detail: localized.optional(),
+        in: states,
+        wide: box,
+        narrow: box,
+      }),
+    )
+    .min(1),
+  edges: z.array(z.strictObject({ from: nonEmpty, to: nonEmpty, in: states })).default([]),
+  notes: z
+    .array(
+      z.strictObject({
+        id: nonEmpty,
+        target: nonEmpty,
+        text: localized,
+        /** Appends the formatted result and links to its case once published. */
+        result: z.enum(RESULT_IDS).optional(),
+        /** Links to this case once published (for notes without a result). */
+        case: z.enum(CASE_SLUGS).optional(),
+        mark: z.boolean().default(false),
+        in: states,
+        wide: point,
+        narrow: point,
+      }),
+    )
+    .default([]),
+});
+
+export type DiagramDef = z.infer<typeof DiagramSchema>;
