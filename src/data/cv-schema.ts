@@ -2,6 +2,9 @@ import { z } from 'zod';
 
 const text = z.string().trim().min(1, 'must not be empty');
 
+/** Links end up as href on the site and in the PDF, so only https is allowed (no javascript:, no http:). */
+const httpsUrl = z.url({ protocol: /^https$/ });
+
 const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'must be YYYY-MM');
 
 const localized = z.strictObject({ en: text, pt: text });
@@ -37,9 +40,9 @@ export const CvSchema = z
       location: localized,
       email: z.email(),
       links: z.strictObject({
-        linkedin: z.url(),
-        github: z.url(),
-        site: z.url().optional(),
+        linkedin: httpsUrl,
+        github: httpsUrl,
+        site: httpsUrl.optional(),
       }),
       summary: localized,
     }),

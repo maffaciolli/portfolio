@@ -1,0 +1,62 @@
+# Fictional person. Experiences are deliberately oldest-first (localize must sort them).
+basics:
+  name: Ana Exemplo
+  title:
+    en: Senior Fullstack Engineer
+    pt: Engenheira de Software Fullstack Sênior
+  stacks: [".NET", "Python/Django", "Angular", "Vue"]
+  location:
+    en: São Paulo, Brazil (remote)
+    pt: São Paulo, Brasil (remoto)
+  email: ana@example.dev
+  links:
+    linkedin: "javascript:alert(1)"
+    github: "http://github.com/x"
+  summary:
+    en: Fullstack engineer with 8 years building .NET and Python systems.
+    pt: Engenheira fullstack com 8 anos construindo sistemas em .NET e Python.
+experience:
+  - id: acme
+    company: Acme Pagamentos
+    role:
+      en: Software Engineer
+      pt: Engenheira de Software
+    start: 2018-02
+    end: 2021-12
+    bullets:
+      - id: acme-migracao
+        text:
+          en: Led the migration of a monolith to Django services, cutting deploy time by 70%.
+          pt: Liderou a migração de um monólito para serviços Django, reduzindo o tempo de deploy em 70%.
+        tags: [python, architecture]
+  - id: globex
+    company: Globex Seguros
+    role:
+      en: Senior Fullstack Engineer
+      pt: Engenheira Fullstack Sênior
+    start: 2022-01
+    end: null
+    bullets:
+      - id: globex-api-perf
+        text:
+          en: Cut p95 latency of the quoting API by 40% on .NET 8.
+          pt: Reduziu em 40% a latência p95 da API de cotação em .NET 8.
+        tags: [dotnet, performance]
+      - id: globex-angular
+        text:
+          en: Rebuilt the broker portal in Angular, used by thousands of brokers daily.
+          pt: Reconstruiu o portal de corretores em Angular, usado por milhares de corretores por dia.
+skills:
+  - group: { en: Backend, pt: Backend }
+    items: [".NET / C#", "Python / Django", "PostgreSQL"]
+  - group: { en: Frontend, pt: Frontend }
+    items: [Angular, Vue, TypeScript]
+education:
+  - institution: Universidade Exemplo
+    degree: { en: B.Sc. in Computer Science, pt: Bacharelado em Ciência da Computação }
+    year: 2014
+languages:
+  - name: { en: Portuguese, pt: Português }
+    level: { en: Native, pt: Nativo }
+  - name: { en: English, pt: Inglês }
+    level: { en: Fluent, pt: Fluente }

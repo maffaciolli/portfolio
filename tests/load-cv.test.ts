@@ -49,6 +49,12 @@ describe('loadCv', () => {
     expect(loadCv('tests/fixtures/cv.valid.yaml').education[0]).toMatchObject({ institution: 'Universidade Exemplo', year: 2014 });
   });
 
+  it('rejects non-https links', () => {
+    const issues = issuesOf('tests/fixtures/cv.bad-links.yaml');
+    expect(issues.some((i) => i.startsWith('basics.links.linkedin:'))).toBe(true);
+    expect(issues.some((i) => i.startsWith('basics.links.github:'))).toBe(true);
+  });
+
   it('rejects empty strings', () => {
     const issues = issuesOf('tests/fixtures/cv.missing-pt.yaml');
     expect(issues.some((i) => i.startsWith('basics.summary.pt:'))).toBe(true);
