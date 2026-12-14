@@ -3,18 +3,28 @@
   "version": "1.0.0",
   "scripts": {
     "test": "vitest run",
+    "test:site": "cross-env CONTENT_DIR=tests/fixtures/content SITE_OUT_DIR=build/site-test astro build && vitest run --config vitest.site.config.ts",
     "typecheck": "tsc",
-    "cv": "node scripts/build-cv.ts"
+    "cv": "node scripts/build-cv.ts",
+    "build": "npm run cv && astro build && node scripts/copy-cv.ts",
+    "dev": "astro dev",
+    "preview": "astro preview"
   },
   "type": "module",
   "private": true,
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vue": "^7.1.7",
+    "astro": "^7.5.1",
     "unpdf": "^3.1.0",
+    "vue": "^3.5.47",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "cross-env": "^10.1.0",
+    "node-html-parser": "^9.0.22",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }

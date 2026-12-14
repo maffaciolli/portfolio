@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCv } from '../lib/cv.ts';
+
+const lang = 'en';
+const cv = getCv();
+---
+
+<Base lang={lang} path="/" title={`${cv.basics.name} · ${cv.basics.title[lang]}`} description={cv.basics.summary[lang]}>
+  <main id="main">
+    <h1>{cv.basics.name}</h1>
+    <p>{cv.basics.title[lang]}</p>
+    <p>{cv.basics.stacks.join(' · ')}</p>
+  </main>
+</Base>
