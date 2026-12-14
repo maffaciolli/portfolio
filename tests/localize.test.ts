@@ -36,18 +36,12 @@ describe('localize', () => {
     expect(localize(cv, 'en', null).experience.map((e) => e.id)).toEqual(['globex', 'acme']);
   });
 
-  it('sorts education by start desc', () => {
+  it('sorts education by completion year desc and shows the year as its period', () => {
     const twoDegrees = structuredClone(cv);
-    twoDegrees.education.push({
-      institution: 'Escola Mais Nova',
-      degree: { en: 'MBA', pt: 'MBA' },
-      start: '2019-03',
-      end: '2020-12',
-    });
-    expect(localize(twoDegrees, 'en', null).education.map((e) => e.institution)).toEqual([
-      'Escola Mais Nova',
-      'Universidade Exemplo',
-    ]);
+    twoDegrees.education.push({ institution: 'Escola Mais Nova', degree: { en: 'MBA', pt: 'MBA' }, year: 2020 });
+    const education = localize(twoDegrees, 'en', null).education;
+    expect(education.map((e) => e.institution)).toEqual(['Escola Mais Nova', 'Universidade Exemplo']);
+    expect(education.map((e) => e.period)).toEqual(['2020', '2014']);
   });
 
   it('adds phone only when a contact is given', () => {

@@ -54,8 +54,7 @@ skills:
 education:
   - institution: Universidade Exemplo
     degree: { en: B.Sc. in Computer Science, pt: Bacharelado em Ciência da Computação }
-    start: 2010-02
-    end: 2014-12
+    year: 2014
 languages:
   - name: { en: Portuguese, pt: Português }
     level: { en: Native, pt: Nativo }

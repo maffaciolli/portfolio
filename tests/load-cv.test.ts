@@ -45,6 +45,10 @@ describe('loadCv', () => {
     expect(issues.some((i) => i.startsWith('experience.1.id:') && i.includes('duplicate experience id "one"'))).toBe(true);
   });
 
+  it('reads education as a completion year', () => {
+    expect(loadCv('tests/fixtures/cv.valid.yaml').education[0]).toMatchObject({ institution: 'Universidade Exemplo', year: 2014 });
+  });
+
   it('rejects empty strings', () => {
     const issues = issuesOf('tests/fixtures/cv.missing-pt.yaml');
     expect(issues.some((i) => i.startsWith('basics.summary.pt:'))).toBe(true);

@@ -71,10 +71,10 @@ export function localize(cv: Cv, lang: Lang, contact: PrivateContact | null): Re
       bullets: e.bullets.map((b) => ({ id: b.id, text: t(b.text), tags: b.tags })),
     })),
     skills: cv.skills.map((s) => ({ group: t(s.group), items: s.items })),
-    education: cv.education.toSorted(byStartDesc).map((e) => ({
+    education: cv.education.toSorted((a, b) => b.year - a.year).map((e) => ({
       institution: e.institution,
       degree: t(e.degree),
-      period: formatPeriod(e.start, e.end, lang),
+      period: String(e.year),
     })),
     languages: cv.languages.map((l) => ({ name: t(l.name), level: t(l.level) })),
     labels: LABELS[lang],

@@ -24,8 +24,8 @@ const experience = z.strictObject({
 const education = z.strictObject({
   institution: text,
   degree: localized,
-  start: yearMonth,
-  end: yearMonth.nullable(),
+  /** Year of completion. */
+  year: z.number().int().min(1950).max(2100),
 });
 
 export const CvSchema = z
@@ -55,7 +55,6 @@ export const CvSchema = z
       }
     };
     cv.experience.forEach((e, i) => checkPeriod('experience', i, e.start, e.end));
-    cv.education.forEach((e, i) => checkPeriod('education', i, e.start, e.end));
 
     const experienceIds = new Set<string>();
     const bulletIds = new Set<string>();
