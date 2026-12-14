@@ -203,40 +203,46 @@ const highlighter = (layout: string) => `hl-${def.id}-${state ?? 'all'}-${layout
       clip-path: inset(0 0 0 0);
     }
   }
-  .boxes path,
-  .edges path,
-  .note path:not(.hl) {
-    stroke-dasharray: 1 1;
-    animation: draw 0.8s var(--ease-out-expo) backwards;
-  }
-  .boxes path {
-    animation-delay: calc(var(--i) * 120ms);
-  }
-  .boxes path.p2 {
-    animation-delay: calc(var(--i) * 120ms + 200ms);
-  }
-  .boxes text {
-    animation: write 0.6s var(--ease-out-expo) backwards;
-    animation-delay: calc(var(--i) * 120ms + 350ms);
-  }
-  .edges path {
-    animation-delay: calc(700ms + var(--i) * 120ms);
-  }
-  .edges .s-arrowhead {
-    animation-duration: 0.4s;
-    animation-delay: calc(950ms + var(--i) * 120ms);
-  }
-  .note .s-leader {
-    animation-delay: calc(1200ms + var(--i) * 150ms);
-  }
-  .note .s-arrowhead {
-    animation-duration: 0.4s;
-    animation-delay: calc(1450ms + var(--i) * 150ms);
-  }
-  /* Written in, highlighter and all: the filter paints first, the clip reveals both. */
-  .note-text {
-    animation: write 0.7s var(--ease-out-expo) backwards;
-    animation-delay: calc(1400ms + var(--i) * 150ms);
+  /*
+   * The motion starts only for visitors who have not asked for less: everything else sees the finished
+   * drawing at once. An override under `reduce` would have to out-rank every rule here, and loses.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .boxes path,
+    .edges path,
+    .note path:not(.hl) {
+      stroke-dasharray: 1 1;
+      animation: draw 0.8s var(--ease-out-expo) backwards;
+    }
+    .boxes path {
+      animation-delay: calc(var(--i) * 120ms);
+    }
+    .boxes path.p2 {
+      animation-delay: calc(var(--i) * 120ms + 200ms);
+    }
+    .boxes text {
+      animation: write 0.6s var(--ease-out-expo) backwards;
+      animation-delay: calc(var(--i) * 120ms + 350ms);
+    }
+    .edges path {
+      animation-delay: calc(700ms + var(--i) * 120ms);
+    }
+    .edges .s-arrowhead {
+      animation-duration: 0.4s;
+      animation-delay: calc(950ms + var(--i) * 120ms);
+    }
+    .note .s-leader {
+      animation-delay: calc(1200ms + var(--i) * 150ms);
+    }
+    .note .s-arrowhead {
+      animation-duration: 0.4s;
+      animation-delay: calc(1450ms + var(--i) * 150ms);
+    }
+    /* Written in, highlighter and all: the floods paint first, the clip reveals both. */
+    .note-text {
+      animation: write 0.7s var(--ease-out-expo) backwards;
+      animation-delay: calc(1400ms + var(--i) * 150ms);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

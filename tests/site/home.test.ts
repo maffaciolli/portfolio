@@ -18,6 +18,23 @@ function cssOf(doc: HTMLElement): string {
   return [...inline, ...linked].join('\n');
 }
 
+/** The css with every @media block whose condition matches cut out, found by brace counting. */
+function withoutMedia(css: string, condition: RegExp): string {
+  let rest = css;
+  for (let match = new RegExp(`@media\\s*${condition.source}\\s*\\{`).exec(rest); match; ) {
+    let depth = 1;
+    let i = match.index + match[0].length;
+    while (i < rest.length && depth > 0) {
+      if (rest[i] === '{') depth++;
+      if (rest[i] === '}') depth--;
+      i++;
+    }
+    rest = rest.slice(0, match.index) + rest.slice(i);
+    match = new RegExp(`@media\\s*${condition.source}\\s*\\{`).exec(rest);
+  }
+  return rest;
+}
+
 /** The bodies of every @media block whose condition matches, found by brace counting, joined. */
 function mediaBlock(css: string, condition: RegExp): string {
   const bodies: string[] = [];
@@ -72,6 +89,14 @@ describe('home', () => {
     expect(doc.querySelectorAll('figure.diagram svg path').length).toBeGreaterThan(10);
     const reduced = mediaBlock(cssOf(doc), /\(prefers-reduced-motion:\s*reduce\)/);
     expect(reduced.replace(/\s+/g, '')).toContain('animation:none');
+  });
+
+  // An override inside `reduce` can lose on specificity; starting the motion only under `no-preference` cannot.
+  it('starts the drawing motion only when the visitor has not asked for reduced motion', () => {
+    const css = cssOf(page('index.html'));
+    const motion = /animation(?:-name)?\s*:[^;}]*\b(?:draw|write)\b/;
+    expect(mediaBlock(css, /\(prefers-reduced-motion:\s*no-preference\)/)).toMatch(motion);
+    expect(withoutMedia(css, /\(prefers-reduced-motion:\s*no-preference\)/)).not.toMatch(motion);
   });
 
   it('swaps to the vertical drawing at 720px and below', () => {
