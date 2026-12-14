@@ -13,8 +13,6 @@ export type Layout = 'wide' | 'narrow';
  */
 export type Stroke = { d: string; kind: 'box' | 'edge' | 'leader' | 'arrowhead'; ref: string; pass?: 2 };
 export type Label = { x: number; y: number; text: string; kind: 'title' | 'detail'; ref: string; size: number };
-/** A highlighter swipe behind one line of a marked note, rotated by `angle` degrees around its centre. */
-export type MarkRect = { x: number; y: number; w: number; h: number; angle: number };
 export type NoteModel = {
   id: string;
   /** Top-left of the text block. */
@@ -25,8 +23,8 @@ export type NoteModel = {
   size: number;
   href: string | null;
   target: string;
+  /** Highlighted: the svg draws the highlighter behind each line from the rendered text box, not from here. */
   mark: boolean;
-  marks: MarkRect[];
 };
 export type DiagramModel = { width: number; height: number; strokes: Stroke[]; labels: Label[]; notes: NoteModel[] };
 
@@ -44,11 +42,16 @@ export class DiagramError extends Error {
 /** Sizes in diagram units. The svg scales to its column, so these are proportions of the viewBox. */
 const TYPE = {
   wide: { title: 30, detail: 22, note: 24, wrap: 38, pad: 28, gap: 8, head: 12 },
-  narrow: { title: 20, detail: 15, note: 17, wrap: 30, pad: 16, gap: 6, head: 9 },
+  narrow: { title: 20, detail: 15, note: 18, wrap: 30, pad: 16, gap: 6, head: 9 },
 } as const;
 
-/** Average advance of the handwriting face, in em. Only used to place leader lines and highlighter swipes. */
-const CHAR_EM = 0.5;
+/**
+ * Average advance of the handwriting face (Kalam), in em, measured on the rendered page: 0.42–0.53
+ * depending on the glyphs (arrows and tildes are wide). Fit checks use the generous value so nothing
+ * spills; leader anchors use the typical one. Nothing that must hug the text (the highlighter) uses either.
+ */
+const FIT_EM = 0.5;
+const NOTE_EM = 0.44;
 const LINE = 1.25;
 
 // roughjs ships CommonJS (module.exports = rough) with types that declare an ES default export, so under
@@ -110,11 +113,14 @@ function anchor(box: Box, side: Side, along: number, gap: number): Point {
 
 const isAcross = (side: Side) => side === 'left' || side === 'right';
 
-/** Where a line from `from` to `to` leaves and arrives: it leaves aiming at the target and arrives in line with where it left, so lines stay short and close to straight. */
-function link(from: Box, to: Box, gapFrom: number, gapTo: number): [Point, Point] {
+/**
+ * Where a line from `from` to `to` leaves and arrives: it leaves aiming at the target (or along `lane` when
+ * the layout names one) and arrives in line with where it left, so lines stay short and close to straight.
+ */
+function link(from: Box, to: Box, gapFrom: number, gapTo: number, lane?: number): [Point, Point] {
   const side = facing(from, to);
   const axis = isAcross(side) ? 1 : 0;
-  const start = anchor(from, side, centerOf(to)[axis], gapFrom);
+  const start = anchor(from, side, lane ?? centerOf(to)[axis], gapFrom);
   return [start, anchor(to, OPPOSITE[side], start[axis], gapTo)];
 }
 
@@ -228,7 +234,7 @@ export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramMode
     fitsWidth(`node ${node.id}`, box.x + box.w);
     if (box.y + box.h > height) unfit.push(`${where}: node ${node.id} runs past the bottom edge`);
     for (const [text, size] of [[node.label[lang], type.title], [node.detail?.[lang], type.detail]] as const) {
-      if (text && text.length * size * CHAR_EM + type.pad > box.w) {
+      if (text && text.length * size * FIT_EM + type.pad > box.w) {
         unfit.push(`${where}: "${text}" is wider than its box ${node.id} (${box.w})`);
       }
     }
@@ -251,7 +257,7 @@ export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramMode
     const from = boxes.get(edge.from);
     const to = boxes.get(edge.to);
     if (!shown(edge.in) || !from || !to) continue;
-    const [start, end] = link(from, to, type.gap, type.gap);
+    const [start, end] = link(from, to, type.gap, type.gap, edge[layout]?.along);
     const ref = `edge:${edge.from}:${edge.to}`;
     const { line, head } = arrow(start, end, `${def.id}:${ref}`, type.head);
     strokes.push({ d: line, kind: 'edge', ref }, { d: head, kind: 'arrowhead', ref });
@@ -262,13 +268,13 @@ export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramMode
     const target = boxes.get(note.target);
     if (!shown(note.in) || !target) continue;
     const result = note.result ? RESULTS[note.result] : undefined;
+    const { x, y } = note[layout];
     const lines = wrap(noteTokens(note.text[lang], result, lang), type.wrap);
     const size = type.note;
-    const { x, y } = note[layout];
     const baselines = lines.map((_, i) => y + size * (0.9 + i * LINE));
-    const widthOf = (line: string) => line.length * size * CHAR_EM;
+    const widthOf = (line: string) => line.length * size * NOTE_EM;
     const block: Box = { x, y, w: Math.max(...lines.map(widthOf)), h: size * (1.2 + (lines.length - 1) * LINE) };
-    fitsWidth(`note ${note.id}`, block.x + block.w);
+    fitsWidth(`note ${note.id}`, x + Math.max(...lines.map((line) => line.length * size * FIT_EM)));
     if (block.y + block.h > height) unfit.push(`${where}: note ${note.id} runs past the bottom edge`);
 
     const [start, end] = link(block, target, type.gap / 2, type.gap);
@@ -277,15 +283,6 @@ export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramMode
     strokes.push({ d: line, kind: 'leader', ref }, { d: head, kind: 'arrowhead', ref });
 
     const slug = result?.case ?? note.case;
-    const marks = note.mark
-      ? lines.map((text, i) => ({
-          x: x - size * 0.25,
-          y: baselines[i]! - size * 0.6,
-          w: widthOf(text) + size * 0.5,
-          h: size * 0.78,
-          angle: ((seedOf(`${def.id}:${ref}:mark:${i}`) % 13) - 6) / 10,
-        }))
-      : [];
     notes.push({
       id: note.id,
       x,
@@ -296,7 +293,6 @@ export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramMode
       href: slug && published.has(slug) ? localePath(lang, `/work/${slug}`) : null,
       target: note.target,
       mark: note.mark,
-      marks,
     });
   }
 

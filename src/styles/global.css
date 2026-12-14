@@ -1,0 +1,232 @@
+/*
+ * The engineering notebook: smooth paper, ink, a blue pen for annotations and a highlighter that only
+ * goes under measured results. Dark is graphite paper with chalk ink. The theme follows the system
+ * unless the toggle stored a choice in data-theme (set before first paint in Base.astro).
+ */
+:root {
+  color-scheme: light;
+  --paper: #fbfaf7;
+  --ink: #1d1d1f;
+  --muted: #5f5f66;
+  --pen: #3a5bd9;
+  --mark: #ffe66d;
+  --on-mark: #1d1d1f;
+  --mark-band: 55%;
+  --rule: color-mix(in srgb, var(--ink) 14%, transparent);
+
+  --pad: clamp(1.25rem, 6.67vw, 6rem);
+  --page: 90rem;
+  --measure: 68ch;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --paper: #1e1f22;
+    --ink: #ecebe6;
+    --muted: #a3a29c;
+    --pen: #9db0ff;
+    --mark: #e9cf5c;
+    --mark-band: 84%;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #1e1f22;
+  --ink: #ecebe6;
+  --muted: #a3a29c;
+  --pen: #9db0ff;
+  --mark: #e9cf5c;
+  --mark-band: 84%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: color-mix(in srgb, var(--ink) 28%, transparent) transparent;
+  scroll-padding-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  caret-color: var(--pen);
+  font-family: var(--font-text), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: text-decoration-color 0.15s ease-out;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+::selection {
+  background: var(--mark);
+  color: var(--on-mark);
+}
+
+/* A highlighter stroke under the lower part of the line, never a filled box. */
+mark {
+  color: inherit;
+  background: linear-gradient(transparent var(--mark-band), var(--mark) var(--mark-band));
+  padding-inline: 0.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Dates and periods line up. */
+time,
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.page {
+  width: 100%;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  top: 0.75rem;
+  left: var(--pad);
+  z-index: 10;
+  padding: 0.5rem 0.875rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+/* Buttons are ink on paper: a filled one for the main action, an outlined one beside it. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease-out,
+    border-color 0.15s ease-out,
+    color 0.15s ease-out;
+}
+
+.btn:hover {
+  background: var(--pen);
+  border-color: var(--pen);
+  color: var(--paper);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn.ghost:hover {
+  background: transparent;
+  border-color: var(--pen);
+  color: var(--pen);
+}
+
+/* Sections read like notebook pages: the heading sits in the margin, the content beside it. */
+.section {
+  display: grid;
+  grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr);
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: 1.5rem;
+  padding-block: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--rule);
+}
+
+.section > h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.section-body {
+  max-width: var(--measure);
+}
+
+@media (max-width: 720px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

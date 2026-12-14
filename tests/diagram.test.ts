@@ -78,6 +78,24 @@ describe('renderDiagram', () => {
     expect(lines.some((line) => line.includes('plaintext password storage'))).toBe(true);
   });
 
+  it('runs an edge along the lane its layout names', () => {
+    const def = DiagramSchema.parse({
+      id: 'lane',
+      size: { wide: { w: 960, h: 400 }, narrow: { w: 360, h: 400 } },
+      nodes: ['top', 'bottom'].map((id, i) => ({
+        id,
+        label: { en: id, pt: id },
+        wide: { x: 40 + i * 600, y: 100, w: 240, h: 100 },
+        narrow: { x: 16, y: 20 + i * 240, w: 328, h: 80 },
+      })),
+      edges: [{ from: 'top', to: 'bottom', narrow: { along: 278 } }],
+    });
+    const edge = renderDiagram(def, { layout: 'narrow', lang: 'en', published: none }).strokes.find((s) => s.kind === 'edge')!;
+    const [x] = /^M\s*(-?[\d.]+)/.exec(edge.d)!.slice(1).map(Number);
+    // Without the lane the edge would leave from the middle (x = 180); rough.js jitters a few units.
+    expect(Math.abs(x! - 278)).toBeLessThan(8);
+  });
+
   it('filters by state', () => {
     const before = renderDiagram(sped, { layout: 'wide', lang: 'en', state: 'before', published: none });
     expect(before.strokes.some((s) => s.ref === 'batch')).toBe(false);

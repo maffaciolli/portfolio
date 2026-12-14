@@ -1,0 +1,61 @@
+# The home page diagram: the kind of system I work on, and where each result happened.
+# A composite of the systems at VendaBem, Conecta and CIGAM, not one company's architecture (NDA:
+# only stack names, no internals). Numbers come from src/data/results.ts, never from here.
+# Positions are in diagram units: wide is 1248 across (the column at 1440 px), narrow is 360 (a phone).
+id: home
+size:
+  wide: { w: 1248, h: 470 }
+  narrow: { w: 360, h: 740 }
+nodes:
+  - id: screens
+    label: { en: Screens, pt: Telas }
+    detail: { en: "Nuxt · Vue · Angular", pt: "Nuxt · Vue · Angular" }
+    wide: { x: 24, y: 170, w: 300, h: 140 }
+    narrow: { x: 16, y: 84, w: 328, h: 76 }
+  - id: apis
+    label: { en: APIs, pt: APIs }
+    detail: { en: ".NET 10 · Django · FastAPI", pt: ".NET 10 · Django · FastAPI" }
+    wide: { x: 474, y: 170, w: 330, h: 140 }
+    narrow: { x: 16, y: 430, w: 328, h: 76 }
+  - id: database
+    label: { en: Database, pt: Banco de dados }
+    detail: { en: "SQL Server · Oracle", pt: "SQL Server · Oracle" }
+    wide: { x: 924, y: 170, w: 300, h: 140 }
+    narrow: { x: 8, y: 566, w: 184, h: 76 }
+  - id: kafka
+    label: { en: Kafka events, pt: Eventos Kafka }
+    wide: { x: 529, y: 390, w: 240, h: 70 }
+    narrow: { x: 200, y: 566, w: 152, h: 76 }
+edges:
+  # On a phone the notes sit in the gap on the left, so this arrow runs down the right-hand lane.
+  - { from: screens, to: apis, narrow: { along: 278 } }
+  - { from: apis, to: database }
+  - { from: apis, to: kafka }
+notes:
+  # Target confirmed in the case interview (plan Task 13); changing it is only this file.
+  - id: invoice
+    target: screens
+    text: { en: "invoice entry screen, 1,000+ items", pt: "tela de nota de entrada, 1.000+ itens" }
+    result: invoice
+    mark: true
+    wide: { x: 24, y: 30 }
+    narrow: { x: 8, y: 6 }
+  - id: security
+    target: apis
+    text: { en: "security audit, unprompted", pt: "auditoria de segurança por iniciativa própria" }
+    result: security
+    wide: { x: 500, y: 6 }
+    narrow: { x: 8, y: 266 }
+  - id: sped
+    target: database
+    text: { en: "SPED ECD fiscal filing", pt: "geração do SPED ECD" }
+    result: sped
+    mark: true
+    wide: { x: 800, y: 360 }
+    narrow: { x: 8, y: 678 }
+  - id: tef
+    target: screens
+    text: { en: "card payments (TEF) moved to the front-end", pt: "pagamento com cartão (TEF) levado pro front-end" }
+    case: tef-payments
+    wide: { x: 24, y: 350 }
+    narrow: { x: 8, y: 192 }

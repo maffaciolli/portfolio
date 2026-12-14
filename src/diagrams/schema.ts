@@ -5,7 +5,10 @@ import { RESULT_IDS } from '../data/results.ts';
 const nonEmpty = z.string().trim().min(1);
 const localized = z.strictObject({ en: nonEmpty, pt: nonEmpty });
 const box = z.strictObject({ x: z.number(), y: z.number(), w: z.number().positive(), h: z.number().positive() });
+/** Where a note's text block starts (its top-left corner). */
 const point = z.strictObject({ x: z.number(), y: z.number() });
+/** Optional lane for an edge in one layout: the x (top/bottom sides) or y (left/right sides) it runs along. */
+const lane = z.strictObject({ along: z.number() }).optional();
 const size = z.strictObject({ w: z.number().positive(), h: z.number().positive() });
 /** States an element belongs to (e.g. ["after"]). Absent means every state. */
 const states = z.array(nonEmpty).optional();
@@ -30,7 +33,9 @@ export const DiagramSchema = z.strictObject({
       }),
     )
     .min(1),
-  edges: z.array(z.strictObject({ from: nonEmpty, to: nonEmpty, in: states })).default([]),
+  edges: z
+    .array(z.strictObject({ from: nonEmpty, to: nonEmpty, in: states, wide: lane, narrow: lane }))
+    .default([]),
   notes: z
     .array(
       z.strictObject({
