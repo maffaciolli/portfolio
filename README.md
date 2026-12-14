@@ -23,7 +23,8 @@ npm run cv -- --private # also private/out/*-private.pdf, with private/contact.y
 
 This repository is public, so only publishable data lives here. Phone number and anything else personal go in
 `private/contact.yaml`, which is git-ignored and only merged into the PDFs built with `--private`; the build
-refuses to write those PDFs outside a `private/` directory.
+refuses to write those PDFs anywhere but inside the repository's own `private/` directory, and refuses a contact
+file without a phone.
 
 ## Layout
 

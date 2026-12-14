@@ -12,6 +12,12 @@ const run = promisify(execFile);
 export const MAX_PAGES = 2;
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
+const PRIVATE_DIR = path.join(ROOT, 'private');
+
+function isInside(child: string, parent: string): boolean {
+  const rel = path.relative(parent, child);
+  return rel !== '' && !rel.startsWith('..') && !path.isAbsolute(rel);
+}
 
 export class CvBuildError extends Error {
   constructor(message: string) {
@@ -26,12 +32,16 @@ export async function buildCv(opts: BuildOptions): Promise<{ pdfPath: string; pa
   const isPrivate = opts.privatePath !== undefined;
   const outDir = path.resolve(opts.outDir);
 
-  if (isPrivate && !outDir.split(path.sep).includes('private')) {
-    throw new CvBuildError('private build must write inside a private/ directory');
+  // Only <repo>/private is git-ignored and never published; a folder merely named "private" elsewhere is not.
+  if (isPrivate && !isInside(outDir, PRIVATE_DIR)) {
+    throw new CvBuildError("private build must write inside the repo's private/ directory");
   }
   const contact = isPrivate ? loadPrivate(opts.privatePath!) : null;
   if (isPrivate && contact === null) {
     throw new CvBuildError(`${opts.privatePath} not found`);
+  }
+  if (isPrivate && !contact?.phone) {
+    throw new CvBuildError(`${opts.privatePath} has no phone`);
   }
 
   const name = `cv-${opts.lang}${isPrivate ? '-private' : ''}`;

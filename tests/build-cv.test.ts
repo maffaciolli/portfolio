@@ -1,15 +1,25 @@
-import { existsSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { mkdtemp } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildCv, type BuildOptions } from '../scripts/lib/build.ts';
 import { checkPdf } from '../scripts/lib/pdf-check.ts';
+import { loadPrivate } from '../scripts/lib/private-contact.ts';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+// Private builds may only write under <repo>/private, so their test output goes there (git-ignored).
+const privateTestDir = path.join(ROOT, 'private', `test-${randomUUID()}`);
 
 let tmp: string;
 
 beforeAll(async () => {
   tmp = await mkdtemp(path.join(os.tmpdir(), 'cv-build-'));
+});
+
+afterAll(() => {
+  rmSync(privateTestDir, { recursive: true, force: true });
 });
 
 async function build(opts: BuildOptions) {
@@ -59,27 +69,59 @@ describe('buildCv', { timeout: 60_000 }, () => {
     }
   });
 
-  it('public build never contains the phone', async () => {
-    expect(existsSync('tests/fixtures/contact.yaml')).toBe(true);
-    const { text } = await build({ cvPath: 'tests/fixtures/cv.valid.yaml', lang: 'en', outDir: path.join(tmp, 'public') });
-    expect(text).not.toContain('90000-1234');
+  it('public build never reads the default private contact file', async () => {
+    // The real private/contact.yaml when it exists (local), a fake one otherwise (CI).
+    const contactPath = path.join(ROOT, 'private', 'contact.yaml');
+    const created = !existsSync(contactPath);
+    if (created) {
+      mkdirSync(path.dirname(contactPath), { recursive: true });
+      writeFileSync(contactPath, 'phone: "+55 11 90000-1234"\n');
+    }
+    try {
+      const phone = loadPrivate(contactPath)!.phone!;
+      const { text } = await build({ cvPath: 'tests/fixtures/cv.valid.yaml', lang: 'en', outDir: path.join(tmp, 'public') });
+      const json = JSON.parse(readFileSync(path.join(ROOT, 'build', 'cv-en.json'), 'utf8'));
+      // Booleans, so a failure never prints the real phone.
+      expect(text.includes(phone)).toBe(false);
+      expect('phone' in json.basics).toBe(false);
+    } finally {
+      if (created) rmSync(contactPath);
+    }
   });
 
   it('private build includes the phone', async () => {
     const { text } = await build({
       cvPath: 'tests/fixtures/cv.valid.yaml',
       lang: 'en',
-      outDir: path.join(tmp, 'private', 'out'),
+      outDir: path.join(privateTestDir, 'out'),
       privatePath: 'tests/fixtures/contact.yaml',
     });
     expect(text).toContain('90000-1234');
   });
 
+  const refused = /inside the repo's private\/ directory/;
+
   it('private build refuses a non-private outDir', async () => {
     const outDir = path.join(tmp, 'dist');
     await expect(
       buildCv({ cvPath: 'tests/fixtures/cv.valid.yaml', lang: 'en', outDir, privatePath: 'tests/fixtures/contact.yaml' }),
-    ).rejects.toThrow(/inside a private\/ directory/);
+    ).rejects.toThrow(refused);
+    expect(existsSync(path.join(outDir, 'cv-en-private.pdf'))).toBe(false);
+  });
+
+  it('private build refuses a "private" folder outside the repo', async () => {
+    const outDir = path.join(tmp, 'private', 'out');
+    await expect(
+      buildCv({ cvPath: 'tests/fixtures/cv.valid.yaml', lang: 'en', outDir, privatePath: 'tests/fixtures/contact.yaml' }),
+    ).rejects.toThrow(refused);
+    expect(existsSync(path.join(outDir, 'cv-en-private.pdf'))).toBe(false);
+  });
+
+  it('private build refuses dist/private inside the repo', async () => {
+    const outDir = path.join(ROOT, 'dist', `private-${randomUUID()}`, 'private');
+    await expect(
+      buildCv({ cvPath: 'tests/fixtures/cv.valid.yaml', lang: 'en', outDir, privatePath: 'tests/fixtures/contact.yaml' }),
+    ).rejects.toThrow(refused);
     expect(existsSync(path.join(outDir, 'cv-en-private.pdf'))).toBe(false);
   });
 
@@ -88,10 +130,21 @@ describe('buildCv', { timeout: 60_000 }, () => {
       buildCv({
         cvPath: 'tests/fixtures/cv.valid.yaml',
         lang: 'en',
-        outDir: path.join(tmp, 'private', 'missing'),
+        outDir: path.join(privateTestDir, 'missing'),
         privatePath: 'tests/fixtures/nao-existe.yaml',
       }),
     ).rejects.toThrow(/nao-existe\.yaml not found/);
+  });
+
+  it('private build fails when the contact file has no phone', async () => {
+    await expect(
+      buildCv({
+        cvPath: 'tests/fixtures/cv.valid.yaml',
+        lang: 'en',
+        outDir: path.join(privateTestDir, 'empty'),
+        privatePath: 'tests/fixtures/contact.empty.yaml',
+      }),
+    ).rejects.toThrow(/contact\.empty\.yaml has no phone/);
   });
 
   it('fails when the CV exceeds 2 pages and leaves no PDF behind', async () => {
