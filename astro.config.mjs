@@ -1,4 +1,5 @@
 import { defineConfig, fontProviders } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import vue from '@astrojs/vue';
 import { SITE } from './src/i18n/paths.ts';
 
@@ -7,6 +8,8 @@ import { SITE } from './src/i18n/paths.ts';
 export default defineConfig({
   site: SITE,
   outDir: process.env.SITE_OUT_DIR ?? 'dist/site',
+  // The Worker serves work/x/index.html at /work/x (html_handling: drop-trailing-slash), so no URL ends in "/".
+  trailingSlash: 'never',
   // Astro 7 defaults to JSX whitespace rules, which drop spaces between inline elements.
   compressHTML: true,
   i18n: {
@@ -14,7 +17,13 @@ export default defineConfig({
     defaultLocale: 'en',
     routing: { prefixDefaultLocale: false },
   },
-  integrations: [vue()],
+  integrations: [
+    vue(),
+    sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en', pt: 'pt-BR' } },
+      filter: (page) => !page.includes('/404'),
+    }),
+  ],
   fonts: [
     {
       provider: fontProviders.fontsource(),

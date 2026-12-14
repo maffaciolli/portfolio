@@ -1,0 +1,215 @@
+---
+import { RESULTS, formatResult } from '../data/results.ts';
+import type { DiagramDef } from '../diagrams/schema.ts';
+import { localePath, type Lang } from '../i18n/paths.ts';
+import { t, type StringKey } from '../i18n/strings.ts';
+import Base from '../layouts/Base.astro';
+import { splitSections } from '../lib/case-body.ts';
+import { getCaseGroups, getDiagrams } from '../lib/content.ts';
+import { getCv } from '../lib/cv.ts';
+import { ContentError, neighbors, type CaseGroup } from '../lib/work.ts';
+import Diagram from './Diagram.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+
+interface Props {
+  lang: Lang;
+  group: CaseGroup;
+}
+
+const { lang, group } = Astro.props;
+const { slug } = group;
+const entry = group[lang];
+const { data } = entry;
+const path = `/work/${slug}`;
+
+const cv = getCv();
+const company = cv.experience.find((e) => e.id === data.experience)!.company;
+const [context, work, resultSection] = splitSections(entry.html ?? '', lang, slug);
+// The measured result opens the Result section, right under its heading.
+const headingEnd = resultSection.indexOf('</h2>') + '</h2>'.length;
+const result = data.result ? RESULTS[data.result] : undefined;
+
+const groups = await getCaseGroups();
+const published = new Set(groups.map((g) => g.slug));
+const { prev, next } = neighbors(groups, slug);
+
+// Full cases show their diagram; one with states [before, after] is drawn once per state on the same grid.
+const CAPTIONS: Record<string, StringKey> = { before: 'diagram.before', after: 'diagram.after' };
+let drawings: { def: DiagramDef; state?: string; caption: string }[] = [];
+if (data.kind === 'full' && data.diagram) {
+  const def = (await getDiagrams()).get(data.diagram)!;
+  const unknown = (def.states ?? []).filter((s) => !CAPTIONS[s]);
+  if (unknown.length > 0) throw new ContentError([`${def.id}: no caption for state ${unknown.join(', ')}`]);
+  drawings = def.states
+    ? def.states.map((state) => ({ def, state, caption: t(lang, CAPTIONS[state]!) }))
+    : [{ def, caption: data.title }];
+}
+---
+
+<Base lang={lang} path={path} title={`${data.title} · ${cv.basics.name}`} description={data.summary}>
+  <SiteHeader lang={lang} path={path} hasCases={true} />
+  <main id="main" class="page">
+    <article class="case">
+      <header class="head">
+        <h1>{data.title}</h1>
+        <p class="lead">{data.summary}</p>
+        <p class="meta tnum">{company} · {data.period}</p>
+        <p class="stack"><span class="visually-hidden">{t(lang, 'case.stack')}: </span>{data.stack.join(' · ')}</p>
+      </header>
+
+      <div class="prose" set:html={context + work} />
+
+      {
+        drawings.length > 0 && (
+          <div class="drawings">
+            {drawings.map((d) => (
+              <Diagram def={d.def} lang={lang} state={d.state} published={published} caption={d.caption} />
+            ))}
+          </div>
+        )
+      }
+
+      <div class="prose">
+        <Fragment set:html={resultSection.slice(0, headingEnd)} />
+        {
+          result && (
+            <p class="result">
+              <mark>
+                {result.label[lang]}: {formatResult(result, lang)}
+              </mark>
+            </p>
+          )
+        }
+        <Fragment set:html={resultSection.slice(headingEnd)} />
+      </div>
+    </article>
+
+    {
+      (prev || next) && (
+        <nav class="pager" aria-label={t(lang, 'case.more')}>
+          {prev && (
+            <a class="prev" rel="prev" href={localePath(lang, `/work/${prev.slug}`)}>
+              <span class="dir">← {t(lang, 'case.prev')}</span>
+              <span class="title">{prev[lang].data.title}</span>
+            </a>
+          )}
+          {next && (
+            <a class="next" rel="next" href={localePath(lang, `/work/${next.slug}`)}>
+              <span class="dir">{t(lang, 'case.next')} →</span>
+              <span class="title">{next[lang].data.title}</span>
+            </a>
+          )}
+        </nav>
+      )
+    }
+  </main>
+  <SiteFooter lang={lang} />
+</Base>
+
+<style>
+  .case {
+    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+  }
+  .head,
+  .prose {
+    max-width: var(--measure);
+  }
+  h1 {
+    font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+  .lead {
+    margin: 1rem 0 0;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    line-height: 1.45;
+  }
+  .meta {
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  /* The stack, jotted in pen like the one on the home page. */
+  .stack {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-hand), cursive;
+    font-size: 1.25rem;
+    color: var(--pen);
+  }
+  .prose :global(h2) {
+    margin-top: 2.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 1rem 0 0;
+  }
+  .prose :global(li + li) {
+    margin-top: 0.375rem;
+  }
+  .prose :global(code) {
+    font-size: 0.9em;
+  }
+  .drawings {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    max-width: 60rem;
+    margin-top: 2.75rem;
+  }
+  /* Before and After label their drawing from above, in pen, so neither reads as the other's caption. */
+  .drawings :global(figure.diagram) {
+    display: flex;
+    flex-direction: column;
+  }
+  .drawings :global(figcaption) {
+    order: -1;
+    margin: 0 0 0.5rem;
+    font-family: var(--font-hand), cursive;
+    font-size: 1.5rem;
+    color: var(--pen);
+  }
+  .result {
+    font-weight: 600;
+    font-size: 1.125rem;
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    padding-block: 2rem 3rem;
+    border-top: 1px solid var(--rule);
+  }
+  .pager a {
+    display: grid;
+    gap: 0.25rem;
+    text-decoration: none;
+  }
+  .pager a:hover .title {
+    text-decoration-line: underline;
+  }
+  .next {
+    grid-column: 2;
+    text-align: right;
+  }
+  .dir {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .title {
+    font-weight: 600;
+    text-underline-offset: 0.22em;
+  }
+  @media (max-width: 560px) {
+    .pager {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .next {
+      grid-column: 1;
+    }
+  }
+</style>

@@ -24,7 +24,8 @@ export const WorkSchema = z.strictObject({
 });
 
 export type WorkData = z.infer<typeof WorkSchema>;
-export type WorkEntry = { id: string; data: WorkData; body?: string };
+/** `html` is the Markdown body as the content layer rendered it. */
+export type WorkEntry = { id: string; data: WorkData; html?: string };
 export type CaseGroup = { slug: CaseSlug; en: WorkEntry; pt: WorkEntry };
 
 export class ContentError extends Error {
