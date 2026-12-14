@@ -12,6 +12,8 @@
   --mark: #ffe66d;
   --on-mark: #1d1d1f;
   --mark-band: 55%;
+  /* Text on the highlighter: the page ink in light, where the band sits low; dark ink on the full band in dark. */
+  --mark-ink: var(--ink);
   --rule: color-mix(in srgb, var(--ink) 14%, transparent);
 
   --pad: clamp(1.25rem, 6.67vw, 6rem);
@@ -28,7 +30,8 @@
     --muted: #a3a29c;
     --pen: #9db0ff;
     --mark: #e9cf5c;
-    --mark-band: 84%;
+    --mark-band: 8%;
+    --mark-ink: var(--on-mark);
   }
 }
 
@@ -39,7 +42,8 @@
   --muted: #a3a29c;
   --pen: #9db0ff;
   --mark: #e9cf5c;
-  --mark-band: 84%;
+  --mark-band: 8%;
+  --mark-ink: var(--on-mark);
 }
 
 *,
@@ -113,9 +117,9 @@ a:hover {
   color: var(--on-mark);
 }
 
-/* A highlighter stroke under the lower part of the line, never a filled box. */
+/* A highlighter stroke: under the lower part of the line in light, behind the whole word in dark. */
 mark {
-  color: inherit;
+  color: var(--mark-ink);
   background: linear-gradient(transparent var(--mark-band), var(--mark) var(--mark-band));
   padding-inline: 0.1em;
   -webkit-box-decoration-break: clone;
