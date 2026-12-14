@@ -41,6 +41,13 @@ describe('buildCv', { timeout: 60_000 }, () => {
     }
   });
 
+  it('ligatures extract as plain letters (ft, fk, fi, ffi)', async () => {
+    const { text } = await build({ cvPath: 'tests/fixtures/cv.special-chars.yaml', lang: 'en', outDir: path.join(tmp, 'ligatures') });
+    for (const expected of ['Microsoft', 'software', 'Kafka', 'fine-tuned', 'affinity']) {
+      expect(text).toContain(expected);
+    }
+  });
+
   it('public build never contains the phone', async () => {
     expect(existsSync('tests/fixtures/contact.yaml')).toBe(true);
     const { text } = await build({ cvPath: 'tests/fixtures/cv.valid.yaml', lang: 'en', outDir: path.join(tmp, 'public') });
