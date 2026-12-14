@@ -1,0 +1,14 @@
+---
+import CasePage from '../../../components/CasePage.astro';
+import { getCaseGroups } from '../../../lib/content.ts';
+import type { CaseGroup } from '../../../lib/work.ts';
+
+// Only published cases get a page; a draft has no file in the collection, so it has no route.
+export async function getStaticPaths() {
+  return (await getCaseGroups()).map((group) => ({ params: { slug: group.slug }, props: { group } }));
+}
+
+const { group } = Astro.props as { group: CaseGroup };
+---
+
+<CasePage lang="pt" group={group} />

@@ -8,15 +8,19 @@
     "cv": "node scripts/build-cv.ts",
     "build": "npm run cv && astro build && node scripts/copy-cv.ts",
     "dev": "astro dev",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "preview:drafts": "node scripts/preview-drafts.ts"
   },
   "type": "module",
   "private": true,
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@astrojs/vue": "^7.1.7",
+    "@fontsource/figtree": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.5.1",
     "roughjs": "4.6",
+    "satori": "^0.65.0",
     "unpdf": "^3.1.0",
     "vue": "^3.5.47",
     "yaml": "^2.9.1",

@@ -34,6 +34,20 @@ export const STRINGS = {
   'section.skills': { en: 'Skills', pt: 'Competências' },
   'section.contact': { en: 'Contact', pt: 'Contato' },
   'footer.source': { en: 'Source on GitHub', pt: 'Código no GitHub' },
+
+  'case.stack': { en: 'Stack', pt: 'Stack' },
+  'case.more': { en: 'More case studies', pt: 'Mais estudos de caso' },
+  'case.prev': { en: 'Previous', pt: 'Anterior' },
+  'case.next': { en: 'Next', pt: 'Próximo' },
+  'diagram.before': { en: 'Before', pt: 'Antes' },
+  'diagram.after': { en: 'After', pt: 'Depois' },
+
+  'notFound.title': { en: 'Page not found', pt: 'Página não encontrada' },
+  'notFound.text': {
+    en: 'This page is not in the notebook. The address may be mistyped, or the page has moved.',
+    pt: 'Esta página não está no caderno. O endereço pode estar errado, ou a página mudou de lugar.',
+  },
+  'notFound.home': { en: 'Go to the home page', pt: 'Ir para o início' },
 } as const satisfies Record<string, { en: string; pt: string }>;
 
 export type StringKey = keyof typeof STRINGS;

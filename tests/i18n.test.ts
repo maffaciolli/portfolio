@@ -5,7 +5,7 @@ import { STRINGS } from '../src/i18n/strings.ts';
 describe('localePath', () => {
   it.each([
     ['en', '/', '/'],
-    ['pt', '/', '/pt/'],
+    ['pt', '/', '/pt'],
     ['en', '/work/sped-ecd', '/work/sped-ecd'],
     ['pt', '/work/sped-ecd', '/pt/work/sped-ecd'],
   ] as const)('%s %s -> %s', (lang, path, want) => {

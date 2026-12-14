@@ -16,7 +16,7 @@ export async function getDiagrams(): Promise<Map<string, DiagramDef>> {
 /** Published case studies (both languages, validated against data/cv.yaml), in display order. */
 export async function getCaseGroups(): Promise<CaseGroup[]> {
   const entries = await getCollection('work');
-  const groups = groupCases(entries.map((entry) => ({ id: entry.id, data: entry.data, body: entry.body })));
+  const groups = groupCases(entries.map((entry) => ({ id: entry.id, data: entry.data, html: entry.rendered?.html })));
   const diagramIds = new Set((await getDiagrams()).keys());
   const cv = getCv();
   const issues = groups.flatMap((group) => checkRefs(group, cv, diagramIds));

@@ -11,7 +11,7 @@ describe('base layout', () => {
 
   it.each(['index.html', 'pt/index.html'])('%s links the Portuguese home with hreflang', (file) => {
     const link = page(file).querySelector('link[rel="alternate"][hreflang="pt-BR"]');
-    expect(link?.getAttribute('href')).toBe('https://maffaciolli.dev/pt/');
+    expect(link?.getAttribute('href')).toBe('https://maffaciolli.dev/pt');
   });
 
   it.each(['index.html', 'pt/index.html'])('%s shows the name as the only h1', (file) => {
