@@ -1,0 +1,73 @@
+---
+import { localize } from '../../../scripts/lib/localize.ts';
+import type { Lang } from '../../i18n/paths.ts';
+import { t } from '../../i18n/strings.ts';
+import { getCv } from '../../lib/cv.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+// The same newest-first order and period format as the PDF CV.
+const { experience } = localize(getCv(), lang, null);
+---
+
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <h2 id="experience-title">{t(lang, 'section.experience')}</h2>
+  <ol class="section-body">
+    {
+      experience.map((job) => (
+        <li>
+          <span class="period tnum">{job.period}</span>
+          <span class="job">
+            <strong>{job.company}</strong>
+            <span class="role">{job.role}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    gap: 0.25rem 1.5rem;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  li:first-child {
+    padding-top: 0;
+  }
+  .period {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    padding-top: 0.125rem;
+  }
+  .job {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.75rem;
+  }
+  strong {
+    font-weight: 700;
+  }
+  .role {
+    color: var(--muted);
+  }
+  @media (max-width: 560px) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .period {
+      order: 1;
+    }
+  }
+</style>

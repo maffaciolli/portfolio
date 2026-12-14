@@ -1,0 +1,33 @@
+---
+import type { Lang } from '../i18n/paths.ts';
+import { t } from '../i18n/strings.ts';
+import { getCv } from '../lib/cv.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { name } = getCv().basics;
+---
+
+<footer class="site-footer page">
+  <p>{name}</p>
+  <a href="https://github.com/maffaciolli/portfolio">{t(lang, 'footer.source')}</a>
+</footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 2rem 2.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  p {
+    margin: 0;
+  }
+</style>

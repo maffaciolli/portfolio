@@ -27,6 +27,12 @@ describe('alternates', () => {
   });
 });
 
+describe('home intro', () => {
+  it.each(['en', 'pt'] as const)('highlights a phrase that is really in the %s sentence', (lang) => {
+    expect(STRINGS['home.intro'][lang]).toContain(STRINGS['home.introMark'][lang]);
+  });
+});
+
 describe('STRINGS', () => {
   it('has a non-empty en and pt text for every key', () => {
     for (const [key, text] of Object.entries(STRINGS)) {

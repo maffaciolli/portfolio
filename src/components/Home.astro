@@ -1,0 +1,51 @@
+---
+import type { Lang } from '../i18n/paths.ts';
+import { t } from '../i18n/strings.ts';
+import Base from '../layouts/Base.astro';
+import { getCaseGroups } from '../lib/content.ts';
+import { getCv } from '../lib/cv.ts';
+import { getHomeDiagram } from '../lib/home-diagram.ts';
+import Diagram from './Diagram.astro';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import Cases from './home/Cases.astro';
+import Contact from './home/Contact.astro';
+import Experience from './home/Experience.astro';
+import Intro from './home/Intro.astro';
+import Skills from './home/Skills.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { basics } = getCv();
+const groups = await getCaseGroups();
+const published = new Set(groups.map((g) => g.slug));
+---
+
+<Base lang={lang} path="/" title={`${basics.name} · ${basics.title[lang]}`} description={basics.summary[lang]}>
+  <SiteHeader lang={lang} path="/" hasCases={groups.length > 0} />
+  <main id="main" class="page">
+    <section class="hero" aria-label={basics.name}>
+      <Intro lang={lang} />
+      <div class="drawing">
+        <Diagram def={getHomeDiagram()} lang={lang} published={published} caption={t(lang, 'home.diagramCaption')} />
+      </div>
+    </section>
+    {groups.length > 0 && <Cases lang={lang} groups={groups} />}
+    <Experience lang={lang} />
+    <Skills lang={lang} />
+    <Contact lang={lang} />
+  </main>
+  <SiteFooter lang={lang} />
+</Base>
+
+<style>
+  .hero {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .drawing {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+</style>

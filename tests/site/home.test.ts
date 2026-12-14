@@ -1,0 +1,89 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import type { HTMLElement } from 'node-html-parser';
+import { describe, expect, it } from 'vitest';
+import { OUT, page } from './helpers.ts';
+
+const PAGES = [
+  ['index.html', ''],
+  ['pt/index.html', '/pt'],
+] as const;
+
+/** Every stylesheet the page ships: inline <style> blocks and linked files from the build. */
+function cssOf(doc: HTMLElement): string {
+  const inline = doc.querySelectorAll('style').map((s) => s.text);
+  const linked = doc
+    .querySelectorAll('link[rel="stylesheet"]')
+    .map((l) => readFileSync(path.join(OUT, l.getAttribute('href')!), 'utf8'));
+  return [...inline, ...linked].join('\n');
+}
+
+/** The bodies of every @media block whose condition matches, found by brace counting, joined. */
+function mediaBlock(css: string, condition: RegExp): string {
+  const bodies: string[] = [];
+  for (const match of css.matchAll(new RegExp(`@media\\s*${condition.source}\\s*\\{`, 'g'))) {
+    let depth = 1;
+    let i = match.index + match[0].length;
+    const start = i;
+    while (i < css.length && depth > 0) {
+      if (css[i] === '{') depth++;
+      if (css[i] === '}') depth--;
+      i++;
+    }
+    bodies.push(css.slice(start, i - 1));
+  }
+  return bodies.join('\n');
+}
+
+describe('home', () => {
+  it.each(PAGES)('%s names him, offers both CVs and the e-mail', (file) => {
+    const doc = page(file);
+    expect(doc.querySelector('h1')?.text.trim()).toBe('Matheus Luis de Oliveira');
+    const hrefs = doc.querySelectorAll('a').map((a) => a.getAttribute('href'));
+    expect(hrefs).toContain('/cv/cv-en.pdf');
+    expect(hrefs).toContain('/cv/cv-pt.pdf');
+    expect(hrefs).toContain('mailto:matheus@maffaciolli.dev');
+  });
+
+  it('shows the three results in English', () => {
+    const text = page('index.html').text;
+    expect(text).toContain('~1 min → ~1 s');
+    expect(text).toContain('~1 h → ~8 min');
+    expect(text).toContain('SQL injection · IDOR');
+  });
+
+  it('shows the results in Portuguese', () => {
+    const text = page('pt/index.html').text;
+    expect(text).toContain('~1 h → ~8 min');
+    expect(text).toContain('autorização por perfil');
+  });
+
+  it.each(PAGES)('%s draws the diagram twice, links published cases only', (file, prefix) => {
+    const doc = page(file);
+    const figure = doc.querySelector('figure.diagram')!;
+    expect(figure.querySelectorAll('svg')).toHaveLength(2);
+    expect(figure.querySelector(`a[href="${prefix}/work/sped-ecd"]`)).not.toBeNull();
+    expect(doc.querySelector(`a[href="${prefix}/work/erp-modernization"]`)).toBeNull();
+    expect(figure.text).toContain('~1 min → ~1 s');
+  });
+
+  it('ships the drawing in the HTML and stops it under reduced motion', () => {
+    const doc = page('index.html');
+    expect(doc.querySelectorAll('figure.diagram svg path').length).toBeGreaterThan(10);
+    const reduced = mediaBlock(cssOf(doc), /\(prefers-reduced-motion:\s*reduce\)/);
+    expect(reduced.replace(/\s+/g, '')).toContain('animation:none');
+  });
+
+  it('swaps to the vertical drawing at 720px and below', () => {
+    const phone = mediaBlock(cssOf(page('index.html')), /\((?:max-width:\s*720px|width\s*<=\s*720px)\)/).replace(/\s+/g, '');
+    expect(phone).toMatch(/\.wide[^{]*\{display:none/);
+    expect(phone).toMatch(/\.narrow[^{]*\{display:block/);
+  });
+
+  it.each(PAGES)('%s lists the published case studies', (file, prefix) => {
+    const work = page(file).querySelector('#work');
+    const links = work?.querySelectorAll('a').map((a) => a.getAttribute('href')) ?? [];
+    expect(links).toContain(`${prefix}/work/sped-ecd`);
+    expect(links).toContain(`${prefix}/work/tef-payments`);
+  });
+});

@@ -1,0 +1,51 @@
+---
+import type { Lang } from '../../i18n/paths.ts';
+import { t } from '../../i18n/strings.ts';
+import { getCv } from '../../lib/cv.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { basics } = getCv();
+---
+
+<section id="contact" class="section" aria-labelledby="contact-title">
+  <h2 id="contact-title">{t(lang, 'section.contact')}</h2>
+  <div class="section-body">
+    <a class="email" href={`mailto:${basics.email}`}>{basics.email}</a>
+    <p class="links">
+      <a href={basics.links.linkedin}>LinkedIn</a>
+      <a href={basics.links.github}>GitHub</a>
+    </p>
+    <p class="where">{basics.location[lang]}</p>
+  </div>
+</section>
+
+<style>
+  .email {
+    display: inline-block;
+    font-size: clamp(1.5rem, 1rem + 2.6vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--pen);
+  }
+  .email:hover {
+    color: var(--pen);
+  }
+  .links {
+    display: flex;
+    gap: 1.5rem;
+    margin: 1.5rem 0 0;
+    font-weight: 600;
+  }
+  .where {
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+  }
+</style>

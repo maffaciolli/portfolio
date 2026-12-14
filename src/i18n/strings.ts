@@ -3,6 +3,37 @@ import type { Lang } from './paths.ts';
 /** Interface text. Facts (name, roles, numbers) come from data/cv.yaml and src/data/results.ts, not from here. */
 export const STRINGS = {
   'a11y.skip': { en: 'Skip to content', pt: 'Pular para o conteúdo' },
+  'nav.label': { en: 'Main', pt: 'Principal' },
+  'nav.work': { en: 'Work', pt: 'Casos' },
+  'nav.experience': { en: 'Experience', pt: 'Experiência' },
+  'nav.cv': { en: 'CV', pt: 'CV' },
+  'nav.contact': { en: 'Contact', pt: 'Contato' },
+  'lang.label': { en: 'Language', pt: 'Idioma' },
+  'theme.dark': { en: 'Dark theme', pt: 'Tema escuro' },
+
+  // The user approves the intro before the first deploy (plan Task 11).
+  'home.intro': {
+    en: "Senior fullstack engineer. For eight years I've been making ERP, point-of-sale and fiscal systems faster, safer and easier to change, without stopping the business.",
+    pt: 'Desenvolvedor fullstack sênior. Há oito anos deixo ERPs, sistemas de PDV e fiscais mais rápidos, mais seguros e mais fáceis de mudar, sem parar o negócio.',
+  },
+  'home.introMark': {
+    en: 'faster, safer and easier to change',
+    pt: 'mais rápidos, mais seguros e mais fáceis de mudar',
+  },
+  'home.downloadCv': { en: 'Download CV', pt: 'Baixar CV' },
+  // Names the other language's CV in that language.
+  'home.otherCv': { en: 'CV em português', pt: 'CV in English' },
+  'home.stacks': { en: 'Main stacks', pt: 'Stacks principais' },
+  'home.diagramCaption': {
+    en: 'The kind of system I work on, and where each result happened.',
+    pt: 'O tipo de sistema em que trabalho, e onde cada resultado aconteceu.',
+  },
+
+  'section.work': { en: 'Case studies', pt: 'Estudos de caso' },
+  'section.experience': { en: 'Experience', pt: 'Experiência' },
+  'section.skills': { en: 'Skills', pt: 'Competências' },
+  'section.contact': { en: 'Contact', pt: 'Contato' },
+  'footer.source': { en: 'Source on GitHub', pt: 'Código no GitHub' },
 } as const satisfies Record<string, { en: string; pt: string }>;
 
 export type StringKey = keyof typeof STRINGS;

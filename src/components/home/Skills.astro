@@ -1,0 +1,50 @@
+---
+import type { Lang } from '../../i18n/paths.ts';
+import { t } from '../../i18n/strings.ts';
+import { getCv } from '../../lib/cv.ts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { skills } = getCv();
+---
+
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <h2 id="skills-title">{t(lang, 'section.skills')}</h2>
+  <dl class="section-body">
+    {
+      skills.map((skill) => (
+        <div>
+          <dt>{skill.group[lang]}</dt>
+          <dd>{skill.items.join(' · ')}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  dl {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+  }
+  div {
+    display: grid;
+    grid-template-columns: 11.5rem minmax(0, 1fr);
+    gap: 0.25rem 1.5rem;
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 560px) {
+    div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

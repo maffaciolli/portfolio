@@ -25,12 +25,21 @@ const edgeStrokes = (m: DiagramModel) => m.strokes.filter((s) => s.ref.startsWit
 const noteStrokes = (m: DiagramModel, id: string) => m.strokes.filter((s) => s.ref === `note:${id}`);
 const firstPass = (m: DiagramModel, ref: string) => m.strokes.find((s) => s.kind === 'box' && s.ref === ref && !s.pass)?.d;
 const order = (ref: string) => `--i:${nodeOrder.get(ref) ?? 0}`;
+// Unique per svg on the page: a case page draws the same diagram in two states, each in two layouts.
+const highlighter = (layout: string) => `hl-${def.id}-${state ?? 'all'}-${layout}`;
 ---
 
 <figure class="diagram">
   {
     views.map(({ layout, model }) => (
       <svg class={layout} viewBox={`0 0 ${model.width} ${model.height}`} role="group" aria-label={caption}>
+        <defs>
+          {/* The highlighter: a flood the size of each rendered line's box, painted under the text. */}
+          <filter id={highlighter(layout)} x="-0.02" y="-0.04" width="1.04" height="1.08" color-interpolation-filters="sRGB">
+            <feFlood class="hl-flood" />
+            <feComposite in="SourceGraphic" operator="over" />
+          </filter>
+        </defs>
         <g class="boxes">
           {model.strokes
             .filter((s) => s.kind === 'box')
@@ -52,32 +61,23 @@ const order = (ref: string) => `--i:${nodeOrder.get(ref) ?? 0}`;
           {model.notes.map((n, i) => (
             <g class:list={['note', n.mark && 'marked', n.href && 'linked']} data-note={n.id} style={`--i:${i}`}>
               {n.href && <path class="hl" data-ref={n.target} d={firstPass(model, n.target)} />}
-              {n.marks.map((m) => (
-                <g transform={`rotate(${m.angle} ${m.x + m.w / 2} ${m.y + m.h / 2})`}>
-                  <rect class="mark" x={m.x} y={m.y} width={m.w} height={m.h} />
-                </g>
-              ))}
               {noteStrokes(model, n.id).map((s) => (
                 <path pathLength="1" class={`s-${s.kind}`} data-ref={s.ref} d={s.d} />
               ))}
               {n.href ? (
                 <a href={n.href} data-target={n.target}>
-                  <text class="note-text" font-size={n.size}>
-                    {n.lines.map((line, j) => (
-                      <tspan x={n.x} y={n.baselines[j]}>
-                        {line}
-                      </tspan>
-                    ))}
-                  </text>
+                  {n.lines.map((line, j) => (
+                    <text class="note-text" x={n.x} y={n.baselines[j]} font-size={n.size} filter={n.mark ? `url(#${highlighter(layout)})` : undefined}>
+                      {line}
+                    </text>
+                  ))}
                 </a>
               ) : (
-                <text class="note-text" font-size={n.size}>
-                  {n.lines.map((line, j) => (
-                    <tspan x={n.x} y={n.baselines[j]}>
-                      {line}
-                    </tspan>
-                  ))}
-                </text>
+                n.lines.map((line, j) => (
+                  <text class="note-text" x={n.x} y={n.baselines[j]} font-size={n.size} filter={n.mark ? `url(#${highlighter(layout)})` : undefined}>
+                    {line}
+                  </text>
+                ))
               )}
             </g>
           ))}
@@ -145,8 +145,8 @@ const order = (ref: string) => `--i:${nodeOrder.get(ref) ?? 0}`;
   .marked .note-text {
     fill: var(--on-mark, #1d1d1f);
   }
-  .mark {
-    fill: var(--mark, #ffe66d);
+  .hl-flood {
+    flood-color: var(--mark, #ffe66d);
   }
   .linked .note-text {
     text-decoration-line: underline;
@@ -190,14 +190,6 @@ const order = (ref: string) => `--i:${nodeOrder.get(ref) ?? 0}`;
       clip-path: inset(0 0 0 0);
     }
   }
-  @keyframes swipe {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
   .boxes path,
   .edges path,
   .note path:not(.hl) {
@@ -228,12 +220,7 @@ const order = (ref: string) => `--i:${nodeOrder.get(ref) ?? 0}`;
     animation-duration: 0.4s;
     animation-delay: calc(1450ms + var(--i) * 150ms);
   }
-  .mark {
-    transform-box: fill-box;
-    transform-origin: left center;
-    animation: swipe 0.5s var(--ease-out-expo) backwards;
-    animation-delay: calc(1300ms + var(--i) * 150ms);
-  }
+  /* Written in, highlighter and all: the filter paints first, the clip reveals both. */
   .note-text {
     animation: write 0.7s var(--ease-out-expo) backwards;
     animation-delay: calc(1400ms + var(--i) * 150ms);
