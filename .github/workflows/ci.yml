@@ -9,7 +9,8 @@ permissions:
   contents: read
 
 jobs:
-  cv:
+  # Everything that ships is built and checked here, once; deploy and preview only upload this artifact.
+  site:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -23,8 +24,79 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - run: npm run cv
+      - run: npm run build
+      - run: npm run verify
+      - run: npm run test:site
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: dist/site/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
           name: cv
           path: dist/cv/
+
+  deploy:
+    needs: site
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: deploy
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist/site/
+      - run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  # A preview version of the Worker per PR, at pr-<number>-maffaciolli-site.<subdomain>.workers.dev.
+  # Forks get no secrets, so only branches of this repository run it.
+  preview:
+    needs: site
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    concurrency:
+      group: preview-${{ github.event.number }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: dist/site/
+      - name: Upload a preview version
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ALIAS: pr-${{ github.event.number }}
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.ndjson
+        run: |
+          set +e
+          npx wrangler versions upload --preview-alias "$ALIAS" 2>&1 | tee "$RUNNER_TEMP/upload.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          if [ "$status" -ne 0 ]; then
+            # versions upload cannot create a Worker; the first deploy from main does. Until then there is
+            # nothing to preview against, so say so instead of failing the PR.
+            if grep -q "does not yet exist" "$RUNNER_TEMP/upload.log"; then
+              echo "No preview yet: the Worker is created by the first deploy from main. Review locally with \`npm run build && npm run preview\`." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            exit "$status"
+          fi
+          url=$(jq -r 'select(.type == "version-upload") | .preview_alias_url // .preview_url' "$WRANGLER_OUTPUT_FILE_PATH")
+          echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"

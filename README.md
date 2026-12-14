@@ -26,6 +26,27 @@ This repository is public, so only publishable data lives here. Phone number and
 refuses to write those PDFs anywhere but inside the repository's own `private/` directory, and refuses a contact
 file without a phone.
 
+## Deploy
+
+The site deploys only from CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). Never run `wrangler deploy` or
+`wrangler versions upload` locally.
+
+- `site` runs on every push and pull request: typecheck, tests, build, `npm run verify` (no private files, no internal
+  link to nowhere, no phone number) and the site tests on fixture content. It uploads `dist/site/` and `dist/cv/` as
+  artifacts.
+- `deploy` runs on pushes to `main` and publishes that artifact with `wrangler deploy`: the Worker
+  `maffaciolli-site` on `maffaciolli.dev`, with `www.maffaciolli.dev` redirecting to it.
+- `preview` runs on pull requests from this repository and uploads a preview version at
+  `pr-<number>-maffaciolli-site.<subdomain>.workers.dev`, with the URL in the job summary. Before the first deploy
+  creates the Worker there is nothing to preview against, and the summary says so.
+
+It needs two repository secrets (Settings → Secrets and variables → Actions):
+
+| Secret | Value |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | Account API token that can edit Workers on the account and Workers Routes on the `maffaciolli.dev` zone |
+| `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account ID |
+
 ## Layout
 
 | Path | What |
@@ -35,3 +56,4 @@ file without a phone.
 | `scripts/` | Loader, localization and PDF build |
 | `cv/template.typ` | Typst template; fonts in `cv/fonts` (Inter, SIL OFL 1.1) |
 | `tests/` | Vitest suite and fixtures |
+| `worker/`, `wrangler.jsonc` | Cloudflare Worker (www redirect) and its static assets config |
