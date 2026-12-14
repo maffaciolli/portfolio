@@ -1,0 +1,27 @@
+# Experience id "one" appears twice.
+basics:
+  name: Ana Exemplo
+  title: { en: Senior Fullstack Engineer, pt: Engenheira Fullstack Sênior }
+  stacks: [".NET"]
+  location: { en: Brazil, pt: Brasil }
+  email: ana@example.dev
+  links:
+    linkedin: https://www.linkedin.com/in/ana-exemplo
+    github: https://github.com/ana-exemplo
+  summary: { en: Engineer., pt: Engenheira. }
+experience:
+  - id: one
+    company: One
+    role: { en: Engineer, pt: Engenheira }
+    start: 2020-01
+    end: 2021-01
+    bullets: []
+  - id: one
+    company: One Again
+    role: { en: Engineer, pt: Engenheira }
+    start: 2021-02
+    end: null
+    bullets: []
+skills: []
+education: []
+languages: []

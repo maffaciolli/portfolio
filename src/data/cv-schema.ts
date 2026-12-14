@@ -1,0 +1,82 @@
+import { z } from 'zod';
+
+const text = z.string().trim().min(1, 'must not be empty');
+
+const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'must be YYYY-MM');
+
+const localized = z.strictObject({ en: text, pt: text });
+
+const bullet = z.strictObject({
+  id: text,
+  text: localized,
+  tags: z.array(text).default([]),
+});
+
+const experience = z.strictObject({
+  id: text,
+  company: text,
+  role: localized,
+  start: yearMonth,
+  end: yearMonth.nullable(),
+  bullets: z.array(bullet),
+});
+
+const education = z.strictObject({
+  institution: text,
+  degree: localized,
+  start: yearMonth,
+  end: yearMonth.nullable(),
+});
+
+export const CvSchema = z
+  .strictObject({
+    basics: z.strictObject({
+      name: text,
+      title: localized,
+      stacks: z.array(text),
+      location: localized,
+      email: z.email(),
+      links: z.strictObject({
+        linkedin: z.url(),
+        github: z.url(),
+        site: z.url().optional(),
+      }),
+      summary: localized,
+    }),
+    experience: z.array(experience),
+    skills: z.array(z.strictObject({ group: localized, items: z.array(text) })),
+    education: z.array(education),
+    languages: z.array(z.strictObject({ name: localized, level: localized })),
+  })
+  .superRefine((cv, ctx) => {
+    const checkPeriod = (section: string, index: number, start: string, end: string | null) => {
+      if (end !== null && end < start) {
+        ctx.addIssue({ code: 'custom', path: [section, index, 'end'], message: `end ${end} is before start ${start}` });
+      }
+    };
+    cv.experience.forEach((e, i) => checkPeriod('experience', i, e.start, e.end));
+    cv.education.forEach((e, i) => checkPeriod('education', i, e.start, e.end));
+
+    const experienceIds = new Set<string>();
+    const bulletIds = new Set<string>();
+    cv.experience.forEach((e, i) => {
+      if (experienceIds.has(e.id)) {
+        ctx.addIssue({ code: 'custom', path: ['experience', i, 'id'], message: `duplicate experience id "${e.id}"` });
+      }
+      experienceIds.add(e.id);
+      e.bullets.forEach((b, j) => {
+        if (bulletIds.has(b.id)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['experience', i, 'bullets', j, 'id'],
+            message: `duplicate bullet id "${b.id}"`,
+          });
+        }
+        bulletIds.add(b.id);
+      });
+    });
+  });
+
+export type Cv = z.infer<typeof CvSchema>;
+export type Localized = z.infer<typeof localized>;
+export type YearMonth = z.infer<typeof yearMonth>;

@@ -1,0 +1,28 @@
+# experience[0].bullets[1].text has no pt; basics.summary.pt is empty.
+basics:
+  name: Ana Exemplo
+  title: { en: Senior Fullstack Engineer, pt: Engenheira Fullstack Sênior }
+  stacks: [".NET"]
+  location: { en: Brazil, pt: Brasil }
+  email: ana@example.dev
+  links:
+    linkedin: https://www.linkedin.com/in/ana-exemplo
+    github: https://github.com/ana-exemplo
+  summary:
+    en: Fullstack engineer.
+    pt: ""
+experience:
+  - id: globex
+    company: Globex Seguros
+    role: { en: Engineer, pt: Engenheira }
+    start: 2022-01
+    end: null
+    bullets:
+      - id: globex-a
+        text: { en: Did A., pt: Fez A. }
+      - id: globex-b
+        text:
+          en: Did B.
+skills: []
+education: []
+languages: []

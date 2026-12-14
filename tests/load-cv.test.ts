@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest';
+import { CvValidationError, loadCv } from '../scripts/lib/load-cv.ts';
+
+function issuesOf(path: string): string[] {
+  try {
+    loadCv(path);
+  } catch (error) {
+    if (error instanceof CvValidationError) return error.issues;
+    throw error;
+  }
+  throw new Error(`expected ${path} to fail validation`);
+}
+
+describe('loadCv', () => {
+  it('loads the valid fixture', () => {
+    const cv = loadCv('tests/fixtures/cv.valid.yaml');
+    expect(cv.basics.title.en).toBe('Senior Fullstack Engineer');
+    expect(cv.experience).toHaveLength(2);
+    const untagged = cv.experience[1]!.bullets.find((b) => b.id === 'globex-angular');
+    expect(untagged?.tags).toEqual([]);
+  });
+
+  it('reports a missing pt translation with its exact path', () => {
+    const issues = issuesOf('tests/fixtures/cv.missing-pt.yaml');
+    expect(issues.some((i) => i.startsWith('experience.0.bullets.1.text.pt:'))).toBe(true);
+  });
+
+  it('rejects end before start', () => {
+    const issues = issuesOf('tests/fixtures/cv.bad-dates.yaml');
+    expect(issues.some((i) => i.startsWith('experience.0.end:'))).toBe(true);
+  });
+
+  it('rejects a malformed month', () => {
+    const issues = issuesOf('tests/fixtures/cv.bad-dates.yaml');
+    expect(issues.some((i) => i.startsWith('experience.1.start:'))).toBe(true);
+  });
+
+  it('rejects duplicate bullet ids across experiences', () => {
+    const issues = issuesOf('tests/fixtures/cv.dup-ids.yaml');
+    expect(issues.some((i) => i.includes('duplicate bullet id "api-perf"'))).toBe(true);
+  });
+
+  it('rejects duplicate experience ids', () => {
+    const issues = issuesOf('tests/fixtures/cv.dup-exp-ids.yaml');
+    expect(issues.some((i) => i.startsWith('experience.1.id:') && i.includes('duplicate experience id "one"'))).toBe(true);
+  });
+
+  it('rejects empty strings', () => {
+    const issues = issuesOf('tests/fixtures/cv.missing-pt.yaml');
+    expect(issues.some((i) => i.startsWith('basics.summary.pt:'))).toBe(true);
+  });
+});
