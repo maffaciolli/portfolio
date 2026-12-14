@@ -7,6 +7,7 @@
     "typecheck": "astro sync && tsc",
     "cv": "node scripts/build-cv.ts",
     "build": "npm run cv && astro build && node scripts/copy-cv.ts",
+    "verify": "node scripts/verify-site.ts",
     "dev": "astro dev",
     "preview": "astro preview",
     "preview:drafts": "node scripts/preview-drafts.ts"
