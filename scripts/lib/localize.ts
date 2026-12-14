@@ -1,7 +1,8 @@
 import type { Cv, Localized, YearMonth } from '../../src/data/cv-schema.ts';
+import type { Lang } from '../../src/i18n/paths.ts';
 import type { PrivateContact } from './private-contact.ts';
 
-export type Lang = 'en' | 'pt';
+export type { Lang };
 
 export type RenderCv = {
   basics: {
