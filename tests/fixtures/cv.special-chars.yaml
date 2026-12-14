@@ -3,11 +3,12 @@ basics:
   name: Ana Exemplo
   title: { en: Senior Fullstack Engineer, pt: Engenheira Fullstack Sênior }
   stacks: [".NET", "C#"]
-  location: { en: Brazil, pt: Brasil }
+  location: { en: "Caxias do Sul, Brazil · open to remote", pt: "Caxias do Sul, RS · aberto a remoto" }
   email: ana@example.dev
   links:
     linkedin: https://www.linkedin.com/in/ana-exemplo
-    github: https://github.com/ana-exemplo
+    # Long on purpose: the contact line must wrap here, and the link must not break in the middle.
+    github: https://github.com/ana-exemplo-with-a-deliberately-long-handle-to-force-a-wrap
   summary: { en: "Engineer = builder + [debugger].", pt: "Engenheira = construtora + [depuradora]." }
 experience:
   - id: globex

@@ -42,7 +42,8 @@
   #for key in ("linkedin", "github", "site") {
     if key in cv.basics.links { contact.push(link(cv.basics.links.at(key), bare-url(cv.basics.links.at(key)))) }
   }
-  #text(size: 9pt, contact.join("  ·  "))
+  // Each item is a box so a line never breaks inside a URL or e-mail.
+  #text(size: 9pt, contact.map(box).join("  ·  "))
 ]
 
 #section(cv.labels.summary)

@@ -48,6 +48,17 @@ describe('buildCv', { timeout: 60_000 }, () => {
     }
   });
 
+  it('contact links never break across lines', async () => {
+    const { text } = await build({ cvPath: 'tests/fixtures/cv.special-chars.yaml', lang: 'en', outDir: path.join(tmp, 'wrap') });
+    for (const expected of [
+      'ana@example.dev',
+      'linkedin.com/in/ana-exemplo',
+      'github.com/ana-exemplo-with-a-deliberately-long-handle-to-force-a-wrap',
+    ]) {
+      expect(text).toContain(expected);
+    }
+  });
+
   it('public build never contains the phone', async () => {
     expect(existsSync('tests/fixtures/contact.yaml')).toBe(true);
     const { text } = await build({ cvPath: 'tests/fixtures/cv.valid.yaml', lang: 'en', outDir: path.join(tmp, 'public') });
