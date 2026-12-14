@@ -4,7 +4,7 @@
   "scripts": {
     "test": "vitest run",
     "test:site": "cross-env CONTENT_DIR=tests/fixtures/content SITE_OUT_DIR=build/site-test astro build && vitest run --config vitest.site.config.ts",
-    "typecheck": "tsc",
+    "typecheck": "astro sync && tsc",
     "cv": "node scripts/build-cv.ts",
     "build": "npm run cv && astro build && node scripts/copy-cv.ts",
     "dev": "astro dev",

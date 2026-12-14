@@ -1,0 +1,33 @@
+# FIXTURE: synthetic diagram used by the tests, not real content.
+id: sped-ecd
+states: [before, after]
+size:
+  wide: { w: 960, h: 360 }
+  narrow: { w: 360, h: 560 }
+nodes:
+  - id: report
+    label: { en: "FIXTURE report", pt: "FIXTURE relatório" }
+    wide: { x: 40, y: 120, w: 220, h: 100 }
+    narrow: { x: 70, y: 20, w: 220, h: 90 }
+  - id: database
+    label: { en: "FIXTURE database", pt: "FIXTURE banco" }
+    detail: { en: "Oracle · SQL Server", pt: "Oracle · SQL Server" }
+    wide: { x: 640, y: 120, w: 260, h: 100 }
+    narrow: { x: 70, y: 300, w: 220, h: 90 }
+  - id: batch
+    label: { en: "FIXTURE set-based query", pt: "FIXTURE consulta em lote" }
+    in: [after]
+    wide: { x: 340, y: 240, w: 220, h: 80 }
+    narrow: { x: 70, y: 160, w: 220, h: 80 }
+edges:
+  - { from: report, to: database }
+  - { from: report, to: batch, in: [after] }
+notes:
+  - id: sped
+    target: database
+    text: { en: "FIXTURE generation time", pt: "FIXTURE tempo de geração" }
+    result: sped
+    mark: true
+    in: [after]
+    wide: { x: 600, y: 40 }
+    narrow: { x: 20, y: 470 }
