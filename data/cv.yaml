@@ -1,0 +1,231 @@
+# Public CV data (EN + PT). Rules: no phone/address here (that goes in private/contact.yaml),
+# NDA-safe wording, every number must be real and defensible in an interview.
+basics:
+  name: Matheus Luis de Oliveira
+  title:
+    en: Senior Fullstack Engineer
+    pt: Desenvolvedor Fullstack Sênior
+  stacks: [".NET", "Python/Django", "Angular", "Vue"]
+  location:
+    en: Caxias do Sul, Brazil · open to remote
+    pt: Caxias do Sul, RS · aberto a remoto
+  email: matheus@maffaciolli.dev
+  links:
+    linkedin: https://www.linkedin.com/in/matheusluisoliveira
+    github: https://github.com/maffaciolli
+  summary:
+    en: >-
+      Senior fullstack engineer with 8 years building ERP, point-of-sale and fiscal systems for retail,
+      cinema and enterprise clients. Backend in .NET (C#) and Python (Django, FastAPI), frontend in Vue/Nuxt
+      and Angular, deep SQL Server and Oracle tuning. I modernize legacy systems without stopping the
+      business, remove performance bottlenecks (a 1-minute screen down to 1 second, a 1-hour fiscal report
+      down to 8 minutes) and close security gaps.
+    pt: >-
+      Desenvolvedor fullstack sênior com 8 anos construindo ERPs, sistemas de PDV e fiscais para varejo,
+      cinema e grandes empresas. Backend em .NET (C#) e Python (Django, FastAPI), front-end em Vue/Nuxt e
+      Angular, tuning avançado em SQL Server e Oracle. Modernizo sistemas legados sem parar o negócio,
+      elimino gargalos de performance (tela de 1 minuto para 1 segundo, relatório fiscal de 1 hora para
+      8 minutos) e fecho brechas de segurança.
+
+experience:
+  - id: vendabem
+    company: VendaBem Sistemas
+    role: { en: Senior Software Engineer, pt: Desenvolvedor de Software Sênior }
+    start: 2026-02
+    end: 2026-12
+    bullets:
+      - id: vendabem-security
+        text:
+          en: >-
+            Audited the platform on my own initiative and fixed SQL injection, IDOR, plaintext password
+            storage and missing role-based authorization across the retail POS, cinema POS and
+            self-service kiosk products.
+          pt: >-
+            Auditei a plataforma por iniciativa própria e corrigi SQL injection, IDOR, senhas armazenadas em
+            texto puro e falta de autorização por perfil nos produtos de PDV para varejo, PDV para cinema e
+            totem de autoatendimento.
+        tags: [security, python]
+      - id: vendabem-tef
+        text:
+          en: >-
+            Refactored the CliSiTef card-payment (TEF) integration and moved terminal communication from the
+            backend to the frontend, reducing stuck transactions, support tickets and server load; added
+            automated tests.
+          pt: >-
+            Refatorei a integração de pagamento com cartão (TEF) via CliSiTef e levei a comunicação com o
+            terminal do backend para o front-end, reduzindo transações travadas, chamados e carga no
+            servidor; adicionei testes automatizados.
+        tags: [payments, performance, testing]
+      - id: vendabem-stack
+        text:
+          en: >-
+            Delivered features across the whole product, split between Django and a Django + FastAPI +
+            Angular platform, in a team of 10 developers.
+          pt: >-
+            Entreguei funcionalidades em todo o produto, dividido entre Django e uma plataforma Django +
+            FastAPI + Angular, em um time de 10 desenvolvedores.
+        tags: [python, angular]
+
+  - id: conecta
+    company: Conecta Softwares
+    role: { en: Senior Software Engineer, pt: Desenvolvedor de Software Sênior }
+    start: 2024-05
+    end: 2026-02
+    bullets:
+      - id: conecta-architecture
+        text:
+          en: >-
+            As the team's technical reference, defined the architecture (Vertical Slice Architecture + DDD)
+            for modernizing an ERP for retail stores and cinemas, adopted by the 10-developer team.
+          pt: >-
+            Como referência técnica do time, defini a arquitetura (Vertical Slice Architecture + DDD) da
+            modernização de um ERP para lojas e cinemas, adotada pelo time de 10 desenvolvedores.
+        tags: [architecture, dotnet, leadership]
+      - id: conecta-invoice-perf
+        text:
+          en: Cut the inbound invoice entry screen from ~1 min to ~1 s for invoices with 1,000+ items.
+          pt: Reduzi a tela de nota fiscal de entrada de ~1 min para ~1 s em notas com mais de 1.000 itens.
+        tags: [performance]
+      - id: conecta-apis
+        text:
+          en: >-
+            Designed high-performance REST APIs in .NET 10 with FastEndpoints (REPR) in a distributed
+            architecture orchestrated by .NET Aspire and Docker in development and deployment, with SQL
+            Server and Apache Kafka for events and integrations.
+          pt: >-
+            Projetei APIs REST de alta performance em .NET 10 com FastEndpoints (REPR) numa arquitetura
+            distribuída orquestrada por .NET Aspire e Docker em desenvolvimento e deploy, com SQL Server e
+            Apache Kafka para eventos e integrações.
+        tags: [dotnet, architecture, devops]
+      - id: conecta-frontend
+        text:
+          en: >-
+            Rebuilt the frontend in Nuxt and Vue with shadcn-vue and Tailwind CSS, improving performance and
+            UX and speeding up UI development.
+          pt: >-
+            Reconstruí o front-end em Nuxt e Vue com shadcn-vue e Tailwind CSS, melhorando performance e UX e
+            acelerando o desenvolvimento de telas.
+        tags: [vue]
+      - id: conecta-legacy
+        text:
+          en: Kept the legacy system (.NET Framework, jQuery, Vue 2) running throughout the migration.
+          pt: Mantive o sistema legado (.NET Framework, jQuery, Vue 2) em operação durante toda a migração.
+        tags: [dotnet]
+
+  - id: cigam
+    company: CIGAM Software de Gestão
+    role: { en: Software Engineer, pt: Desenvolvedor de Software Pleno }
+    start: 2021-11
+    end: 2024-05
+    bullets:
+      - id: cigam-sped-perf
+        text:
+          en: >-
+            Cut SPED ECD (Brazil's digital accounting filing) generation from ~1 h to ~8 min by optimizing
+            Oracle (PL/SQL) and SQL Server (T-SQL) queries and procedures over high data volumes.
+          pt: >-
+            Reduzi a geração do SPED ECD de ~1 h para ~8 min otimizando queries e procedures em Oracle
+            (PL/SQL) e SQL Server (T-SQL) com alto volume de dados.
+        tags: [performance, sql]
+      - id: cigam-tax-law
+        text:
+          en: >-
+            Implemented complex tax-law changes (SPED ECD, LALUR, trial balance, general ledger, impairment)
+            in the accounting module of an ERP serving 10,000+ client companies, and joined task forces that
+            got critical customers compliant before regulatory deadlines.
+          pt: >-
+            Implementei alterações legais complexas (SPED ECD, LALUR, balancete, razão, impairment) no módulo
+            contábil de um ERP com mais de 10 mil empresas clientes, e atuei em forças-tarefa que colocaram
+            clientes críticos em conformidade antes dos prazos legais.
+        tags: [fiscal, dotnet]
+      - id: cigam-transition
+        text:
+          en: >-
+            Was the technical point of contact for the Accounting, Fixed Assets and LALUR modules after CIGAM
+            acquired them from Prodaly, keeping the legacy code and customers' operations stable.
+          pt: >-
+            Fui o ponto focal técnico dos módulos de Contabilidade, Patrimônio e LALUR após a aquisição pela
+            CIGAM (antes Prodaly), mantendo o legado e a operação dos clientes estáveis.
+        tags: [leadership]
+      - id: cigam-integrations
+        text:
+          en: Built custom .NET Core API integrations connecting the ERP to e-commerce platforms and banks.
+          pt: Desenvolvi integrações sob medida via APIs em .NET Core conectando o ERP a plataformas de e-commerce e bancos.
+        tags: [dotnet]
+
+  - id: prodaly
+    company: Prodaly
+    role: { en: Junior Software Engineer, pt: Desenvolvedor de Software Júnior }
+    start: 2019-01
+    end: 2021-06
+    bullets:
+      - id: prodaly-portal
+        text:
+          en: >-
+            Built a new customer web portal for the fuel station management module (.NET, Bootstrap,
+            JavaScript), used by station owners including large chains.
+          pt: >-
+            Desenvolvi um novo portal web para clientes do módulo de Gestão de Postos (.NET, Bootstrap,
+            JavaScript), usado por donos de postos, incluindo grandes redes.
+        tags: [dotnet]
+      - id: prodaly-apis
+        text:
+          en: >-
+            Designed REST APIs in .NET Core and .NET Framework, gathered customization requirements directly
+            with customers and trained them on the delivered tools.
+          pt: >-
+            Projetei APIs REST em .NET Core e .NET Framework, levantei requisitos de customização direto com
+            os clientes e os treinei nas ferramentas entregues.
+        tags: [dotnet]
+      - id: prodaly-sql
+        text:
+          en: Tuned queries and wrote procedures and triggers in Oracle and SQL Server for complex management reports.
+          pt: Otimizei consultas e criei procedures e triggers em Oracle e SQL Server para relatórios gerenciais complexos.
+        tags: [sql, performance]
+
+  - id: prodaly-intern
+    company: Prodaly
+    role: { en: Software Engineering Intern, pt: Estagiário de Desenvolvimento }
+    start: 2018-06
+    end: 2019-01
+    bullets:
+      - id: prodaly-intern-modules
+        text:
+          en: >-
+            Implemented features and bug fixes in the Accounting and Fixed Assets modules (.NET, Magic XPA,
+            T-SQL, PL/SQL), including SPED ECD tax-law changes, and helped support investigate and fix bugs.
+          pt: >-
+            Implementei funcionalidades e correções nos módulos de Contabilidade e Patrimônio (.NET, Magic
+            XPA, T-SQL, PL/SQL), incluindo alterações legais do SPED ECD, e apoiei o suporte na investigação e
+            correção de bugs.
+        tags: [dotnet, sql]
+
+skills:
+  - group: { en: Backend, pt: Backend }
+    items: ["C#", ".NET 10 / Core / Framework", "FastEndpoints", ".NET Aspire", "Python", "Django", "FastAPI"]
+  - group: { en: Frontend, pt: Front-end }
+    items: [TypeScript, JavaScript, Vue, Nuxt, Angular, Tailwind CSS, shadcn-vue]
+  - group: { en: Data & messaging, pt: Dados e mensageria }
+    items: ["SQL Server (T-SQL)", "Oracle (PL/SQL)", MongoDB, Apache Kafka]
+  - group: { en: Architecture & practices, pt: Arquitetura e práticas }
+    items: [Domain-Driven Design, Vertical Slice Architecture, REST APIs, Application security, Automated testing]
+  - group: { en: Tools, pt: Ferramentas }
+    items: [Docker, Git]
+
+education:
+  - institution: Faculdade da Serra Gaúcha (FSG)
+    degree:
+      en: Undergraduate degree in Systems Analysis and Development (Tecnólogo)
+      pt: Tecnólogo em Análise e Desenvolvimento de Sistemas
+    year: 2021
+  - institution: Escolas e Faculdades QI
+    degree:
+      en: Technical diploma in Information Technology
+      pt: Técnico em Informática
+    year: 2018
+
+languages:
+  - name: { en: Portuguese, pt: Português }
+    level: { en: Native, pt: Nativo }
+  - name: { en: English, pt: Inglês }
+    level: { en: Advanced, pt: Avançado }
