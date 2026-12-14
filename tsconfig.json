@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": [".astro/types.d.ts", "src", "scripts", "tests"]
+  "include": [".astro/types.d.ts", "src", "scripts", "tests", "worker"]
 }
