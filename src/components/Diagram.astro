@@ -1,0 +1,255 @@
+---
+import type { CaseSlug } from '../data/cases.ts';
+import { renderDiagram, type DiagramModel } from '../diagrams/render.ts';
+import type { DiagramDef } from '../diagrams/schema.ts';
+import type { Lang } from '../i18n/paths.ts';
+
+interface Props {
+  def: DiagramDef;
+  lang: Lang;
+  state?: string;
+  /** Cases with a page; notes about any other case show their number without a link. */
+  published: ReadonlySet<CaseSlug>;
+  caption: string;
+}
+
+const { def, lang, state, published, caption } = Astro.props;
+const views = (['wide', 'narrow'] as const).map((layout) => ({
+  layout,
+  model: renderDiagram(def, { layout, lang, state, published }),
+}));
+
+// Draw order follows the system: boxes in file order, then edges, then notes. --i staggers within a stage.
+const nodeOrder = new Map(def.nodes.map((node, i) => [node.id, i]));
+const edgeStrokes = (m: DiagramModel) => m.strokes.filter((s) => s.ref.startsWith('edge:'));
+const noteStrokes = (m: DiagramModel, id: string) => m.strokes.filter((s) => s.ref === `note:${id}`);
+const firstPass = (m: DiagramModel, ref: string) => m.strokes.find((s) => s.kind === 'box' && s.ref === ref && !s.pass)?.d;
+const order = (ref: string) => `--i:${nodeOrder.get(ref) ?? 0}`;
+---
+
+<figure class="diagram">
+  {
+    views.map(({ layout, model }) => (
+      <svg class={layout} viewBox={`0 0 ${model.width} ${model.height}`} role="group" aria-label={caption}>
+        <g class="boxes">
+          {model.strokes
+            .filter((s) => s.kind === 'box')
+            .map((s) => (
+              <path pathLength="1" class:list={['s-box', s.pass === 2 && 'p2']} data-ref={s.ref} style={order(s.ref)} d={s.d} />
+            ))}
+          {model.labels.map((l) => (
+            <text x={l.x} y={l.y} font-size={l.size} class={`l-${l.kind}`} data-ref={l.ref} style={order(l.ref)}>
+              {l.text}
+            </text>
+          ))}
+        </g>
+        <g class="edges">
+          {edgeStrokes(model).map((s, i) => (
+            <path pathLength="1" class={`s-${s.kind}`} data-ref={s.ref} style={`--i:${Math.floor(i / 2)}`} d={s.d} />
+          ))}
+        </g>
+        <g class="notes">
+          {model.notes.map((n, i) => (
+            <g class:list={['note', n.mark && 'marked', n.href && 'linked']} data-note={n.id} style={`--i:${i}`}>
+              {n.href && <path class="hl" data-ref={n.target} d={firstPass(model, n.target)} />}
+              {n.marks.map((m) => (
+                <g transform={`rotate(${m.angle} ${m.x + m.w / 2} ${m.y + m.h / 2})`}>
+                  <rect class="mark" x={m.x} y={m.y} width={m.w} height={m.h} />
+                </g>
+              ))}
+              {noteStrokes(model, n.id).map((s) => (
+                <path pathLength="1" class={`s-${s.kind}`} data-ref={s.ref} d={s.d} />
+              ))}
+              {n.href ? (
+                <a href={n.href} data-target={n.target}>
+                  <text class="note-text" font-size={n.size}>
+                    {n.lines.map((line, j) => (
+                      <tspan x={n.x} y={n.baselines[j]}>
+                        {line}
+                      </tspan>
+                    ))}
+                  </text>
+                </a>
+              ) : (
+                <text class="note-text" font-size={n.size}>
+                  {n.lines.map((line, j) => (
+                    <tspan x={n.x} y={n.baselines[j]}>
+                      {line}
+                    </tspan>
+                  ))}
+                </text>
+              )}
+            </g>
+          ))}
+        </g>
+      </svg>
+    ))
+  }
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .diagram {
+    margin: 0;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .narrow {
+    display: none;
+  }
+  @media (max-width: 720px) {
+    .wide {
+      display: none;
+    }
+    .narrow {
+      display: block;
+    }
+  }
+
+  path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .s-box {
+    stroke: var(--ink, #1d1d1f);
+    stroke-width: 2.2;
+  }
+  .s-box.p2 {
+    stroke-width: 1.2;
+    opacity: 0.4;
+  }
+  .edges path {
+    stroke: var(--ink, #1d1d1f);
+    stroke-width: 2;
+  }
+  .note path {
+    stroke: var(--pen, #3a5bd9);
+    stroke-width: 2;
+  }
+  text {
+    font-family: var(--font-hand), cursive;
+    fill: var(--ink, #1d1d1f);
+  }
+  .l-title {
+    font-weight: 700;
+  }
+  .note-text {
+    fill: var(--pen, #3a5bd9);
+  }
+  .marked .note-text {
+    fill: var(--on-mark, #1d1d1f);
+  }
+  .mark {
+    fill: var(--mark, #ffe66d);
+  }
+  .linked .note-text {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+  }
+
+  /* Following an annotation: its box lifts in pen blue and its leader line thickens. No JS. */
+  .note path.hl {
+    stroke-width: 3;
+    opacity: 0;
+    transform: translate(-3px, -3px);
+    transition:
+      opacity 0.2s var(--ease-out-expo),
+      transform 0.2s var(--ease-out-expo);
+  }
+  .note:has(a:is(:hover, :focus-visible)) path.hl {
+    opacity: 1;
+    transform: translate(-5px, -5px);
+  }
+  .note:has(a:is(:hover, :focus-visible)) :is(.s-leader, .s-arrowhead) {
+    stroke-width: 3;
+  }
+  a {
+    cursor: pointer;
+  }
+
+  /* The one authored moment: the pen draws the system once, in order, then the notes land. */
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes write {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes swipe {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  .boxes path,
+  .edges path,
+  .note path:not(.hl) {
+    stroke-dasharray: 1 1;
+    animation: draw 0.8s var(--ease-out-expo) backwards;
+  }
+  .boxes path {
+    animation-delay: calc(var(--i) * 120ms);
+  }
+  .boxes path.p2 {
+    animation-delay: calc(var(--i) * 120ms + 200ms);
+  }
+  .boxes text {
+    animation: write 0.6s var(--ease-out-expo) backwards;
+    animation-delay: calc(var(--i) * 120ms + 350ms);
+  }
+  .edges path {
+    animation-delay: calc(700ms + var(--i) * 120ms);
+  }
+  .edges .s-arrowhead {
+    animation-duration: 0.4s;
+    animation-delay: calc(950ms + var(--i) * 120ms);
+  }
+  .note .s-leader {
+    animation-delay: calc(1200ms + var(--i) * 150ms);
+  }
+  .note .s-arrowhead {
+    animation-duration: 0.4s;
+    animation-delay: calc(1450ms + var(--i) * 150ms);
+  }
+  .mark {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: swipe 0.5s var(--ease-out-expo) backwards;
+    animation-delay: calc(1300ms + var(--i) * 150ms);
+  }
+  .note-text {
+    animation: write 0.7s var(--ease-out-expo) backwards;
+    animation-delay: calc(1400ms + var(--i) * 150ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .diagram *,
+    .diagram path.hl {
+      animation: none;
+      transition: none;
+    }
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--muted, #5f5f66);
+  }
+</style>
