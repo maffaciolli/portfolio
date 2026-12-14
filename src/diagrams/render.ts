@@ -1,0 +1,305 @@
+import roughModule from 'roughjs';
+import type { Drawable, Options } from 'roughjs/bin/core.js';
+import type { CaseSlug } from '../data/cases.ts';
+import { RESULTS, type Result } from '../data/results.ts';
+import { localePath, type Lang } from '../i18n/paths.ts';
+import type { DiagramDef } from './schema.ts';
+
+export type Layout = 'wide' | 'narrow';
+
+/**
+ * Refs tie strokes to what they draw: a box uses the node id, an edge and its arrowhead use
+ * `edge:<from>:<to>`, a note's leader line and its arrowhead use `note:<note id>`.
+ */
+export type Stroke = { d: string; kind: 'box' | 'edge' | 'leader' | 'arrowhead'; ref: string; pass?: 2 };
+export type Label = { x: number; y: number; text: string; kind: 'title' | 'detail'; ref: string; size: number };
+/** A highlighter swipe behind one line of a marked note, rotated by `angle` degrees around its centre. */
+export type MarkRect = { x: number; y: number; w: number; h: number; angle: number };
+export type NoteModel = {
+  id: string;
+  /** Top-left of the text block. */
+  x: number;
+  y: number;
+  lines: string[];
+  baselines: number[];
+  size: number;
+  href: string | null;
+  target: string;
+  mark: boolean;
+  marks: MarkRect[];
+};
+export type DiagramModel = { width: number; height: number; strokes: Stroke[]; labels: Label[]; notes: NoteModel[] };
+
+export type RenderOptions = { layout: Layout; lang: Lang; state?: string; published: ReadonlySet<CaseSlug> };
+
+export class DiagramError extends Error {
+  issues: string[];
+  constructor(issues: string[]) {
+    super(`invalid diagram:\n  ${issues.join('\n  ')}`);
+    this.name = 'DiagramError';
+    this.issues = issues;
+  }
+}
+
+/** Sizes in diagram units. The svg scales to its column, so these are proportions of the viewBox. */
+const TYPE = {
+  wide: { title: 30, detail: 22, note: 24, wrap: 38, pad: 28, gap: 8, head: 12 },
+  narrow: { title: 20, detail: 15, note: 17, wrap: 30, pad: 16, gap: 6, head: 9 },
+} as const;
+
+/** Average advance of the handwriting face, in em. Only used to place leader lines and highlighter swipes. */
+const CHAR_EM = 0.5;
+const LINE = 1.25;
+
+// roughjs ships CommonJS (module.exports = rough) with types that declare an ES default export, so under
+// NodeNext TypeScript types the default import as the whole module. At runtime (Node and Vite) it is `rough`.
+const rough = roughModule as unknown as (typeof roughModule)['default'];
+
+const PEN: Options = { roughness: 0.9, bowing: 0.8, disableMultiStroke: true, preserveVertices: false };
+const generator = rough.generator();
+
+type Box = { x: number; y: number; w: number; h: number };
+type Point = [number, number];
+type Side = 'left' | 'right' | 'top' | 'bottom';
+const OPPOSITE: Record<Side, Side> = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' };
+
+/** FNV-1a, 32 bits. rough.js treats seed 0 as "random", so 0 maps to 1. */
+function seedOf(key: string): number {
+  let hash = 0x811c9dc5;
+  for (const byte of new TextEncoder().encode(key)) {
+    hash = Math.imul(hash ^ byte, 0x01000193) >>> 0;
+  }
+  return hash || 1;
+}
+
+function pathOf(drawable: Drawable): string {
+  return drawable.sets
+    .filter((set) => set.type === 'path')
+    .map((set) => generator.opsToPath(set, 1))
+    .join(' ');
+}
+
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
+const centerOf = (b: Box): Point => [b.x + b.w / 2, b.y + b.h / 2];
+
+/** The side of `from` that faces `to`: across when the boxes are further apart sideways than vertically. */
+function facing(from: Box, to: Box): Side {
+  const [fx, fy] = centerOf(from);
+  const [tx, ty] = centerOf(to);
+  const gapX = Math.abs(tx - fx) - (from.w + to.w) / 2;
+  const gapY = Math.abs(ty - fy) - (from.h + to.h) / 2;
+  if (gapX > gapY) return tx > fx ? 'right' : 'left';
+  return ty > fy ? 'bottom' : 'top';
+}
+
+/** A point `gap` outside `side` of `box`, as close to `along` as the middle 60% of that side allows. */
+function anchor(box: Box, side: Side, along: number, gap: number): Point {
+  const onX = clamp(along, box.x + box.w * 0.2, box.x + box.w * 0.8);
+  const onY = clamp(along, box.y + box.h * 0.2, box.y + box.h * 0.8);
+  switch (side) {
+    case 'left':
+      return [box.x - gap, onY];
+    case 'right':
+      return [box.x + box.w + gap, onY];
+    case 'top':
+      return [onX, box.y - gap];
+    case 'bottom':
+      return [onX, box.y + box.h + gap];
+  }
+}
+
+const isAcross = (side: Side) => side === 'left' || side === 'right';
+
+/** Where a line from `from` to `to` leaves and arrives: it leaves aiming at the target and arrives in line with where it left, so lines stay short and close to straight. */
+function link(from: Box, to: Box, gapFrom: number, gapTo: number): [Point, Point] {
+  const side = facing(from, to);
+  const axis = isAcross(side) ? 1 : 0;
+  const start = anchor(from, side, centerOf(to)[axis], gapFrom);
+  return [start, anchor(to, OPPOSITE[side], start[axis], gapTo)];
+}
+
+/** A slightly bowed pen line from `start` to `end`, plus an arrowhead at `end`. */
+function arrow(start: Point, end: Point, key: string, head: number): { line: string; head: string } {
+  const seed = seedOf(key);
+  const [dx, dy] = [end[0] - start[0], end[1] - start[1]];
+  const length = Math.hypot(dx, dy) || 1;
+  const bow = Math.min(length * 0.03, 10) * (seed % 2 === 0 ? 1 : -1);
+  const mid: Point = [start[0] + dx / 2 - (dy / length) * bow, start[1] + dy / 2 + (dx / length) * bow];
+  const line = pathOf(generator.curve([start, mid, end], { ...PEN, seed }));
+
+  // The arrowhead follows the last stretch of the curve, from the bow point to the end.
+  const tail = Math.hypot(end[0] - mid[0], end[1] - mid[1]) || 1;
+  const [ux, uy] = [(end[0] - mid[0]) / tail, (end[1] - mid[1]) / tail];
+  const wing = (angle: number): Point => {
+    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+    return [end[0] - head * (ux * cos - uy * sin), end[1] - head * (ux * sin + uy * cos)];
+  };
+  const headPath = pathOf(generator.linearPath([wing(0.5), end, wing(-0.5)], { ...PEN, roughness: 0.5, seed: seedOf(`${key}:head`) }));
+  return { line, head: headPath };
+}
+
+/** Note text as wrap tokens: words of the text, then each result item whole, so "~1 h → ~8 min" never breaks. */
+function noteTokens(text: string, result: Result | undefined, lang: Lang): string[] {
+  const words = text.split(/\s+/).filter(Boolean);
+  if (!result) return words;
+  words[words.length - 1] += ':';
+  if (result.kind === 'timing') return [...words, `${result.before[lang]} → ${result.after[lang]}`];
+  const items = result.items[lang];
+  return [...words, ...items.map((item, i) => (i < items.length - 1 ? `${item} ·` : item))];
+}
+
+/** Greedy wrap at `max` characters. A token only breaks at its spaces when it alone is longer than `max`. */
+function wrap(tokens: readonly string[], max: number): string[] {
+  const words = tokens.flatMap((token) => (token.length > max ? token.split(' ') : [token]));
+  const lines: string[] = [];
+  let line = '';
+  for (const word of words) {
+    if (line && line.length + 1 + word.length > max) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = line ? `${line} ${word}` : word;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function validate(def: DiagramDef, state: string | undefined): void {
+  const issues: string[] = [];
+  const states = def.states;
+  if (states && !state) issues.push(`${def.id}: pick a state (${states.join(', ')})`);
+  if (states && state && !states.includes(state)) issues.push(`${def.id}: unknown state "${state}"`);
+  if (!states && state) issues.push(`${def.id}: declares no states, got "${state}"`);
+
+  const nodeIds = new Set<string>();
+  for (const node of def.nodes) {
+    if (nodeIds.has(node.id)) issues.push(`${def.id}: duplicate node "${node.id}"`);
+    nodeIds.add(node.id);
+  }
+  const elements = [
+    ...def.nodes.map((n) => [`node ${n.id}`, n.in] as const),
+    ...def.edges.map((e) => [`edge ${e.from}→${e.to}`, e.in] as const),
+    ...def.notes.map((n) => [`note ${n.id}`, n.in] as const),
+  ];
+  for (const [name, inStates] of elements) {
+    for (const s of inStates ?? []) if (!states?.includes(s)) issues.push(`${def.id}: ${name} is in unknown state "${s}"`);
+  }
+  for (const edge of def.edges) {
+    for (const end of [edge.from, edge.to]) {
+      if (!nodeIds.has(end)) issues.push(`${def.id}: edge ${edge.from}→${edge.to} points to missing node "${end}"`);
+    }
+  }
+  const noteIds = new Set<string>();
+  for (const note of def.notes) {
+    if (noteIds.has(note.id)) issues.push(`${def.id}: duplicate note "${note.id}"`);
+    noteIds.add(note.id);
+    if (!nodeIds.has(note.target)) issues.push(`${def.id}: note ${note.id} points to missing node "${note.target}"`);
+  }
+  if (issues.length > 0) throw new DiagramError(issues);
+}
+
+/** Turns diagram data into hand-drawn svg paths and positioned text, at build time. Same input, same drawing. */
+export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramModel {
+  const { layout, lang, state, published } = opts;
+  validate(def, state);
+  const type = TYPE[layout];
+  const shown = (inStates: string[] | undefined) => !inStates || (state !== undefined && inStates.includes(state));
+
+  const { w: width, h: height } = def.size[layout];
+  const boxes = new Map(def.nodes.filter((n) => shown(n.in)).map((n) => [n.id, n[layout]] as const));
+  const strokes: Stroke[] = [];
+  const labels: Label[] = [];
+  /** Text measured with the average glyph width; anything that would spill is an authoring error. */
+  const unfit: string[] = [];
+  const where = `${def.id} (${layout}, ${lang})`;
+  const fitsWidth = (name: string, right: number) => {
+    if (right > width) unfit.push(`${where}: ${name} runs past the right edge (${Math.round(right)} > ${width})`);
+  };
+
+  for (const node of def.nodes) {
+    const box = boxes.get(node.id);
+    if (!box) continue;
+    for (const pass of [1, 2] as const) {
+      const key = pass === 1 ? `${def.id}:${node.id}` : `${def.id}:${node.id}:2`;
+      const d = pathOf(generator.rectangle(box.x, box.y, box.w, box.h, { ...PEN, seed: seedOf(key) }));
+      strokes.push(pass === 1 ? { d, kind: 'box', ref: node.id } : { d, kind: 'box', ref: node.id, pass });
+    }
+    fitsWidth(`node ${node.id}`, box.x + box.w);
+    if (box.y + box.h > height) unfit.push(`${where}: node ${node.id} runs past the bottom edge`);
+    for (const [text, size] of [[node.label[lang], type.title], [node.detail?.[lang], type.detail]] as const) {
+      if (text && text.length * size * CHAR_EM + type.pad > box.w) {
+        unfit.push(`${where}: "${text}" is wider than its box ${node.id} (${box.w})`);
+      }
+    }
+    const cy = box.y + box.h / 2;
+    const x = box.x + type.pad;
+    labels.push({
+      x,
+      y: node.detail ? cy - type.title * 0.4 : cy + type.title * 0.35,
+      text: node.label[lang],
+      kind: 'title',
+      ref: node.id,
+      size: type.title,
+    });
+    if (node.detail) {
+      labels.push({ x, y: cy + type.detail * 1.36, text: node.detail[lang], kind: 'detail', ref: node.id, size: type.detail });
+    }
+  }
+
+  for (const edge of def.edges) {
+    const from = boxes.get(edge.from);
+    const to = boxes.get(edge.to);
+    if (!shown(edge.in) || !from || !to) continue;
+    const [start, end] = link(from, to, type.gap, type.gap);
+    const ref = `edge:${edge.from}:${edge.to}`;
+    const { line, head } = arrow(start, end, `${def.id}:${ref}`, type.head);
+    strokes.push({ d: line, kind: 'edge', ref }, { d: head, kind: 'arrowhead', ref });
+  }
+
+  const notes: NoteModel[] = [];
+  for (const note of def.notes) {
+    const target = boxes.get(note.target);
+    if (!shown(note.in) || !target) continue;
+    const result = note.result ? RESULTS[note.result] : undefined;
+    const lines = wrap(noteTokens(note.text[lang], result, lang), type.wrap);
+    const size = type.note;
+    const { x, y } = note[layout];
+    const baselines = lines.map((_, i) => y + size * (0.9 + i * LINE));
+    const widthOf = (line: string) => line.length * size * CHAR_EM;
+    const block: Box = { x, y, w: Math.max(...lines.map(widthOf)), h: size * (1.2 + (lines.length - 1) * LINE) };
+    fitsWidth(`note ${note.id}`, block.x + block.w);
+    if (block.y + block.h > height) unfit.push(`${where}: note ${note.id} runs past the bottom edge`);
+
+    const [start, end] = link(block, target, type.gap / 2, type.gap);
+    const ref = `note:${note.id}`;
+    const { line, head } = arrow(start, end, `${def.id}:${ref}`, type.head);
+    strokes.push({ d: line, kind: 'leader', ref }, { d: head, kind: 'arrowhead', ref });
+
+    const slug = result?.case ?? note.case;
+    const marks = note.mark
+      ? lines.map((text, i) => ({
+          x: x - size * 0.25,
+          y: baselines[i]! - size * 0.6,
+          w: widthOf(text) + size * 0.5,
+          h: size * 0.78,
+          angle: ((seedOf(`${def.id}:${ref}:mark:${i}`) % 13) - 6) / 10,
+        }))
+      : [];
+    notes.push({
+      id: note.id,
+      x,
+      y,
+      lines,
+      baselines,
+      size,
+      href: slug && published.has(slug) ? localePath(lang, `/work/${slug}`) : null,
+      target: note.target,
+      mark: note.mark,
+      marks,
+    });
+  }
+
+  if (unfit.length > 0) throw new DiagramError(unfit);
+  return { width, height, strokes, labels, notes };
+}
