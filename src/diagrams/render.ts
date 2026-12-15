@@ -310,6 +310,18 @@ export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramMode
     }
   }
 
+  // A box inside a frame keeps at least the layout's padding from every edge, so the dashes never crowd it.
+  for (const [groupId, f] of frames) {
+    for (const [nodeId, b] of boxes) {
+      const overlaps = b.x < f.x + f.w && b.x + b.w > f.x && b.y < f.y + f.h && b.y + b.h > f.y;
+      if (!overlaps) continue;
+      const gap = Math.min(b.x - f.x, f.x + f.w - (b.x + b.w), b.y - f.y, f.y + f.h - (b.y + b.h));
+      if (gap < type.pad) {
+        unfit.push(`${where}: node ${nodeId} is too close to the edge of frame ${groupId} (${Math.round(gap)} < ${type.pad})`);
+      }
+    }
+  }
+
   for (const edge of def.edges) {
     const from = boxes.get(edge.from);
     const to = boxes.get(edge.to);

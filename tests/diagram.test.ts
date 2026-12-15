@@ -325,6 +325,15 @@ describe('renderDiagram groups', () => {
     expect(names[1]!.x).toBe(names[0]!.x);
   });
 
+  // The dashed line ran 5 units from the boxes on the right of the erp-modernization frame.
+  it('keeps the boxes inside a frame clear of its edges', () => {
+    const tight = { ...frame, wide: { x: 350, y: 150, w: 290, h: 220 } }; // 10 units left of the box
+    expect(() => renderDiagram(minimal({ groups: [tight] }), { layout: 'wide', lang: 'en', published: none })).toThrow(
+      /node apis is too close to the edge of frame stack/,
+    );
+    expect(() => renderDiagram(minimal({ groups: [frame] }), { layout: 'wide', lang: 'en', published: none })).not.toThrow();
+  });
+
   it('rejects a group that repeats a node id, spills or cannot fit its name', () => {
     const render = (groups: unknown[]) => () => renderDiagram(minimal({ groups }), { layout: 'wide', lang: 'en', published: none });
     expect(render([{ ...frame, id: 'apis' }])).toThrow(/duplicate/);
