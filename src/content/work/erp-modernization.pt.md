@@ -1,5 +1,5 @@
 ---
-title: "Redesenho da arquitetura de um ERP para lojas"
+title: "Redesenho da arquitetura de um ERP"
 summary: "Redesenhei a arquitetura do sistema inteiro, que saiu de várias versões do .NET Framework para APIs em .NET 10, telas em Nuxt e eventos no Kafka. O legado continuou em operação durante toda a migração."
 kind: full
 order: 1
@@ -12,7 +12,7 @@ diagram: erp-modernization
 
 ## Contexto
 
-Na Conecta, o ERP para lojas, os subsistemas e o login unificado rodavam em versões diferentes do .NET Framework: 4.8, 4.5 e 4.0. As telas usavam jQuery e Vue 2. Os sistemas trocavam dados de duas formas: gravando no mesmo banco SQL Server e chamando uns aos outros diretamente.
+Na Conecta, o ERP, os subsistemas e o login unificado rodavam em versões diferentes do .NET Framework: 4.8, 4.5 e 4.0. As telas usavam jQuery e Vue 2. Os sistemas trocavam dados de duas formas: gravando no mesmo banco SQL Server e chamando uns aos outros diretamente.
 
 O código também estava desorganizado. A Clean Architecture tinha sido mal aplicada, com camadas mal distribuídas e o código dividido na horizontal. Uma única pasta reunia as interfaces de todos os módulos. A manutenção custava caro e as atualizações traziam muitos erros.
 

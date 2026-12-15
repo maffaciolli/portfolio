@@ -1,5 +1,5 @@
 ---
-title: "Redesigning the architecture of an ERP for retail stores"
+title: "Redesigning the architecture of an ERP"
 summary: "I redesigned the architecture of the whole system, moving it from several versions of the .NET Framework to .NET 10 APIs, a Nuxt front end and Kafka events. The legacy system kept running throughout the migration."
 kind: full
 order: 1
@@ -12,7 +12,7 @@ diagram: erp-modernization
 
 ## Context
 
-At Conecta, the ERP for retail stores, its subsystems and the unified login ran on different versions of the .NET Framework: 4.8, 4.5 and 4.0. The screens used jQuery and Vue 2. The systems exchanged data in two ways: by writing to the same SQL Server database and by calling each other directly.
+At Conecta, the ERP, its subsystems and the unified login ran on different versions of the .NET Framework: 4.8, 4.5 and 4.0. The screens used jQuery and Vue 2. The systems exchanged data in two ways: by writing to the same SQL Server database and by calling each other directly.
 
 The code was also hard to work with. Clean Architecture had been misapplied, with poorly divided layers and code split horizontally by layer. A single folder held the interfaces for every module. Maintenance was expensive, and updates often introduced bugs.
 
