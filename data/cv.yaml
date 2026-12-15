@@ -77,10 +77,10 @@ experience:
         text:
           en: >-
             As the team's technical reference, defined the architecture (Vertical Slice Architecture + DDD)
-            for modernizing an ERP for retail stores, adopted by the 10-developer team.
+            for modernizing an ERP, adopted by the 10-developer team.
           pt: >-
             Como referência técnica do time, defini a arquitetura (Vertical Slice Architecture + DDD) da
-            modernização de um ERP para lojas, adotada pelo time de 10 desenvolvedores.
+            modernização de um ERP, adotada pelo time de 10 desenvolvedores.
         tags: [architecture, dotnet, leadership]
       - id: conecta-invoice-perf
         text:
