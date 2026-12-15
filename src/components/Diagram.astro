@@ -23,7 +23,8 @@ const views = (['wide', 'narrow'] as const).map((layout) => ({
 const nodeOrder = new Map(def.nodes.map((node, i) => [node.id, i]));
 const edgeStrokes = (m: DiagramModel) => m.strokes.filter((s) => s.ref.startsWith('edge:'));
 const noteStrokes = (m: DiagramModel, id: string) => m.strokes.filter((s) => s.ref === `note:${id}`);
-const firstPass = (m: DiagramModel, ref: string) => m.strokes.find((s) => s.kind === 'box' && s.ref === ref && !s.pass)?.d;
+const firstPass = (m: DiagramModel, ref: string) =>
+  m.strokes.find((s) => (s.kind === 'box' || s.kind === 'frame') && s.ref === ref && !s.pass)?.d;
 const order = (ref: string) => `--i:${nodeOrder.get(ref) ?? 0}`;
 // Unique per svg on the page: a case page draws the same diagram in two states, each in two layouts.
 const highlighter = (layout: string) => `hl-${def.id}-${state ?? 'all'}-${layout}`;
@@ -40,13 +41,28 @@ const highlighter = (layout: string) => `hl-${def.id}-${state ?? 'all'}-${layout
             <feComposite in="SourceGraphic" operator="over" />
           </filter>
         </defs>
+        {/* No pathLength here: the dashes are in drawing units, and the pen's draw-in would make them one solid line. */}
+        <g class="frames">
+          {model.strokes
+            .filter((s) => s.kind === 'frame')
+            .map((s) => (
+              <path class="s-frame" data-ref={s.ref} d={s.d} />
+            ))}
+          {model.labels
+            .filter((l) => l.kind === 'frame')
+            .map((l) => (
+              <text x={l.x} y={l.y} font-size={l.size} class="l-frame" data-ref={l.ref}>
+                {l.text}
+              </text>
+            ))}
+        </g>
         <g class="boxes">
           {model.strokes
             .filter((s) => s.kind === 'box')
             .map((s) => (
               <path pathLength="1" class:list={['s-box', s.pass === 2 && 'p2']} data-ref={s.ref} style={order(s.ref)} d={s.d} />
             ))}
-          {model.labels.map((l) => (
+          {model.labels.filter((l) => l.kind !== 'frame').map((l) => (
             <text x={l.x} y={l.y} font-size={l.size} class={`l-${l.kind}`} data-ref={l.ref} style={order(l.ref)}>
               {l.text}
             </text>
@@ -130,6 +146,16 @@ const highlighter = (layout: string) => `hl-${def.id}-${state ?? 'all'}-${layout
     stroke: var(--ink, #1d1d1f);
     stroke-width: 2.2;
   }
+  /* A frame groups boxes; dashed and lighter so it never reads as one more system. */
+  .frames path {
+    stroke: var(--ink, #1d1d1f);
+    stroke-width: 1.6;
+    stroke-dasharray: 10 8;
+    opacity: 0.6;
+  }
+  .l-frame {
+    opacity: 0.75;
+  }
   .s-box.p2 {
     stroke-width: 1.2;
     opacity: 0.4;
@@ -203,6 +229,11 @@ const highlighter = (layout: string) => `hl-${def.id}-${state ?? 'all'}-${layout
       clip-path: inset(0 0 0 0);
     }
   }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
   /*
    * The motion starts only for visitors who have not asked for less: everything else sees the finished
    * drawing at once. An override under `reduce` would have to out-rank every rule here, and loses.
@@ -213,6 +244,11 @@ const highlighter = (layout: string) => `hl-${def.id}-${state ?? 'all'}-${layout
     .note path:not(.hl) {
       stroke-dasharray: 1 1;
       animation: draw 0.8s var(--ease-out-expo) backwards;
+    }
+    /* Frames fade in under the boxes instead of being drawn: tracing them would undo the dashes. */
+    .frames :is(path, text) {
+      animation: appear 0.8s var(--ease-out-expo) backwards;
+      animation-delay: 500ms;
     }
     .boxes path {
       animation-delay: calc(var(--i) * 120ms);

@@ -19,6 +19,12 @@ nodes:
     in: [after]
     wide: { x: 300, y: 260, w: 400, h: 80 }
     narrow: { x: 30, y: 160, w: 300, h: 70 }
+groups:
+  - id: runtime
+    label: { en: "FIXTURE runtime", pt: "FIXTURE ambiente" }
+    in: [after]
+    wide: { x: 270, y: 215, w: 460, h: 140 }
+    narrow: { x: 20, y: 120, w: 320, h: 120 }
 edges:
   - { from: report, to: database, in: [before] }
   - { from: report, to: batch, in: [after] }

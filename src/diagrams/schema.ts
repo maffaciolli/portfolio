@@ -37,6 +37,13 @@ export const DiagramSchema = z.strictObject({
       }),
     )
     .min(1),
+  /**
+   * Dashed frames drawn under the boxes, to group what runs together (e.g. ".NET Aspire · Docker"). Their name
+   * sits in the top-left corner, so leave that band clear. Notes can point at a group; edges cannot.
+   */
+  groups: z
+    .array(z.strictObject({ id: nonEmpty, label: localized, in: states, wide: box, narrow: box }))
+    .default([]),
   edges: z
     .array(z.strictObject({ from: nonEmpty, to: nonEmpty, in: states, wide: lane, narrow: lane }))
     .default([]),
