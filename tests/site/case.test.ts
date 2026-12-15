@@ -27,6 +27,24 @@ describe('case page', () => {
     expect(`${css}\n${linked}`.replace(/\s+/g, '')).toMatch(/\.timing[^{]*\{[^}]*white-space:nowrap/);
   });
 
+  // A frame groups boxes (e.g. what one orchestrator runs). Dashed so it never reads as one more system.
+  it('draws a group as a dashed frame, not traced by the pen', () => {
+    const doc = page('work/sped-ecd/index.html');
+    const [before, after] = doc.querySelectorAll('figure.diagram');
+    expect(before!.querySelectorAll('.frames path')).toHaveLength(0);
+    const frames = after!.querySelectorAll('.frames path');
+    expect(frames).toHaveLength(2); // wide and narrow
+    // The pen's draw-in normalises every path to length 1, which would turn the dashes into one solid line.
+    expect(frames.some((p) => p.hasAttribute('pathLength'))).toBe(false);
+    expect(after!.querySelector('.frames text')?.text.trim()).toBe('FIXTURE runtime');
+    const css = doc.querySelectorAll('style').map((s) => s.text).join('\n');
+    const linked = doc
+      .querySelectorAll('link[rel="stylesheet"]')
+      .map((l) => text(l.getAttribute('href')!.replace(/^\//, '')))
+      .join('\n');
+    expect(`${css}\n${linked}`.replace(/\s+/g, '')).toMatch(/\.frames[^{]*path[^{]*\{[^}]*stroke-dasharray:\d+(px)?,?\d/);
+  });
+
   it('puts the diagrams between What I did and Result', () => {
     const main = page('work/sped-ecd/index.html').querySelector('main')!.innerHTML;
     const did = main.indexOf('What I did</h2>');

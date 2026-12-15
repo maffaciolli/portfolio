@@ -8,11 +8,12 @@ import type { DiagramDef } from './schema.ts';
 export type Layout = 'wide' | 'narrow';
 
 /**
- * Refs tie strokes to what they draw: a box uses the node id, an edge and its arrowhead use
- * `edge:<from>:<to>`, a note's leader line and its arrowhead use `note:<note id>`.
+ * Refs tie strokes to what they draw: a box uses the node id, a frame the group id, an edge and its arrowhead
+ * use `edge:<from>:<to>`, a note's leader line and its arrowhead use `note:<note id>`.
  */
-export type Stroke = { d: string; kind: 'box' | 'edge' | 'leader' | 'arrowhead'; ref: string; pass?: 2 };
-export type Label = { x: number; y: number; text: string; kind: 'title' | 'detail'; ref: string; size: number };
+export type Stroke = { d: string; kind: 'frame' | 'box' | 'edge' | 'leader' | 'arrowhead'; ref: string; pass?: 2 };
+/** `frame` is a group's name, in the top-left corner of its frame. */
+export type Label = { x: number; y: number; text: string; kind: 'frame' | 'title' | 'detail'; ref: string; size: number };
 export type NoteModel = {
   id: string;
   /** Top-left of the text block. */
@@ -203,7 +204,14 @@ function validate(def: DiagramDef, state: string | undefined): void {
     if (nodeIds.has(node.id)) issues.push(`${def.id}: duplicate node "${node.id}"`);
     nodeIds.add(node.id);
   }
+  // Notes point at nodes or groups by id, so a group id must not repeat any node or group id.
+  const targetIds = new Set(nodeIds);
+  for (const group of def.groups) {
+    if (targetIds.has(group.id)) issues.push(`${def.id}: duplicate id "${group.id}" for a group`);
+    targetIds.add(group.id);
+  }
   const elements = [
+    ...def.groups.map((g) => [`group ${g.id}`, g.in] as const),
     ...def.nodes.map((n) => [`node ${n.id}`, n.in] as const),
     ...def.edges.map((e) => [`edge ${e.from}→${e.to}`, e.in] as const),
     ...def.notes.map((n) => [`note ${n.id}`, n.in] as const),
@@ -220,7 +228,7 @@ function validate(def: DiagramDef, state: string | undefined): void {
   for (const note of def.notes) {
     if (noteIds.has(note.id)) issues.push(`${def.id}: duplicate note "${note.id}"`);
     noteIds.add(note.id);
-    if (!nodeIds.has(note.target)) issues.push(`${def.id}: note ${note.id} points to missing node "${note.target}"`);
+    if (!targetIds.has(note.target)) issues.push(`${def.id}: note ${note.id} points to missing node "${note.target}"`);
     if (note.from && !nodeIds.has(note.from)) issues.push(`${def.id}: note ${note.id} starts at missing node "${note.from}"`);
   }
   if (issues.length > 0) throw new DiagramError(issues);
@@ -243,6 +251,22 @@ export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramMode
   const fitsWidth = (name: string, right: number) => {
     if (right > width) unfit.push(`${where}: ${name} runs past the right edge (${Math.round(right)} > ${width})`);
   };
+
+  // Frames first, so they sit under the boxes. One pass: the svg dashes it, and a second pass would blur the dashes.
+  const frames = new Map(def.groups.filter((g) => shown(g.in)).map((g) => [g.id, g[layout]] as const));
+  for (const group of def.groups) {
+    const box = frames.get(group.id);
+    if (!box) continue;
+    const d = pathOf(generator.rectangle(box.x, box.y, box.w, box.h, { ...PEN, seed: seedOf(`${def.id}:group:${group.id}`) }));
+    strokes.push({ d, kind: 'frame', ref: group.id });
+    fitsWidth(`group ${group.id}`, box.x + box.w);
+    if (box.y + box.h > height) unfit.push(`${where}: group ${group.id} runs past the bottom edge`);
+    const name = group.label[lang];
+    if (name.length * type.detail * FIT_EM + type.pad > box.w) {
+      unfit.push(`${where}: "${name}" is wider than its frame ${group.id} (${box.w})`);
+    }
+    labels.push({ x: box.x + type.pad / 2, y: box.y + type.detail * 1.3, text: name, kind: 'frame', ref: group.id, size: type.detail });
+  }
 
   for (const node of def.nodes) {
     const box = boxes.get(node.id);
@@ -286,7 +310,7 @@ export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramMode
 
   const notes: NoteModel[] = [];
   for (const note of def.notes) {
-    const target = boxes.get(note.target);
+    const target = boxes.get(note.target) ?? frames.get(note.target);
     const origin = note.from ? boxes.get(note.from) : undefined;
     if (!shown(note.in) || !target || (note.from && !origin)) continue;
     const result = note.result ? RESULTS[note.result] : undefined;

@@ -9,7 +9,7 @@ const sped = DiagramSchema.parse(parse(readFileSync('tests/fixtures/content/diag
 const none: ReadonlySet<CaseSlug> = new Set();
 
 /** One box and one note per test, so each test changes only what it is about. */
-function minimal(extra: Partial<Record<'notes' | 'edges', unknown[]>> = {}): DiagramDef {
+function minimal(extra: Partial<Record<'notes' | 'edges' | 'groups', unknown[]>> = {}): DiagramDef {
   return DiagramSchema.parse({
     id: 'mini',
     size: { wide: { w: 960, h: 400 }, narrow: { w: 360, h: 600 } },
@@ -227,5 +227,57 @@ describe('renderDiagram', () => {
   it('rejects a note whose target does not exist', () => {
     const def = minimal({ notes: [{ ...securityNote, target: 'ghost' }] });
     expect(() => renderDiagram(def, { layout: 'wide', lang: 'en', published: none })).toThrow(/ghost/);
+  });
+});
+
+/** A frame around the one box of `minimal`, for what runs it (e.g. ".NET Aspire · Docker"). */
+const frame = {
+  id: 'stack',
+  label: { en: '.NET Aspire · Docker', pt: '.NET Aspire · Docker' },
+  wide: { x: 320, y: 150, w: 320, h: 220 },
+  narrow: { x: 30, y: 250, w: 300, h: 200 },
+};
+const lastPoint = (d: string) => /(-?[\d.]+)[\s,]+(-?[\d.]+)\s*$/.exec(d)!.slice(1).map(Number) as [number, number];
+
+describe('renderDiagram groups', () => {
+  it('draws a group as a frame with its name in the top-left corner, under the boxes', () => {
+    const model = renderDiagram(minimal({ groups: [frame] }), { layout: 'wide', lang: 'en', published: none });
+    expect(model.strokes.filter((s) => s.kind === 'frame' && s.ref === 'stack')).toHaveLength(1);
+    const kinds = model.strokes.map((s) => s.kind);
+    expect(kinds.indexOf('frame')).toBeLessThan(kinds.indexOf('box'));
+    const name = model.labels.find((l) => l.kind === 'frame')!;
+    expect(name).toMatchObject({ text: '.NET Aspire · Docker', ref: 'stack' });
+    expect(name.x).toBeGreaterThan(320);
+    expect(name.x).toBeLessThan(320 + 40);
+    expect(name.y).toBeGreaterThan(150);
+    expect(name.y).toBeLessThan(150 + 40);
+  });
+
+  it('lets a note point at a group, arriving at its edge', () => {
+    const note = { id: 'load', target: 'stack', text: { en: 'split load', pt: 'carga' }, wide: { x: 700, y: 20 }, narrow: { x: 20, y: 20 } };
+    const model = renderDiagram(minimal({ groups: [frame], notes: [note] }), { layout: 'wide', lang: 'en', published: none });
+    expect(model.notes[0]!.target).toBe('stack');
+    const leader = model.strokes.find((s) => s.kind === 'leader' && s.ref === 'note:load')!;
+    const [x, y] = lastPoint(leader.d);
+    // The note sits above and to the right, so the line lands on the frame's top edge (y = 150 minus the gap).
+    expect(Math.abs(y - 142)).toBeLessThan(8);
+    expect(x).toBeGreaterThan(320);
+    expect(x).toBeLessThan(640);
+  });
+
+  it('shows a group only in its states', () => {
+    const def = DiagramSchema.parse({ ...minimal(), states: ['before', 'after'], groups: [{ ...frame, in: ['after'] }] });
+    const frames = (state: string) =>
+      renderDiagram(def, { layout: 'narrow', lang: 'pt', state, published: none }).strokes.filter((s) => s.kind === 'frame');
+    expect(frames('before')).toHaveLength(0);
+    expect(frames('after')).toHaveLength(1);
+  });
+
+  it('rejects a group that repeats a node id, spills or cannot fit its name', () => {
+    const render = (groups: unknown[]) => () => renderDiagram(minimal({ groups }), { layout: 'wide', lang: 'en', published: none });
+    expect(render([{ ...frame, id: 'apis' }])).toThrow(/duplicate/);
+    expect(render([{ ...frame, wide: { x: 800, y: 150, w: 320, h: 220 } }])).toThrow(/past the right edge/);
+    expect(render([{ ...frame, wide: { x: 320, y: 300, w: 320, h: 220 } }])).toThrow(/past the bottom edge/);
+    expect(render([{ ...frame, wide: { x: 320, y: 150, w: 120, h: 220 } }])).toThrow(/wider than its frame/);
   });
 });
