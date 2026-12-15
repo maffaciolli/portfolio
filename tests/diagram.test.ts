@@ -78,6 +78,22 @@ describe('renderDiagram', () => {
     expect(lines.some((line) => line.includes('plaintext password storage'))).toBe(true);
   });
 
+  // Greedy wrapping left one word alone on the last line ("… of a whole / ERP").
+  it.each([
+    ['wide', ['redesigned the architecture', 'of a whole ERP']],
+    ['narrow', ['redesigned the architecture', 'of a whole ERP']],
+  ] as const)('balances the lines of a %s note without a result', (layout, expected) => {
+    const note = { ...securityNote, id: 'plain', result: undefined, text: { en: 'redesigned the architecture of a whole ERP', pt: 'x' } };
+    const model = renderDiagram(minimal({ notes: [note] }), { layout, lang: 'en', published: none });
+    expect(model.notes[0]!.lines).toEqual(expected);
+  });
+
+  it('keeps a result on its own line rather than balancing it', () => {
+    const note = { ...securityNote, id: 'timing', text: { en: 'SPED ECD fiscal filing', pt: 'x' }, result: 'sped' };
+    const model = renderDiagram(minimal({ notes: [note] }), { layout: 'narrow', lang: 'en', published: none });
+    expect(model.notes[0]!.lines).toEqual(['SPED ECD fiscal filing:', '~1 h → ~8 min']);
+  });
+
   it('runs an edge along the lane its layout names', () => {
     const def = DiagramSchema.parse({
       id: 'lane',
