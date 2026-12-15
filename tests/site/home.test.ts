@@ -64,7 +64,7 @@ describe('home', () => {
 
   it('shows the three results in English', () => {
     const text = page('index.html').text;
-    expect(text).toContain('~1 min → ~1 s');
+    expect(text).toContain('~1 min → 200 ms');
     expect(text).toContain('~1 h → ~8 min');
     expect(text).toContain('SQL injection · IDOR');
   });
@@ -81,7 +81,7 @@ describe('home', () => {
     expect(figure.querySelectorAll('svg')).toHaveLength(2);
     expect(figure.querySelector(`a[href="${prefix}/work/sped-ecd"]`)).not.toBeNull();
     expect(doc.querySelector(`a[href="${prefix}/work/erp-modernization"]`)).toBeNull();
-    expect(figure.text).toContain('~1 min → ~1 s');
+    expect(figure.text).toContain('~1 min → 200 ms');
   });
 
   it('ships the drawing in the HTML and stops it under reduced motion', () => {

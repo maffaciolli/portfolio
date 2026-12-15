@@ -10,7 +10,7 @@ describe('checkResults', () => {
   });
 
   it('catches a number that drifted away from the cv', () => {
-    const drifted = { invoice: { ...RESULTS.invoice, after: { en: '~2 s', pt: '~1 s' } } };
+    const drifted = { invoice: { ...RESULTS.invoice, after: { en: '~2 s', pt: '200 ms' } } };
     const issues = checkResults(drifted, cv);
     expect(issues).toHaveLength(1);
     expect(issues[0]).toContain('invoice.en');

@@ -11,12 +11,12 @@ nodes:
     label: { en: Screens, pt: Telas }
     detail: { en: "Nuxt · Vue · Angular", pt: "Nuxt · Vue · Angular" }
     wide: { x: 24, y: 170, w: 300, h: 140 }
-    narrow: { x: 16, y: 84, w: 328, h: 76 }
+    narrow: { x: 16, y: 10, w: 328, h: 76 }
   - id: apis
     label: { en: APIs, pt: APIs }
     detail: { en: ".NET 10 · Django · FastAPI", pt: ".NET 10 · Django · FastAPI" }
     wide: { x: 474, y: 170, w: 330, h: 140 }
-    narrow: { x: 16, y: 430, w: 328, h: 76 }
+    narrow: { x: 16, y: 268, w: 328, h: 76 }
   - id: database
     label: { en: Database, pt: Banco de dados }
     detail: { en: "SQL Server · Oracle", pt: "SQL Server · Oracle" }
@@ -27,26 +27,26 @@ nodes:
     wide: { x: 529, y: 390, w: 240, h: 70 }
     narrow: { x: 200, y: 566, w: 152, h: 76 }
 edges:
-  # On a phone the notes sit in the gap on the left, so this arrow runs down the right-hand lane,
-  # with the TEF move coming back up beside it.
+  # On phones the TEF arrow runs back alongside the screen request. The two outgoing arrows
+  # leave room for the security note between them, below the APIs.
   - { from: screens, to: apis, narrow: { along: 306 } }
-  - { from: apis, to: database }
-  - { from: apis, to: kafka }
+  - { from: apis, to: database, narrow: { along: 46 } }
+  - { from: apis, to: kafka, narrow: { along: 314 } }
 notes:
-  # Target confirmed in the case interview (plan Task 13); changing it is only this file.
+  # Server-side pagination changed how many items the screen needed to load up front.
   - id: invoice
-    target: screens
+    target: apis
     text: { en: "invoice entry screen, 1,000+ items", pt: "tela de nota de entrada, 1.000+ itens" }
     result: invoice
     mark: true
-    wide: { x: 24, y: 30 }
-    narrow: { x: 8, y: 6 }
+    wide: { x: 48, y: 30 }
+    narrow: { x: 8, y: 184 }
   - id: security
     target: apis
     text: { en: "security audit, unprompted", pt: "auditoria de segurança por iniciativa própria" }
     result: security
     wide: { x: 500, y: 6 }
-    narrow: { x: 8, y: 266 }
+    narrow: { x: 64, y: 390 }
   - id: sped
     target: database
     text: { en: "SPED ECD fiscal filing", pt: "geração do SPED ECD" }
@@ -62,4 +62,4 @@ notes:
     case: tef-payments
     wide: { x: 170, y: 326, along: 288 }
     # On a phone the text keeps the left gap, so a short pen line ties it to the arrow in the right lane.
-    narrow: { x: 8, y: 192, along: 276, tie: true }
+    narrow: { x: 8, y: 110, along: 276, tie: true }

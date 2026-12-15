@@ -24,7 +24,7 @@ export const RESULTS: Record<ResultId, Result> = {
     label: { en: 'invoice entry screen, 1,000+ items', pt: 'tela de nota de entrada, 1.000+ itens' },
     kind: 'timing',
     before: { en: '~1 min', pt: '~1 min' },
-    after: { en: '~1 s', pt: '~1 s' },
+    after: { en: '200 ms', pt: '200 ms' },
   },
   sped: {
     case: 'sped-ecd',
