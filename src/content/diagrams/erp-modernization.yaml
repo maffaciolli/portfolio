@@ -1,13 +1,25 @@
 id: erp-modernization
 states: [before, after]
 # The whole system, before and after the redesign. Generic names only (NDA).
+# The after holds more than the before, so it has its own height.
 size:
   wide: { w: 1120, h: 412 }
   narrow: { w: 360, h: 480 }
+  states:
+    after:
+      wide: { w: 1120, h: 630 }
+      narrow: { w: 360, h: 760 }
+# What .NET Aspire and Docker run: the three new APIs and Kafka. The login stayed the legacy one, outside.
+groups:
+  - id: aspire
+    label: { en: ".NET Aspire · Docker", pt: ".NET Aspire · Docker" }
+    in: [after]
+    wide: { x: 360, y: 120, w: 750, h: 370 }
+    narrow: { x: 36, y: 196, w: 316, h: 344, wrap: 13 }
 nodes:
   # Before: several .NET Framework apps sharing one database and calling each other.
   - id: screens-old
-    label: { en: Screens, pt: Telas }
+    label: { en: Frontend, pt: Frontend }
     detail: { en: "jQuery · Vue 2", pt: "jQuery · Vue 2" }
     in: [before]
     wide: { x: 410, y: 8, w: 300, h: 84 }
@@ -30,36 +42,60 @@ nodes:
     in: [before]
     wide: { x: 810, y: 150, w: 300, h: 100 }
     narrow: { x: 202, y: 230, w: 150, h: 70 }
-  # After: a Nuxt front end, a set of .NET 10 APIs, Kafka, and the same database during the migration.
-  - id: screens
-    label: { en: Screens, pt: Telas }
-    detail: { en: "Nuxt · Vue", pt: "Nuxt · Vue" }
-    in: [after]
-    wide: { x: 410, y: 8, w: 300, h: 84 }
-    narrow: { x: 16, y: 8, w: 328, h: 64 }
-  - id: apis
-    label: { en: "APIs .NET 10", pt: "APIs .NET 10" }
-    detail: { en: "Login · ERP · Reports · Hangfire", pt: "Login · ERP · Relatórios · Hangfire" }
-    in: [after]
-    wide: { x: 350, y: 150, w: 420, h: 100 }
-    narrow: { x: 16, y: 166, w: 328, h: 76 }
-  - id: kafka
-    label: { en: Kafka, pt: Kafka }
-    detail: { en: "events · integrations", pt: "eventos · integrações" }
-    in: [after]
-    wide: { x: 10, y: 320, w: 280, h: 84 }
-    narrow: { x: 150, y: 290, w: 202, h: 76 }
-  # The same database in both states: same place on a wide screen, its own place in each phone layout.
   - id: database-old
     label: { en: SQL Server, pt: SQL Server }
     in: [before]
     wide: { x: 410, y: 320, w: 300, h: 84 }
     narrow: { x: 105, y: 350, w: 150, h: 64 }
+  # After: each new API where what it replaced stood. The subsystems became Reports and Hangfire.
+  - id: screens
+    label: { en: Frontend, pt: Frontend }
+    detail: { en: "Nuxt · Vue", pt: "Nuxt · Vue" }
+    in: [after]
+    wide: { x: 410, y: 8, w: 300, h: 84 }
+    narrow: { x: 190, y: 8, w: 162, h: 52 }
+  # The same unified login as before, now shared by the legacy system and the new one.
+  - id: login
+    label: { en: Login, pt: Login }
+    detail: { en: "Framework 4.0", pt: "Framework 4.0" }
+    in: [after]
+    wide: { x: 10, y: 150, w: 300, h: 100 }
+    narrow: { x: 8, y: 8, w: 132, h: 60 }
+  - id: erp
+    label: { en: ERP, pt: ERP }
+    detail: { en: ".NET 10", pt: ".NET 10" }
+    in: [after]
+    wide: { x: 400, y: 160, w: 260, h: 100 }
+    narrow: { x: 208, y: 236, w: 136, h: 60 }
+  - id: hangfire
+    label: { en: Hangfire, pt: Hangfire }
+    detail: { en: "cron jobs", pt: "crons" }
+    in: [after]
+    wide: { x: 860, y: 150, w: 245, h: 76 }
+    narrow: { x: 48, y: 258, w: 108, h: 56 }
+  - id: kafka
+    label: { en: Kafka, pt: Kafka }
+    in: [after]
+    wide: { x: 860, y: 276, w: 245, h: 64 }
+    narrow: { x: 48, y: 360, w: 108, h: 50 }
+  - id: reports
+    label: { en: Reports, pt: Relatórios }
+    detail: { en: ".NET 10", pt: ".NET 10" }
+    in: [after]
+    wide: { x: 860, y: 390, w: 245, h: 80 }
+    narrow: { x: 48, y: 470, w: 118, h: 54 }
   - id: database
     label: { en: SQL Server, pt: SQL Server }
     in: [after]
-    wide: { x: 410, y: 320, w: 300, h: 84 }
-    narrow: { x: 8, y: 290, w: 122, h: 64 }
+    wide: { x: 430, y: 530, w: 300, h: 84 }
+    narrow: { x: 188, y: 590, w: 164, h: 56 }
+  # The old ERP and subsystems kept running during the migration.
+  - id: legacy
+    label: { en: Legacy, pt: Legado }
+    detail: { en: "ERP, subsystems", pt: "ERP e subsistemas" }
+    in: [after]
+    wide: { x: 10, y: 520, w: 300, h: 100 }
+    narrow: { x: 8, y: 690, w: 164, h: 60 }
 edges:
   - { from: screens-old, to: erp-old, in: [before] }
   - { from: erp-old, to: login-old, in: [before] }
@@ -67,10 +103,22 @@ edges:
   - { from: erp-old, to: database-old, in: [before] }
   - { from: login-old, to: database-old, in: [before] }
   - { from: subsystems, to: database-old, in: [before] }
-  # On a phone the note about the split sits under the screens, so this arrow runs down the right-hand lane.
-  - { from: screens, to: apis, in: [after], narrow: { along: 320 } }
-  - { from: apis, to: database, in: [after] }
-  - { from: apis, to: kafka, in: [after] }
+  # The frontend calls the login and the ERP directly; only the ERP calls the login.
+  - { from: screens, to: login, in: [after] }
+  # Into the right part of the ERP, clear of the frame's name; on a phone down the right-hand lane, past the note.
+  - { from: screens, to: erp, in: [after], wide: { along: 620 }, narrow: { along: 340 } }
+  - { from: erp, to: login, in: [after] }
+  # Report requests leave the ERP through an outbox to Kafka; the Reports API takes them from there.
+  - { from: erp, to: kafka, in: [after] }
+  - { from: kafka, to: reports, in: [after] }
+  - { from: hangfire, to: erp, in: [after] }
+  - { from: hangfire, to: kafka, in: [after] }
+  # On a phone this runs down the right-hand lane, past the outbox note.
+  - { from: erp, to: database, in: [after], narrow: { along: 330 } }
+  - { from: reports, to: database, in: [after] }
+  - { from: legacy, to: database, in: [after] }
+  # On a phone this runs up the left edge, outside the frame.
+  - { from: legacy, to: login, in: [after], narrow: { along: 20 } }
 notes:
   # Wide notes about the database sit to its right, so the pen line leaves from the exact start of the text.
   - id: shared-db
@@ -79,15 +127,28 @@ notes:
     in: [before]
     wide: { x: 760, y: 348 }
     narrow: { x: 16, y: 450 }
-  - id: split
-    target: apis
-    text: { en: "one login for every app; load split across servers", pt: "login centralizado; carga dividida entre servidores" }
+  - id: load
+    target: aspire
+    text: { en: "separate APIs to split the load across servers", pt: "APIs separadas para dividir a carga entre servidores" }
     in: [after]
-    wide: { x: 10, y: 30 }
-    narrow: { x: 16, y: 86 }
+    wide: { x: 770, y: 16 }
+    narrow: { x: 200, y: 76, wrap: 14 }
+  - id: outbox
+    target: kafka
+    text: { en: "report requests via outbox", pt: "pedidos de relatório via outbox" }
+    in: [after]
+    wide: { x: 600, y: 330, wrap: 20 }
+    narrow: { x: 190, y: 372, wrap: 10 }
   - id: same-db
     target: database
     text: { en: "the legacy system's database", pt: "o mesmo banco do legado" }
     in: [after]
-    wide: { x: 760, y: 348 }
-    narrow: { x: 8, y: 390 }
+    wide: { x: 770, y: 560 }
+    narrow: { x: 44, y: 596, wrap: 12 }
+  - id: same-login
+    target: login
+    text: { en: "the legacy system's login", pt: "o mesmo login do legado" }
+    in: [after]
+    wide: { x: 175, y: 300, wrap: 14 }
+    # Narrow enough to stay clear of the ERP's line up to the login.
+    narrow: { x: 34, y: 116, wrap: 12 }
