@@ -1,4 +1,4 @@
-# Generated: 12 experiences x 8 bullets, far beyond 2 pages.
+# Generated: 12 experiences x 8 bullets, far beyond 1 page.
 basics:
   name: Ana Exemplo
   title: { en: Senior Fullstack Engineer, pt: Engenheira Fullstack Sênior }
@@ -18,36 +18,36 @@ experience:
     bullets:
       - id: company-1-bullet-1
         text:
-          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-1-bullet-2
         text:
-          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-1-bullet-3
         text:
-          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-1-bullet-4
         text:
-          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-1-bullet-5
         text:
-          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-1-bullet-6
         text:
-          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-1-bullet-7
         text:
-          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-1-bullet-8
         text:
-          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços
   - id: company-2
     company: Company 2
     role: { en: Senior Engineer, pt: Engenheira Sênior }
@@ -56,36 +56,36 @@ experience:
     bullets:
       - id: company-2-bullet-1
         text:
-          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-2-bullet-2
         text:
-          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-2-bullet-3
         text:
-          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-2-bullet-4
         text:
-          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-2-bullet-5
         text:
-          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-2-bullet-6
         text:
-          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-2-bullet-7
         text:
-          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-2-bullet-8
         text:
-          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços
   - id: company-3
     company: Company 3
     role: { en: Senior Engineer, pt: Engenheira Sênior }
@@ -94,36 +94,36 @@ experience:
     bullets:
       - id: company-3-bullet-1
         text:
-          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-3-bullet-2
         text:
-          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-3-bullet-3
         text:
-          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-3-bullet-4
         text:
-          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-3-bullet-5
         text:
-          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-3-bullet-6
         text:
-          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-3-bullet-7
         text:
-          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-3-bullet-8
         text:
-          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços
   - id: company-4
     company: Company 4
     role: { en: Senior Engineer, pt: Engenheira Sênior }
@@ -132,36 +132,36 @@ experience:
     bullets:
       - id: company-4-bullet-1
         text:
-          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-4-bullet-2
         text:
-          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-4-bullet-3
         text:
-          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-4-bullet-4
         text:
-          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-4-bullet-5
         text:
-          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-4-bullet-6
         text:
-          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-4-bullet-7
         text:
-          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-4-bullet-8
         text:
-          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços
   - id: company-5
     company: Company 5
     role: { en: Senior Engineer, pt: Engenheira Sênior }
@@ -170,36 +170,36 @@ experience:
     bullets:
       - id: company-5-bullet-1
         text:
-          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-5-bullet-2
         text:
-          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-5-bullet-3
         text:
-          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-5-bullet-4
         text:
-          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-5-bullet-5
         text:
-          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-5-bullet-6
         text:
-          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-5-bullet-7
         text:
-          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-5-bullet-8
         text:
-          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços
   - id: company-6
     company: Company 6
     role: { en: Senior Engineer, pt: Engenheira Sênior }
@@ -208,36 +208,36 @@ experience:
     bullets:
       - id: company-6-bullet-1
         text:
-          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-6-bullet-2
         text:
-          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-6-bullet-3
         text:
-          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-6-bullet-4
         text:
-          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-6-bullet-5
         text:
-          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-6-bullet-6
         text:
-          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-6-bullet-7
         text:
-          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-6-bullet-8
         text:
-          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços
   - id: company-7
     company: Company 7
     role: { en: Senior Engineer, pt: Engenheira Sênior }
@@ -246,36 +246,36 @@ experience:
     bullets:
       - id: company-7-bullet-1
         text:
-          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-7-bullet-2
         text:
-          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-7-bullet-3
         text:
-          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-7-bullet-4
         text:
-          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-7-bullet-5
         text:
-          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-7-bullet-6
         text:
-          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-7-bullet-7
         text:
-          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-7-bullet-8
         text:
-          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços
   - id: company-8
     company: Company 8
     role: { en: Senior Engineer, pt: Engenheira Sênior }
@@ -284,36 +284,36 @@ experience:
     bullets:
       - id: company-8-bullet-1
         text:
-          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-8-bullet-2
         text:
-          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-8-bullet-3
         text:
-          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-8-bullet-4
         text:
-          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-8-bullet-5
         text:
-          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-8-bullet-6
         text:
-          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-8-bullet-7
         text:
-          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-8-bullet-8
         text:
-          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços
   - id: company-9
     company: Company 9
     role: { en: Senior Engineer, pt: Engenheira Sênior }
@@ -322,36 +322,36 @@ experience:
     bullets:
       - id: company-9-bullet-1
         text:
-          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-9-bullet-2
         text:
-          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-9-bullet-3
         text:
-          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-9-bullet-4
         text:
-          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-9-bullet-5
         text:
-          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-9-bullet-6
         text:
-          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-9-bullet-7
         text:
-          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-9-bullet-8
         text:
-          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços
   - id: company-10
     company: Company 10
     role: { en: Senior Engineer, pt: Engenheira Sênior }
@@ -360,36 +360,36 @@ experience:
     bullets:
       - id: company-10-bullet-1
         text:
-          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-10-bullet-2
         text:
-          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-10-bullet-3
         text:
-          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-10-bullet-4
         text:
-          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-10-bullet-5
         text:
-          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-10-bullet-6
         text:
-          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-10-bullet-7
         text:
-          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-10-bullet-8
         text:
-          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços
   - id: company-11
     company: Company 11
     role: { en: Senior Engineer, pt: Engenheira Sênior }
@@ -398,36 +398,36 @@ experience:
     bullets:
       - id: company-11-bullet-1
         text:
-          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-11-bullet-2
         text:
-          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-11-bullet-3
         text:
-          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-11-bullet-4
         text:
-          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-11-bullet-5
         text:
-          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-11-bullet-6
         text:
-          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-11-bullet-7
         text:
-          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-11-bullet-8
         text:
-          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços
   - id: company-12
     company: Company 12
     role: { en: Senior Engineer, pt: Engenheira Sênior }
@@ -436,36 +436,36 @@ experience:
     bullets:
       - id: company-12-bullet-1
         text:
-          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 1 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 1 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-12-bullet-2
         text:
-          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 2 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 2 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-12-bullet-3
         text:
-          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 3 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 3 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-12-bullet-4
         text:
-          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 4 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 4 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-12-bullet-5
         text:
-          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 5 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 5 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-12-bullet-6
         text:
-          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 6 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 6 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-12-bullet-7
         text:
-          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 7 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 7 que reduziu latência, custo e incidentes em vários times e serviços
       - id: company-12-bullet-8
         text:
-          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services.
-          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços.
+          en: Delivered a long and detailed improvement number 8 that reduced latency, cost and incident count across several teams and services
+          pt: Entregou uma melhoria longa e detalhada número 8 que reduziu latência, custo e incidentes em vários times e serviços
 skills: []
 education: []
 languages: []

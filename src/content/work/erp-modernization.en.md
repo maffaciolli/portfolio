@@ -6,7 +6,7 @@ order: 1
 period: "2024–2026"
 stack: [.NET 10, FastEndpoints, .NET Aspire, Kafka, Nuxt, Vue, SQL Server, xUnit, Testcontainers, Vitest, Playwright, Azure DevOps]
 experience: conecta
-bullets: [conecta-architecture, conecta-legacy, conecta-apis, conecta-frontend, conecta-invoice-perf]
+bullets: [conecta-architecture, conecta-legacy, conecta-apis, conecta-tests, conecta-frontend]
 diagram: erp-modernization
 ---
 
@@ -15,8 +15,6 @@ diagram: erp-modernization
 At Conecta, the ERP, its subsystems and the unified login ran on different versions of the .NET Framework: 4.8, 4.5 and 4.0. The frontend used jQuery and Vue 2. Vue 2 and .NET Framework 4.5 no longer received updates, and the systems depended on Windows Server and IIS. They exchanged data in two ways: by writing to the same SQL Server database and by calling each other directly.
 
 The code was also hard to work with. Clean Architecture had been misapplied, with poorly divided layers and code split horizontally by layer. A single folder held the interfaces for every module. There were no automated tests, and deploying meant copying files to the server. Maintenance was expensive, and updates often introduced bugs.
-
-An extreme example of what these practices cost was the inbound invoice screen. The backend sent every line item at once, and the screen rendered the entire list. An invoice with over 1,000 items took about a minute to open.
 
 ## What I did
 
@@ -36,4 +34,4 @@ Our team of 10 developers adopted the architecture. The legacy system stayed in 
 - **Quality.** Support tickets went down, and so did fixes after each update. Bugs started showing up in the tests, before they reached production.
 - **Delivery.** New screens shipped faster: each feature's code lives in one folder, the components come ready-made, and there is less rework. With Aspire, a developer joining the team starts the three APIs and Kafka with one command and finds their way around each feature's code.
 - **Operations.** Heavy reports no longer slow the ERP down, and no report request gets lost: with the outbox, a request is saved even if Kafka goes down and goes out once Kafka is back. A scheduled job that fails shows up in the Hangfire dashboard and retries on its own. With the load split across the APIs, the ERP handles more use. Deploying stopped being a manual file copy: Azure DevOps builds the Docker images, and a release goes out after an approval. The new APIs and frontend run on versions that still get updates, and the APIs don't depend on Windows Server or IIS. No customer was left without the system during the migration.
-- **Performance.** Moving to .NET 10 also made the APIs faster. On the invoice screen from the Context, I added server-side pagination: an invoice opens with its first page of items, and the rest load as the user moves through the list. I opened the same invoice, with over 1,000 items, in production before and after the change. The time until the screen was ready to use dropped from about a minute to 200 ms.
+- **Performance.** Moving to .NET 10 also made the APIs faster.

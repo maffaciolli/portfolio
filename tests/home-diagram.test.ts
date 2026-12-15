@@ -22,7 +22,7 @@ describe('home diagram', () => {
     });
   });
 
-  // The Conecta work was a redesign of the whole system, so the home names that, not the invoice timing.
+  // The Conecta work was a redesign of the whole system, so the home names that and shows no timing for it.
   it.each([
     ['en', 'redesigned the architecture of a whole ERP'],
     ['pt', 'redesenho da arquitetura de um ERP inteiro'],

@@ -1,0 +1,43 @@
+# Breaks CV rules on purpose (scripts/lib/cv-rules.ts). EN fails a text rule before compiling;
+# PT passes the text rules and fails the layout ones, measured by cv/template.typ.
+basics:
+  name: Ana Exemplo
+  title: { en: Senior Fullstack Engineer, pt: Engenheira Fullstack Sênior }
+  stacks: [".NET"]
+  location: { en: Brazil, pt: Brasil }
+  email: ana@example.dev
+  links:
+    linkedin: https://www.linkedin.com/in/ana-exemplo
+    github: https://github.com/ana-exemplo
+  summary: { en: Engineer with 8 years of experience., pt: Engenheira com 8 anos de experiência. }
+experience:
+  - id: globex
+    company: Globex Seguros
+    role: { en: Engineer, pt: Engenheira }
+    start: 2022-01
+    end: null
+    bullets:
+      - id: weak-verb
+        text:
+          en: >-
+            Helped the team move the quoting service, the broker portal, the billing jobs, the reporting
+            pipeline and the claims backoffice from the old data center to containers with no downtime at all
+            for brokers and customers in any region
+          pt: >-
+            Migrou o serviço de cotação, o portal de corretores, as rotinas de cobrança, o pipeline de
+            relatórios e o backoffice de sinistros do data center antigo para containers, sem nenhuma
+            indisponibilidade para corretores e clientes em qualquer região do país durante a janela de
+            manutenção combinada com o negócio
+      - id: short-tail
+        text:
+          en: Rebuilt the broker portal in Angular and TypeScript for the sales team, used by thousands of brokers every single day
+          pt: >-
+            Reconstruiu o portal de corretores em Angular e TypeScript para o time de vendas e parceiros, usado
+            por milhares diariamente
+      - id: one-line
+        text:
+          en: Rebuilt the broker portal in Angular
+          pt: Reconstruiu o portal de corretores em Angular
+skills: []
+education: []
+languages: []

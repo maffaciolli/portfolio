@@ -33,7 +33,7 @@ edges:
   - { from: apis, to: database, narrow: { along: 46 } }
   - { from: apis, to: kafka, narrow: { along: 314 } }
 notes:
-  # The Conecta work was a redesign of the whole system; the invoice timing is only a detail of its case.
+  # The Conecta work was a redesign of the whole system, so its note names that and carries no timing.
   - id: architecture
     target: apis
     text: { en: "redesigned the architecture of a whole ERP", pt: "redesenho da arquitetura de um ERP inteiro" }

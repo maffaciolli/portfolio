@@ -7,7 +7,7 @@ import type { Cv, Localized } from './cv-schema.ts';
  * data/cv.yaml bullet (checkResults, tested), so the site can never claim more than the CV does.
  * They live here and not in the case files because the home shows them before any case is published.
  */
-export const RESULT_IDS = ['invoice', 'sped', 'security'] as const;
+export const RESULT_IDS = ['sped', 'security'] as const;
 export type ResultId = (typeof RESULT_IDS)[number];
 
 type ResultBase = { case: CaseSlug; bullet: string; label: Localized };
@@ -18,14 +18,6 @@ export type Result = ResultBase &
   );
 
 export const RESULTS: Record<ResultId, Result> = {
-  invoice: {
-    case: 'erp-modernization',
-    bullet: 'conecta-invoice-perf',
-    label: { en: 'invoice entry screen, 1,000+ items', pt: 'tela de nota de entrada, 1.000+ itens' },
-    kind: 'timing',
-    before: { en: '~1 min', pt: '~1 min' },
-    after: { en: '200 ms', pt: '200 ms' },
-  },
   sped: {
     case: 'sped-ecd',
     bullet: 'cigam-sped-perf',
