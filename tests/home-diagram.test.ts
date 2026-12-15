@@ -16,11 +16,15 @@ describe('home diagram', () => {
   ] as const)('fits its %s layout in %s with every note', (layout, lang) => {
     const model = renderDiagram(home, { layout, lang, published: all });
     expect(model.notes.map((n) => n.id)).toEqual(['invoice', 'security', 'sped', 'tef']);
+    expect(model.notes.find((n) => n.id === 'invoice')).toMatchObject({
+      target: 'apis',
+      href: lang === 'pt' ? '/pt/work/erp-modernization' : '/work/erp-modernization',
+    });
   });
 
   it('shows the invoice number without a link while its case is unpublished', () => {
     const invoice = renderDiagram(home, { layout: 'wide', lang: 'en', published: none }).notes.find((n) => n.id === 'invoice')!;
-    expect(invoice.lines.join(' ')).toContain('~1 min → ~1 s');
+    expect(invoice.lines.join(' ')).toContain('~1 min → 200 ms');
     expect(invoice.href).toBeNull();
   });
 

@@ -19,13 +19,13 @@ basics:
       Senior fullstack engineer with 8 years building ERP, point-of-sale and fiscal systems for retail,
       cinema and enterprise clients. Backend in .NET (C#) and Python (Django, FastAPI), frontend in Vue/Nuxt
       and Angular, deep SQL Server and Oracle tuning. I modernize legacy systems without stopping the
-      business, remove performance bottlenecks (a 1-minute screen down to 1 second, a 1-hour fiscal report
-      down to 8 minutes) and close security gaps.
+      business, remove performance bottlenecks (invoice load time from ~1 min to 200 ms, a 1-hour fiscal
+      report down to 8 minutes) and close security gaps.
     pt: >-
       Desenvolvedor fullstack sênior com 8 anos construindo ERPs, sistemas de PDV e fiscais para varejo,
       cinema e grandes empresas. Backend em .NET (C#) e Python (Django, FastAPI), front-end em Vue/Nuxt e
       Angular, tuning avançado em SQL Server e Oracle. Modernizo sistemas legados sem parar o negócio,
-      elimino gargalos de performance (tela de 1 minuto para 1 segundo, relatório fiscal de 1 hora para
+      elimino gargalos de performance (abertura da nota de ~1 min para 200 ms, relatório fiscal de 1 hora para
       8 minutos) e fecho brechas de segurança.
 
 experience:
@@ -84,8 +84,12 @@ experience:
         tags: [architecture, dotnet, leadership]
       - id: conecta-invoice-perf
         text:
-          en: Cut the inbound invoice entry screen from ~1 min to ~1 s for invoices with 1,000+ items.
-          pt: Reduzi a tela de nota fiscal de entrada de ~1 min para ~1 s em notas com mais de 1.000 itens.
+          en: >-
+            Added server-side pagination and cut the time to open an inbound invoice with 1,000+ items
+            from ~1 min to 200 ms.
+          pt: >-
+            Implementei paginação no backend e reduzi de ~1 min para 200 ms o tempo para abrir uma nota
+            fiscal de entrada com mais de 1.000 itens.
         tags: [performance]
       - id: conecta-apis
         text:

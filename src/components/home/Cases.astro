@@ -1,9 +1,9 @@
 ---
-import { RESULTS, formatResult } from '../../data/results.ts';
 import { localePath, type Lang } from '../../i18n/paths.ts';
 import { t } from '../../i18n/strings.ts';
 import { getCv } from '../../lib/cv.ts';
 import type { CaseGroup } from '../../lib/work.ts';
+import ResultMark from '../ResultMark.astro';
 
 interface Props {
   lang: Lang;
@@ -15,12 +15,10 @@ const { lang, groups } = Astro.props;
 const companies = new Map(getCv().experience.map((e) => [e.id, e.company]));
 const view = (group: CaseGroup) => {
   const data = group[lang].data;
-  const result = data.result ? RESULTS[data.result] : undefined;
   return {
     href: localePath(lang, `/work/${group.slug}`),
     data,
     company: companies.get(data.experience),
-    result: result ? `${result.label[lang]}: ${formatResult(result, lang)}` : undefined,
   };
 };
 const full = groups.filter((g) => g.en.data.kind === 'full').map(view);
@@ -42,9 +40,9 @@ const short = groups.filter((g) => g.en.data.kind === 'short').map(view);
                 {c.company} · {c.data.period}
               </p>
               <p>{c.data.summary}</p>
-              {c.result && (
+              {c.data.result && (
                 <p class="result">
-                  <mark>{c.result}</mark>
+                  <ResultMark id={c.data.result} lang={lang} />
                 </p>
               )}
             </li>

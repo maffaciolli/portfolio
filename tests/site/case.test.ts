@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { exists, page } from './helpers.ts';
+import { exists, page, text } from './helpers.ts';
 
 describe('case page', () => {
   it.each([
@@ -13,6 +13,18 @@ describe('case page', () => {
     const doc = page('work/sped-ecd/index.html');
     expect(doc.querySelectorAll('figure.diagram')).toHaveLength(2);
     expect(doc.querySelector('main')!.text).toContain('~1 h → ~8 min');
+  });
+
+  // On a phone "~1 h" ended one line and "→ ~8 min" started the next, splitting the comparison.
+  it.each(['work/sped-ecd/index.html', 'index.html'])('%s keeps a timing result on one line', (file) => {
+    const doc = page(file);
+    expect(doc.querySelector('p.result mark .timing')?.text.trim()).toBe('~1 h → ~8 min');
+    const css = doc.querySelectorAll('style').map((s) => s.text).join('\n');
+    const linked = doc
+      .querySelectorAll('link[rel="stylesheet"]')
+      .map((l) => text(l.getAttribute('href')!.replace(/^\//, '')))
+      .join('\n');
+    expect(`${css}\n${linked}`.replace(/\s+/g, '')).toMatch(/\.timing[^{]*\{[^}]*white-space:nowrap/);
   });
 
   it('puts the diagrams between What I did and Result', () => {

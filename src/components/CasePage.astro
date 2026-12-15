@@ -1,5 +1,4 @@
 ---
-import { RESULTS, formatResult } from '../data/results.ts';
 import type { DiagramDef } from '../diagrams/schema.ts';
 import { localePath, type Lang } from '../i18n/paths.ts';
 import { t, type StringKey } from '../i18n/strings.ts';
@@ -9,6 +8,7 @@ import { getCaseGroups, getDiagrams } from '../lib/content.ts';
 import { getCv } from '../lib/cv.ts';
 import { ContentError, neighbors, type CaseGroup } from '../lib/work.ts';
 import Diagram from './Diagram.astro';
+import ResultMark from './ResultMark.astro';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
 
@@ -28,7 +28,6 @@ const company = cv.experience.find((e) => e.id === data.experience)!.company;
 const [context, work, resultSection] = splitSections(entry.html ?? '', lang, slug);
 // The measured result opens the Result section, right under its heading.
 const headingEnd = resultSection.indexOf('</h2>') + '</h2>'.length;
-const result = data.result ? RESULTS[data.result] : undefined;
 
 const groups = await getCaseGroups();
 const published = new Set(groups.map((g) => g.slug));
@@ -73,11 +72,9 @@ if (data.kind === 'full' && data.diagram) {
       <div class="prose">
         <Fragment set:html={resultSection.slice(0, headingEnd)} />
         {
-          result && (
+          data.result && (
             <p class="result">
-              <mark>
-                {result.label[lang]}: {formatResult(result, lang)}
-              </mark>
+              <ResultMark id={data.result} lang={lang} />
             </p>
           )
         }

@@ -1,0 +1,20 @@
+---
+import { RESULTS, formatResult, type ResultId } from '../data/results.ts';
+import type { Lang } from '../i18n/paths.ts';
+
+interface Props {
+  id: ResultId;
+  lang: Lang;
+}
+
+const { id, lang } = Astro.props;
+const result = RESULTS[id];
+---
+
+<mark>{result.label[lang]}: <span class={result.kind}>{formatResult(result, lang)}</span></mark>
+
+<style>
+  .timing {
+    white-space: nowrap;
+  }
+</style>

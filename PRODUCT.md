@@ -21,7 +21,7 @@ The personal site of Matheus Luis de Oliveira, Senior Fullstack Engineer (.NET �
 
 ## Positioning
 
-Eight years building ERP, point-of-sale and fiscal software for retail, cinema and enterprise clients in Brazil. The claim a neighbouring portfolio cannot copy: he modernizes legacy business systems without stopping the business, and he has the before/after numbers to show it (an inbound invoice screen from ~1 min to ~1 s with 1,000+ items; SPED ECD fiscal filing generation from ~1 h to ~8 min), plus a self-initiated security audit that closed SQL injection, IDOR, plaintext password and missing-authorization gaps.
+Eight years building ERP, point-of-sale and fiscal software for retail, cinema and enterprise clients in Brazil. The claim a neighbouring portfolio cannot copy: he modernizes legacy business systems without stopping the business, and he has the before/after numbers to show it (an inbound invoice screen from ~1 min to 200 ms with 1,000+ items; SPED ECD fiscal filing generation from ~1 h to ~8 min), plus a self-initiated security audit that closed SQL injection, IDOR, plaintext password and missing-authorization gaps.
 
 ## Operating Context
 
@@ -48,7 +48,7 @@ Eight years building ERP, point-of-sale and fiscal software for retail, cinema a
 ## Evidence on Hand
 
 - `data/cv.yaml`: reviewed bilingual content for every role, achievement, skill group and education entry. It is the single source of truth for the site and the PDF CV.
-- Real, user-provided metrics: ~1 min → ~1 s (invoice entry screen, 1,000+ items), ~1 h → ~8 min (SPED ECD generation), 10-developer teams, an ERP serving 10,000+ client companies (CIGAM, public source), four classes of vulnerability fixed.
+- Real, user-provided metrics: ~1 min → 200 ms (invoice entry screen, 1,000+ items), ~1 h → ~8 min (SPED ECD generation), 10-developer teams, an ERP serving 10,000+ client companies (CIGAM, public source), four classes of vulnerability fixed.
 - Absent and never to be fabricated: testimonials, client logos, screenshots, code samples, user counts or revenue figures beyond the above, awards, press.
 
 ## Product Principles
