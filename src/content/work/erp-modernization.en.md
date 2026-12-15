@@ -1,34 +1,35 @@
 ---
-title: "Modernizing an ERP for retail stores"
-summary: "I kept the ERP running while we reorganized the code by feature. I changed the invoice entry screen to load only the first page of items when it opened."
+title: "Redesigning the architecture of an ERP for retail stores"
+summary: "I redesigned the architecture of the whole system, moving it from several versions of the .NET Framework to .NET 10 APIs, a Nuxt front end and Kafka events. The legacy system kept running throughout the migration."
 kind: full
 order: 1
 period: "2024–2026"
-stack: [.NET 10, FastEndpoints, Nuxt, Vue, SQL Server]
+stack: [.NET 10, FastEndpoints, .NET Aspire, Kafka, Nuxt, Vue, SQL Server]
 experience: conecta
 bullets: [conecta-architecture, conecta-legacy, conecta-apis, conecta-frontend, conecta-invoice-perf]
-result: invoice
 diagram: erp-modernization
 ---
 
 ## Context
 
-At Conecta, the ERP and its supporting systems ran on several versions of the .NET Framework. Maintenance was expensive, and updates often introduced bugs.
+At Conecta, the ERP for retail stores, its subsystems and the unified login ran on different versions of the .NET Framework: 4.8, 4.5 and 4.0. The screens used jQuery and Vue 2. The systems exchanged data in two ways: by writing to the same SQL Server database and by calling each other directly.
 
-One folder held the interfaces for every module. To understand a single feature, we had to piece it together from folders organized by technical layer.
+The code was also hard to work with. Clean Architecture had been misapplied, with poorly divided layers and code split horizontally by layer. A single folder held the interfaces for every module. Maintenance was expensive, and updates often introduced bugs.
 
 ## What I did
 
-I defined the architecture for the migration. I considered sticking with Clean Architecture alone, but the way we applied it would have kept the code for each feature scattered across layers.
+As the team's technical reference, I redesigned the architecture of the whole system:
 
-I combined Clean Architecture with **Vertical Slice Architecture** to keep the code for each feature together. I applied domain-driven design (DDD) by using the same business terms to model processes in code and describe expected behavior in tests.
+- **Screens.** I rebuilt the front end in Nuxt and Vue with shadcn-vue and Tailwind CSS.
+- **APIs.** The backend became a set of .NET 10 REST APIs built with FastEndpoints: ERP, login, reports and Hangfire for background jobs. Login got its own API so authentication lives in one place. The other splits spread the load across servers.
+- **Communication.** The APIs talk through direct calls and Apache Kafka events. Kafka also handles integrations.
+- **Environment.** .NET Aspire and Docker orchestrate the distributed architecture, in development and in deployment.
+- **Code organization.** I combined Clean Architecture with Vertical Slice Architecture to keep each feature's code together. I ruled out Clean Architecture alone because, the way we applied it, the code would have stayed scattered across layers. With domain-driven design (DDD), the code and tests use the business's own terms, and the tests describe the expected behavior.
 
-Our team of 10 developers adopted the architecture. Throughout the migration, I kept the legacy system running, designed .NET APIs with FastEndpoints and rebuilt the front end in Nuxt and Vue.
-
-When someone opened an inbound invoice, the backend sent every line item at once. They had to wait for the browser to render the entire list before they could start working.
-
-I added **server-side pagination** to the API. The screen opened with the first page of items. Moving to the next page took another request, so the API only sent those items when the user needed them.
+Our team of 10 developers adopted the architecture. The legacy system stayed in production throughout the migration. While we moved the screens over gradually, the new and old systems shared the same SQL Server database.
 
 ## Result
 
-I opened the same invoice in production before and after the change. I compared the time from the initial request until the screen was ready to use.
+With the new architecture, we had far fewer bugs and could build new screens faster. Day-to-day development also got much better.
+
+One gain I did measure was on the inbound invoice screen. Before the change, the backend sent every line item at once, and the screen rendered the entire list. With server-side pagination, an invoice opened with its first page of items, and the rest loaded as the user moved through the list. I opened the same invoice, which had over 1,000 items, in production before and after the change. The time until the screen was ready to use dropped from about a minute to 200 ms.

@@ -1,45 +1,93 @@
 id: erp-modernization
 states: [before, after]
+# The whole system, before and after the redesign. Generic names only (NDA).
 size:
-  wide: { w: 960, h: 138 }
-  narrow: { w: 360, h: 252 }
+  wide: { w: 1120, h: 412 }
+  narrow: { w: 360, h: 480 }
 nodes:
-  - id: api
-    label: { en: "Invoice API", pt: "API de notas" }
-    detail: { en: "No pagination", pt: "Sem paginação" }
+  # Before: several .NET Framework apps sharing one database and calling each other.
+  - id: screens-old
+    label: { en: Screens, pt: Telas }
+    detail: { en: "jQuery · Vue 2", pt: "jQuery · Vue 2" }
     in: [before]
-    wide: { x: 8, y: 12, w: 292, h: 112 }
-    narrow: { x: 12, y: 6, w: 336, h: 78 }
-  - id: paged-api
-    label: { en: "Invoice API", pt: "API de notas" }
-    detail: { en: "Server-side pagination", pt: "Paginação no servidor" }
-    in: [after]
-    wide: { x: 8, y: 12, w: 292, h: 112 }
-    narrow: { x: 12, y: 6, w: 336, h: 78 }
-  - id: screen
-    label: { en: "Invoice entry", pt: "Tela de entrada" }
-    detail: { en: "Renders the entire list", pt: "Exibe a lista inteira" }
+    wide: { x: 410, y: 8, w: 300, h: 84 }
+    narrow: { x: 16, y: 8, w: 328, h: 64 }
+  - id: erp-old
+    label: { en: ERP, pt: ERP }
+    detail: { en: "Framework 4.8", pt: "Framework 4.8" }
     in: [before]
-    wide: { x: 614, y: 12, w: 338, h: 112 }
-    narrow: { x: 12, y: 168, w: 336, h: 78 }
-  - id: paged-screen
-    label: { en: "Invoice entry", pt: "Tela de entrada" }
-    detail: { en: "Renders the current page", pt: "Exibe a página atual" }
+    wide: { x: 410, y: 150, w: 300, h: 100 }
+    narrow: { x: 105, y: 110, w: 150, h: 70 }
+  - id: login-old
+    label: { en: Login, pt: Login }
+    detail: { en: "Framework 4.0", pt: "Framework 4.0" }
+    in: [before]
+    wide: { x: 10, y: 150, w: 300, h: 100 }
+    narrow: { x: 8, y: 230, w: 150, h: 70 }
+  - id: subsystems
+    label: { en: Subsystems, pt: Subsistemas }
+    detail: { en: "Framework 4.5", pt: "Framework 4.5" }
+    in: [before]
+    wide: { x: 810, y: 150, w: 300, h: 100 }
+    narrow: { x: 202, y: 230, w: 150, h: 70 }
+  # After: a Nuxt front end, a set of .NET 10 APIs, Kafka, and the same database during the migration.
+  - id: screens
+    label: { en: Screens, pt: Telas }
+    detail: { en: "Nuxt · Vue", pt: "Nuxt · Vue" }
     in: [after]
-    wide: { x: 614, y: 12, w: 338, h: 112 }
-    narrow: { x: 12, y: 168, w: 336, h: 78 }
+    wide: { x: 410, y: 8, w: 300, h: 84 }
+    narrow: { x: 16, y: 8, w: 328, h: 64 }
+  - id: apis
+    label: { en: "APIs .NET 10", pt: "APIs .NET 10" }
+    detail: { en: "Login · ERP · Reports · Hangfire", pt: "Login · ERP · Relatórios · Hangfire" }
+    in: [after]
+    wide: { x: 350, y: 150, w: 420, h: 100 }
+    narrow: { x: 16, y: 166, w: 328, h: 76 }
+  - id: kafka
+    label: { en: Kafka, pt: Kafka }
+    detail: { en: "events · integrations", pt: "eventos · integrações" }
+    in: [after]
+    wide: { x: 10, y: 320, w: 280, h: 84 }
+    narrow: { x: 150, y: 290, w: 202, h: 76 }
+  # The same database in both states: same place on a wide screen, its own place in each phone layout.
+  - id: database-old
+    label: { en: SQL Server, pt: SQL Server }
+    in: [before]
+    wide: { x: 410, y: 320, w: 300, h: 84 }
+    narrow: { x: 105, y: 350, w: 150, h: 64 }
+  - id: database
+    label: { en: SQL Server, pt: SQL Server }
+    in: [after]
+    wide: { x: 410, y: 320, w: 300, h: 84 }
+    narrow: { x: 8, y: 290, w: 122, h: 64 }
+edges:
+  - { from: screens-old, to: erp-old, in: [before] }
+  - { from: erp-old, to: login-old, in: [before] }
+  - { from: erp-old, to: subsystems, in: [before] }
+  - { from: erp-old, to: database-old, in: [before] }
+  - { from: login-old, to: database-old, in: [before] }
+  - { from: subsystems, to: database-old, in: [before] }
+  # On a phone the note about the split sits under the screens, so this arrow runs down the right-hand lane.
+  - { from: screens, to: apis, in: [after], narrow: { along: 320 } }
+  - { from: apis, to: database, in: [after] }
+  - { from: apis, to: kafka, in: [after] }
 notes:
-  - id: all-items
-    from: api
-    target: screen
-    text: { en: "All line items", pt: "Todos os itens" }
+  # Wide notes about the database sit to its right, so the pen line leaves from the exact start of the text.
+  - id: shared-db
+    target: database-old
+    text: { en: "one database for every system", pt: "um banco para todos" }
     in: [before]
-    wide: { x: 375, y: 36, along: 78 }
-    narrow: { x: 52, y: 112, along: 244, tie: true }
-  - id: first-page
-    from: paged-api
-    target: paged-screen
-    text: { en: "First page only", pt: "Só a primeira página" }
+    wide: { x: 760, y: 348 }
+    narrow: { x: 16, y: 450 }
+  - id: split
+    target: apis
+    text: { en: "one login for every app; load split across servers", pt: "login centralizado; carga dividida entre servidores" }
     in: [after]
-    wide: { x: 351, y: 36, along: 78 }
-    narrow: { x: 32, y: 112, along: 244, tie: true }
+    wide: { x: 10, y: 30 }
+    narrow: { x: 16, y: 86 }
+  - id: same-db
+    target: database
+    text: { en: "the legacy system's database", pt: "o mesmo banco do legado" }
+    in: [after]
+    wide: { x: 760, y: 348 }
+    narrow: { x: 8, y: 390 }
