@@ -23,7 +23,7 @@ Como referência técnica do time, redesenhei a arquitetura do sistema inteiro:
 - **Frontend.** Reconstruí o frontend em Nuxt e Vue, com shadcn-vue e Tailwind CSS.
 - **APIs.** O backend novo virou três APIs REST em .NET 10 com FastEndpoints: ERP, Relatórios e Hangfire, que roda as tarefas agendadas. O que os subsistemas faziam passou para Relatórios e Hangfire. Separei as APIs para dividir a carga entre servidores. O login continuou sendo o login unificado que já existia, usado pelo sistema novo e pelo legado.
 - **Comunicação.** O frontend chama o login e a API do ERP. O ERP publica os pedidos de relatório no Apache Kafka com o padrão outbox, e a API de Relatórios os processa lendo os dados do SQL Server. Os crons do Hangfire chamam o ERP e também publicam no Kafka.
-- **Ambiente.** .NET Aspire e Docker orquestram as três APIs e o Kafka, no desenvolvimento e no deploy.
+- **Ambiente.** .NET Aspire e Docker orquestram o frontend, as três APIs e o Kafka, no desenvolvimento e no deploy.
 - **Organização do código.** Combinei Clean Architecture com Vertical Slice para manter junto o código de cada funcionalidade. Descartei manter só a Clean Architecture porque, da forma como a aplicávamos, o código continuaria espalhado pelas camadas. Com Domain-Driven Design (DDD), passei a usar os termos do negócio no código e nos testes, que descrevem o comportamento esperado.
 - **Testes.** Antes não havia nenhum. Montei a base de testes unitários com xUnit, de integração com Testcontainers, e2e com Playwright e do frontend com Vitest. O time passou a escrever testes em toda funcionalidade nova. Eles rodam a cada pull request no Azure DevOps e bloqueiam o merge quando falham.
 
@@ -32,6 +32,6 @@ O time de 10 desenvolvedores adotou a arquitetura. O legado continuou em operaç
 ## Resultado
 
 - **Qualidade.** Os chamados de suporte e as correções depois de cada atualização diminuíram. Os erros passaram a aparecer nos testes, antes de chegar à produção.
-- **Entrega.** As telas novas passaram a sair mais rápido: o código de cada funcionalidade fica numa pasta só, os componentes já vêm prontos e há menos retrabalho. Com o Aspire, quem chega ao time sobe as três APIs e o Kafka com um comando e entende o código de cada funcionalidade sem se perder.
+- **Entrega.** As telas novas passaram a sair mais rápido: o código de cada funcionalidade fica numa pasta só, os componentes já vêm prontos e há menos retrabalho. Com o Aspire, quem chega ao time sobe o frontend, as três APIs e o Kafka com um comando e entende o código de cada funcionalidade sem se perder.
 - **Operação.** Relatórios pesados não travam mais o ERP, e nenhum pedido de relatório se perde: com o outbox, ele fica salvo mesmo se o Kafka cair e sai quando o Kafka volta. Uma tarefa agendada que falha aparece no painel do Hangfire e roda de novo sozinha. Com a carga dividida entre as APIs, o ERP aguenta mais uso. O deploy deixou de ser cópia manual de arquivos: o Azure DevOps gera as imagens Docker, e a publicação sai depois de uma aprovação. As APIs e o frontend novos usam versões que recebem atualizações, e as APIs não dependem de Windows Server nem de IIS. Nenhum cliente ficou sem sistema durante a migração.
 - **Performance.** A troca para o .NET 10 também deixou as APIs mais rápidas.
