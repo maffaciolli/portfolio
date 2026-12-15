@@ -19,8 +19,8 @@ experience:
     bullets:
       - id: globex-special
         text:
-          en: "Rewrote C# services; cut cost 30% ($12k/yr) for *core* team <api> @ scale #1 _fast_"
-          pt: "Reescreveu serviços C#; cortou 30% do custo ($12k/ano) do time *core* <api> @ escala #1 _rápido_"
+          en: "Rewrote C# services; cut cost 30% ($12k a year) for *core* team <api> @ scale #1 _fast_"
+          pt: "Reescreveu serviços C#; cortou 30% do custo ($12k por ano) do time *core* <api> @ escala #1 _rápido_"
       - id: globex-ligatures
         text:
           en: "Shipped Microsoft software on Kafka with fine-tuned affinity"

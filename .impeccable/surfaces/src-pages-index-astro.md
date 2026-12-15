@@ -19,7 +19,7 @@ Home of maffaciolli.dev, English at `/` and Portuguese at `/pt/` with identical 
 
 ## Proof and content
 
-Everything comes from `data/cv.yaml` and the case study files: the three measured results (invoice screen ~1 min → 200 ms, SPED ECD ~1 h → ~8 min, security audit with four vulnerability classes fixed), the TEF move to the front-end, experience and skills. No invented numbers, logos or quotes.
+Everything comes from `data/cv.yaml` and the case study files: the measured results (SPED ECD ~1 h → ~8 min, security audit with four vulnerability classes fixed), the TEF move to the front-end, experience and skills. No invented numbers, logos or quotes.
 
 ## Constraints
 

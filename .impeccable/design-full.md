@@ -253,7 +253,7 @@ Ink on paper, compact and confident.
 
 ### Highlight
 - A highlighter stroke, not a chip: hard-stop band of mark behind the text with 0.1em inline padding, cloned across line breaks. Lower band in light, near-full in dark with on-mark text. Inside diagrams the band is an SVG flood sized to each rendered line.
-- A before → after timing inside a highlighted result never breaks across lines (`~1 min → 200 ms` stays whole on a phone); the label before it wraps freely.
+- A before → after timing inside a highlighted result never breaks across lines (`~1 h → ~8 min` stays whole on a phone); the label before it wraps freely.
 
 ### Navigation
 - Header: the domain wordmark at weight 700 on the left; section links in muted ink at 0.9375rem/500, 1.75rem apart, turning ink and underlined on hover; then the EN / PT switch (current language ink and 700, the other muted) and the theme toggle.

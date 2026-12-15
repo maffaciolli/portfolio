@@ -78,7 +78,7 @@
       "kind": "chip",
       "refersTo": "highlight",
       "description": "The highlighter stroke under a measured result: lower band in light, near-full band in dark. The before → after timing never breaks across lines; the label wraps freely.",
-      "html": "<p class=\"ds-result\"><mark class=\"ds-mark\">invoice entry screen, 1,000+ items: <span class=\"ds-timing\">~1 min → 200 ms</span></mark></p>",
+      "html": "<p class=\"ds-result\"><mark class=\"ds-mark\">SPED ECD fiscal filing: <span class=\"ds-timing\">~1 h → ~8 min</span></mark></p>",
       "css": ".ds-result { margin: 0; font-family: var(--font-text, Figtree), system-ui, sans-serif; font-size: 1.0625rem; font-weight: 600; line-height: 1.55; color: var(--ink, #1d1d1f); } .ds-mark { color: var(--mark-ink, #1d1d1f); background: linear-gradient(transparent var(--mark-band, 55%), var(--mark, #ffe66d) var(--mark-band, 55%)); padding-inline: 0.1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; } .ds-timing { white-space: nowrap; }"
     },
     {

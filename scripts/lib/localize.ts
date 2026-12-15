@@ -28,10 +28,16 @@ export type RenderCv = {
   labels: { summary: string; experience: string; skills: string; education: string; languages: string };
 };
 
+// EN follows the abbreviations the r/EngineeringResumes wiki asks for (June, July and Sept are not cut).
 const MONTHS: Record<Lang, string[]> = {
-  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'],
   pt: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
 };
+
+/** Glues a number to its time unit ("200 ms", "~1 h") with a no-break space, so a line never splits them. */
+export function keepUnits(text: string): string {
+  return text.replace(/(\d) (ms|s|min|h)\b/g, '$1 $2');
+}
 
 const PRESENT: Record<Lang, string> = { en: 'Present', pt: 'atual' };
 
@@ -62,14 +68,14 @@ export function localize(cv: Cv, lang: Lang, contact: PrivateContact | null): Re
       email: basics.email,
       ...(contact?.phone ? { phone: contact.phone } : {}),
       links: basics.links,
-      summary: t(basics.summary),
+      summary: keepUnits(t(basics.summary)),
     },
     experience: cv.experience.toSorted(byStartDesc).map((e) => ({
       id: e.id,
       company: e.company,
       role: t(e.role),
       period: formatPeriod(e.start, e.end, lang),
-      bullets: e.bullets.map((b) => ({ id: b.id, text: t(b.text), tags: b.tags })),
+      bullets: e.bullets.map((b) => ({ id: b.id, text: keepUnits(t(b.text)), tags: b.tags })),
     })),
     skills: cv.skills.map((s) => ({ group: t(s.group), items: s.items })),
     education: cv.education.toSorted((a, b) => b.year - a.year).map((e) => ({

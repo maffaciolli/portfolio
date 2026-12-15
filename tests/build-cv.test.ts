@@ -4,7 +4,7 @@ import { mkdtemp } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { buildCv, type BuildOptions } from '../scripts/lib/build.ts';
+import { buildCv, CvRulesError, type BuildOptions } from '../scripts/lib/build.ts';
 import { checkPdf } from '../scripts/lib/pdf-check.ts';
 import { loadPrivate } from '../scripts/lib/private-contact.ts';
 
@@ -31,10 +31,19 @@ async function build(opts: BuildOptions) {
 describe('buildCv', { timeout: 60_000 }, () => {
   it('public EN build is ATS-readable', async () => {
     const { pages, text } = await build({ cvPath: 'tests/fixtures/cv.valid.yaml', lang: 'en', outDir: path.join(tmp, 'en') });
-    expect(pages).toBeLessThanOrEqual(2);
+    expect(pages).toBe(1);
     for (const expected of ['Ana Exemplo', 'Senior Fullstack Engineer', 'Experience', 'Skills', 'Globex Seguros']) {
       expect(text).toContain(expected);
     }
+  });
+
+  it('shows e-mail, LinkedIn and GitHub as plain text and leaves the location out', async () => {
+    const { text } = await build({ cvPath: 'tests/fixtures/cv.valid.yaml', lang: 'en', outDir: path.join(tmp, 'contact') });
+    for (const expected of ['ana@example.dev', 'linkedin.com/in/ana-exemplo', 'github.com/ana-exemplo']) {
+      expect(text).toContain(expected);
+    }
+    expect(text).not.toContain('https://');
+    expect(text).not.toContain('São Paulo');
   });
 
   it('PT build keeps accents intact', async () => {
@@ -60,11 +69,7 @@ describe('buildCv', { timeout: 60_000 }, () => {
 
   it('contact links never break across lines', async () => {
     const { text } = await build({ cvPath: 'tests/fixtures/cv.special-chars.yaml', lang: 'en', outDir: path.join(tmp, 'wrap') });
-    for (const expected of [
-      'ana@example.dev',
-      'linkedin.com/in/ana-exemplo',
-      'github.com/ana-exemplo-with-a-deliberately-long-handle-to-force-a-wrap',
-    ]) {
+    for (const expected of ['ana@example.dev', 'github.com/ana-exemplo-with-a-deliberately-long-handle-to-force-a-wrap']) {
       expect(text).toContain(expected);
     }
   });
@@ -147,11 +152,30 @@ describe('buildCv', { timeout: 60_000 }, () => {
     ).rejects.toThrow(/contact\.empty\.yaml has no phone/);
   });
 
-  it('fails when the CV exceeds 2 pages and leaves no PDF behind', async () => {
+  it('fails when the CV exceeds 1 page and leaves no PDF behind', async () => {
     const outDir = path.join(tmp, 'long');
     await expect(buildCv({ cvPath: 'tests/fixtures/cv.too-long.yaml', lang: 'en', outDir })).rejects.toThrow(
-      /CV has \d+ pages \(max 2\)/,
+      /CV has \d+ pages \(max 1\)/,
     );
     expect(existsSync(path.join(outDir, 'cv-en.pdf'))).toBe(false);
+  });
+
+  it('refuses text that breaks a rule before compiling', async () => {
+    const outDir = path.join(tmp, 'rules-text');
+    const error = await buildCv({ cvPath: 'tests/fixtures/cv.rules.yaml', lang: 'en', outDir }).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(CvRulesError);
+    expect((error as CvRulesError).issues).toContain('bullet weak-verb: opens with a weak verb ("helped")');
+    expect(existsSync(path.join(outDir, 'cv-en.pdf'))).toBe(false);
+  });
+
+  it('measures bullets in the real layout: more than 2 lines or a 1-to-4-word last line fails', async () => {
+    const outDir = path.join(tmp, 'rules-layout');
+    const error = await buildCv({ cvPath: 'tests/fixtures/cv.rules.yaml', lang: 'pt', outDir }).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(CvRulesError);
+    const issues = (error as CvRulesError).issues;
+    expect(issues.some((i) => /^bullet weak-verb: [3-9] lines \(max 2\)$/.test(i))).toBe(true);
+    expect(issues).toContain('bullet short-tail: last line holds only 1 to 4 words');
+    expect(issues.some((i) => i.startsWith('bullet one-line:'))).toBe(false);
+    expect(existsSync(path.join(outDir, 'cv-pt.pdf'))).toBe(false);
   });
 });

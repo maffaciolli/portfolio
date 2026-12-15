@@ -26,8 +26,8 @@ experience:
     bullets:
       - id: acme-migracao
         text:
-          en: Led the migration of a monolith to Django services, cutting deploy time by 70%.
-          pt: Liderou a migração de um monólito para serviços Django, reduzindo o tempo de deploy em 70%.
+          en: Led the migration of a monolith to Django services, cutting deploy time by 70%
+          pt: Liderou a migração de um monólito para serviços Django, reduzindo o tempo de deploy em 70%
         tags: [python, architecture]
   - id: globex
     company: Globex Seguros
@@ -39,18 +39,18 @@ experience:
     bullets:
       - id: globex-api-perf
         text:
-          en: Cut p95 latency of the quoting API by 40% on .NET 8.
-          pt: Reduziu em 40% a latência p95 da API de cotação em .NET 8.
+          en: Cut p95 latency of the quoting API by 40% on .NET 8
+          pt: Reduziu em 40% a latência p95 da API de cotação em .NET 8
         tags: [dotnet, performance]
       - id: globex-angular
         text:
-          en: Rebuilt the broker portal in Angular, used by thousands of brokers daily.
-          pt: Reconstruiu o portal de corretores em Angular, usado por milhares de corretores por dia.
+          en: Rebuilt the broker portal in Angular, used by thousands of brokers daily
+          pt: Reconstruiu o portal de corretores em Angular, usado por milhares de corretores por dia
 skills:
   - group: { en: Backend, pt: Backend }
-    items: [".NET / C#", "Python / Django", "PostgreSQL"]
+    items: [".NET", "Python", "Django"]
   - group: { en: Frontend, pt: Frontend }
-    items: [Angular, Vue, TypeScript]
+    items: [Angular]
 education:
   - institution: Universidade Exemplo
     degree: { en: B.Sc. in Computer Science, pt: Bacharelado em Ciência da Computação }
