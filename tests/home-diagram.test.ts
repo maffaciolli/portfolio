@@ -15,17 +15,21 @@ describe('home diagram', () => {
     ['narrow', 'pt'],
   ] as const)('fits its %s layout in %s with every note', (layout, lang) => {
     const model = renderDiagram(home, { layout, lang, published: all });
-    expect(model.notes.map((n) => n.id)).toEqual(['invoice', 'security', 'sped', 'tef']);
-    expect(model.notes.find((n) => n.id === 'invoice')).toMatchObject({
+    expect(model.notes.map((n) => n.id)).toEqual(['architecture', 'security', 'sped', 'tef']);
+    expect(model.notes.find((n) => n.id === 'architecture')).toMatchObject({
       target: 'apis',
       href: lang === 'pt' ? '/pt/work/erp-modernization' : '/work/erp-modernization',
     });
   });
 
-  it('shows the invoice number without a link while its case is unpublished', () => {
-    const invoice = renderDiagram(home, { layout: 'wide', lang: 'en', published: none }).notes.find((n) => n.id === 'invoice')!;
-    expect(invoice.lines.join(' ')).toContain('~1 min → 200 ms');
-    expect(invoice.href).toBeNull();
+  // The Conecta work was a redesign of the whole system, so the home names that, not the invoice timing.
+  it.each([
+    ['en', 'redesigned the architecture of a whole ERP'],
+    ['pt', 'redesenho da arquitetura de um ERP inteiro'],
+  ] as const)('names the architecture redesign in %s, unlinked while its case is unpublished', (lang, text) => {
+    const note = renderDiagram(home, { layout: 'wide', lang, published: none }).notes.find((n) => n.id === 'architecture')!;
+    expect(note.lines.join(' ')).toBe(text);
+    expect(note.href).toBeNull();
   });
 
   it('links the TEF note to its case once published', () => {

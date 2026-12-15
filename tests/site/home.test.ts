@@ -62,9 +62,8 @@ describe('home', () => {
     expect(hrefs).toContain('mailto:matheus@maffaciolli.dev');
   });
 
-  it('shows the three results in English', () => {
+  it('shows the results in English', () => {
     const text = page('index.html').text;
-    expect(text).toContain('~1 min → 200 ms');
     expect(text).toContain('~1 h → ~8 min');
     expect(text).toContain('SQL injection · IDOR');
   });
@@ -81,7 +80,11 @@ describe('home', () => {
     expect(figure.querySelectorAll('svg')).toHaveLength(2);
     expect(figure.querySelector(`a[href="${prefix}/work/sped-ecd"]`)).not.toBeNull();
     expect(doc.querySelector(`a[href="${prefix}/work/erp-modernization"]`)).toBeNull();
-    expect(figure.text).toContain('~1 min → 200 ms');
+    // The note can wrap onto several lines, so compare without whitespace.
+    const squash = (s: string) => s.replace(/\s+/g, '');
+    const architecture = prefix ? 'redesenho da arquitetura de um ERP inteiro' : 'redesigned the architecture of a whole ERP';
+    expect(squash(figure.text)).toContain(squash(architecture));
+    expect(figure.text).not.toContain('200 ms');
   });
 
   it('ships the drawing in the HTML and stops it under reduced motion', () => {

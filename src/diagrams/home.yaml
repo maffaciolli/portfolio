@@ -33,11 +33,11 @@ edges:
   - { from: apis, to: database, narrow: { along: 46 } }
   - { from: apis, to: kafka, narrow: { along: 314 } }
 notes:
-  # Server-side pagination changed how many items the screen needed to load up front.
-  - id: invoice
+  # The Conecta work was a redesign of the whole system; the invoice timing is only a detail of its case.
+  - id: architecture
     target: apis
-    text: { en: "invoice entry screen, 1,000+ items", pt: "tela de nota de entrada, 1.000+ itens" }
-    result: invoice
+    text: { en: "redesigned the architecture of a whole ERP", pt: "redesenho da arquitetura de um ERP inteiro" }
+    case: erp-modernization
     mark: true
     wide: { x: 48, y: 30 }
     narrow: { x: 8, y: 184 }

@@ -175,6 +175,22 @@ function wrap(tokens: readonly string[], max: number): string[] {
   return lines;
 }
 
+/**
+ * The narrowest wrap that still takes as few lines as greedy wrapping at `max`, so the lines come out about
+ * the same length instead of leaving one word alone at the end. It never goes below the longest token that
+ * fits `max`, so no token breaks that greedy wrapping kept whole.
+ */
+function balancedWrap(tokens: readonly string[], max: number): string[] {
+  let best = wrap(tokens, max);
+  const floor = Math.max(1, ...tokens.filter((token) => token.length <= max).map((token) => token.length));
+  for (let width = max - 1; width >= floor; width--) {
+    const next = wrap(tokens, width);
+    if (next.length > best.length) break;
+    best = next;
+  }
+  return best;
+}
+
 function validate(def: DiagramDef, state: string | undefined): void {
   const issues: string[] = [];
   const states = def.states;
@@ -275,7 +291,9 @@ export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramMode
     if (!shown(note.in) || !target || (note.from && !origin)) continue;
     const result = note.result ? RESULTS[note.result] : undefined;
     const { x, y, along, tie } = note[layout];
-    const lines = wrap(noteTokens(note.text[lang], result, lang), type.wrap);
+    // A result stays greedy: balancing would pull words onto its line, and the number reads best alone.
+    const tokens = noteTokens(note.text[lang], result, lang);
+    const lines = result ? wrap(tokens, type.wrap) : balancedWrap(tokens, type.wrap);
     const size = type.note;
     const baselines = lines.map((_, i) => y + size * (0.9 + i * LINE));
     const widthOf = (line: string) => line.length * size * NOTE_EM;
