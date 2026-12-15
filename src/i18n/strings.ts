@@ -10,6 +10,8 @@ export const STRINGS = {
   'nav.contact': { en: 'Contact', pt: 'Contato' },
   'lang.label': { en: 'Language', pt: 'Idioma' },
   'theme.dark': { en: 'Dark theme', pt: 'Tema escuro' },
+  // Shown beside the wordmark while the site is unfinished; remove with the tag in SiteHeader.astro.
+  'site.wip': { en: 'Work in progress', pt: 'Em construção' },
 
   // The user approves the intro before the first deploy (plan Task 11).
   'home.intro': {
@@ -19,6 +21,11 @@ export const STRINGS = {
   'home.introMark': {
     en: 'faster, safer and easier to change',
     pt: 'mais rápidos, mais seguros e mais fáceis de mudar',
+  },
+  // Beside the road-works drawing in the intro while the site is unfinished; remove with UnderConstruction.astro.
+  'home.wipNote': {
+    en: 'This portfolio is still being put together. More is coming soon.',
+    pt: 'Este portfólio ainda está sendo montado. Mais conteúdo em breve.',
   },
   'home.downloadCv': { en: 'Download CV', pt: 'Baixar CV' },
   // Names the other language's CV in that language.

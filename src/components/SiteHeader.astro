@@ -23,7 +23,11 @@ const links = [
 ---
 
 <header class="site-header page">
-  <a class="brand" href={home}>maffaciolli.dev</a>
+  <p class="masthead">
+    <a class="brand" href={home}>maffaciolli.dev</a>
+    {/* Remove this tag (and site.wip in strings.ts) when the site is finished. */}
+    <span class="wip">{t(lang, 'site.wip')}</span>
+  </p>
   <nav aria-label={t(lang, 'nav.label')}>
     <ul class="sections">
       {
@@ -49,10 +53,39 @@ const links = [
     font-size: 0.9375rem;
     font-weight: 500;
   }
+  /* On narrow screens the tag drops under the wordmark instead of crowding the nav. */
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    margin: 0;
+  }
   .brand {
     font-weight: 700;
     text-decoration: none;
     letter-spacing: -0.01em;
+  }
+  .wip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+    padding: 0.25rem 0.75rem;
+    border: 1.5px solid var(--pen);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--pen) 12%, transparent);
+    color: var(--pen);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .wip::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
   }
   nav {
     display: flex;
