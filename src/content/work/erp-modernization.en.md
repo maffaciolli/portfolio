@@ -1,5 +1,5 @@
 ---
-title: "Modernizing an ERP for retailers and cinemas"
+title: "Modernizing an ERP for retail stores"
 summary: "I kept the ERP running while we reorganized the code by feature. I changed the invoice entry screen to load only the first page of items when it opened."
 kind: full
 order: 1
