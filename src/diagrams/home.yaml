@@ -8,7 +8,7 @@ size:
   narrow: { w: 360, h: 740 }
 nodes:
   - id: screens
-    label: { en: Screens, pt: Telas }
+    label: { en: Frontend, pt: Frontend }
     detail: { en: "Nuxt · Vue · Angular", pt: "Nuxt · Vue · Angular" }
     wide: { x: 24, y: 170, w: 300, h: 140 }
     narrow: { x: 16, y: 10, w: 328, h: 76 }
