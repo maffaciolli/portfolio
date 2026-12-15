@@ -1,5 +1,5 @@
 ---
-title: "Modernização de um ERP para lojas e cinemas"
+title: "Modernização de um ERP para lojas"
 summary: "Mantive o ERP em operação enquanto reorganizávamos o código por funcionalidade. Na entrada de notas fiscais, passei a carregar só a primeira página de itens na abertura."
 kind: full
 order: 1
