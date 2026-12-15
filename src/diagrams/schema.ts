@@ -5,12 +5,21 @@ import { RESULT_IDS } from '../data/results.ts';
 const nonEmpty = z.string().trim().min(1);
 const localized = z.strictObject({ en: nonEmpty, pt: nonEmpty });
 const box = z.strictObject({ x: z.number(), y: z.number(), w: z.number().positive(), h: z.number().positive() });
+/** A group's frame; `wrap` breaks its name into lines of at most that many characters in this layout. */
+const frameBox = box.extend({ wrap: z.number().int().positive().optional() });
 /**
  * Where a note's text block starts (its top-left corner). When the note names a `from` node, `along` is the
  * lane of its arrow (the same as an edge's lane) and `tie` draws a short pen line from the end of the text to
  * that arrow, for layouts where the text cannot sit right beside it.
  */
-const point = z.strictObject({ x: z.number(), y: z.number(), along: z.number().optional(), tie: z.boolean().optional() });
+const point = z.strictObject({
+  x: z.number(),
+  y: z.number(),
+  along: z.number().optional(),
+  tie: z.boolean().optional(),
+  /** Wrap this note narrower than the layout's width, in characters, to fit it between boxes. */
+  wrap: z.number().int().positive().optional(),
+});
 /** Optional lane for an edge in one layout: the x (top/bottom sides) or y (left/right sides) it runs along. */
 const lane = z.strictObject({ along: z.number() }).optional();
 const size = z.strictObject({ w: z.number().positive(), h: z.number().positive() });
@@ -24,7 +33,12 @@ const states = z.array(nonEmpty).optional();
 export const DiagramSchema = z.strictObject({
   id: nonEmpty,
   states,
-  size: z.strictObject({ wide: size, narrow: size }),
+  /** `states` overrides the size of a layout in one state, e.g. an "after" that holds more than the "before". */
+  size: z.strictObject({
+    wide: size,
+    narrow: size,
+    states: z.record(nonEmpty, z.strictObject({ wide: size.optional(), narrow: size.optional() })).optional(),
+  }),
   nodes: z
     .array(
       z.strictObject({
@@ -42,7 +56,7 @@ export const DiagramSchema = z.strictObject({
    * sits in the top-left corner, so leave that band clear. Notes can point at a group; edges cannot.
    */
   groups: z
-    .array(z.strictObject({ id: nonEmpty, label: localized, in: states, wide: box, narrow: box }))
+    .array(z.strictObject({ id: nonEmpty, label: localized, in: states, wide: frameBox, narrow: frameBox }))
     .default([]),
   edges: z
     .array(z.strictObject({ from: nonEmpty, to: nonEmpty, in: states, wide: lane, narrow: lane }))

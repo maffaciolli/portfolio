@@ -198,6 +198,9 @@ function validate(def: DiagramDef, state: string | undefined): void {
   if (states && !state) issues.push(`${def.id}: pick a state (${states.join(', ')})`);
   if (states && state && !states.includes(state)) issues.push(`${def.id}: unknown state "${state}"`);
   if (!states && state) issues.push(`${def.id}: declares no states, got "${state}"`);
+  for (const s of Object.keys(def.size.states ?? {})) {
+    if (!states?.includes(s)) issues.push(`${def.id}: size for unknown state "${s}"`);
+  }
 
   const nodeIds = new Set<string>();
   for (const node of def.nodes) {
@@ -241,7 +244,7 @@ export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramMode
   const type = TYPE[layout];
   const shown = (inStates: string[] | undefined) => !inStates || (state !== undefined && inStates.includes(state));
 
-  const { w: width, h: height } = def.size[layout];
+  const { w: width, h: height } = (state !== undefined ? def.size.states?.[state]?.[layout] : undefined) ?? def.size[layout];
   const boxes = new Map(def.nodes.filter((n) => shown(n.in)).map((n) => [n.id, n[layout]] as const));
   const strokes: Stroke[] = [];
   const labels: Label[] = [];
@@ -261,11 +264,20 @@ export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramMode
     strokes.push({ d, kind: 'frame', ref: group.id });
     fitsWidth(`group ${group.id}`, box.x + box.w);
     if (box.y + box.h > height) unfit.push(`${where}: group ${group.id} runs past the bottom edge`);
-    const name = group.label[lang];
-    if (name.length * type.detail * FIT_EM + type.pad > box.w) {
-      unfit.push(`${where}: "${name}" is wider than its frame ${group.id} (${box.w})`);
-    }
-    labels.push({ x: box.x + type.pad / 2, y: box.y + type.detail * 1.3, text: name, kind: 'frame', ref: group.id, size: type.detail });
+    // A lone separator ("·") stays with the word before it, so no line of the name starts with one.
+    const tokens = group.label[lang].split(/\s+/).reduce<string[]>((acc, word) => {
+      if (word === '·' && acc.length > 0) acc[acc.length - 1] += ` ${word}`;
+      else acc.push(word);
+      return acc;
+    }, []);
+    const lines = box.wrap ? balancedWrap(tokens, box.wrap) : [tokens.join(' ')];
+    lines.forEach((line, i) => {
+      if (line.length * type.detail * FIT_EM + type.pad > box.w) {
+        unfit.push(`${where}: "${line}" is wider than its frame ${group.id} (${box.w})`);
+      }
+      const y = box.y + type.detail * (1.3 + i * LINE);
+      labels.push({ x: box.x + type.pad / 2, y, text: line, kind: 'frame', ref: group.id, size: type.detail });
+    });
   }
 
   for (const node of def.nodes) {
@@ -314,10 +326,11 @@ export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramMode
     const origin = note.from ? boxes.get(note.from) : undefined;
     if (!shown(note.in) || !target || (note.from && !origin)) continue;
     const result = note.result ? RESULTS[note.result] : undefined;
-    const { x, y, along, tie } = note[layout];
+    const { x, y, along, tie, wrap: narrower } = note[layout];
     // A result stays greedy: balancing would pull words onto its line, and the number reads best alone.
     const tokens = noteTokens(note.text[lang], result, lang);
-    const lines = result ? wrap(tokens, type.wrap) : balancedWrap(tokens, type.wrap);
+    const max = Math.min(narrower ?? type.wrap, type.wrap);
+    const lines = result ? wrap(tokens, max) : balancedWrap(tokens, max);
     const size = type.note;
     const baselines = lines.map((_, i) => y + size * (0.9 + i * LINE));
     const widthOf = (line: string) => line.length * size * NOTE_EM;

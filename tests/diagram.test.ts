@@ -239,6 +239,48 @@ const frame = {
 };
 const lastPoint = (d: string) => /(-?[\d.]+)[\s,]+(-?[\d.]+)\s*$/.exec(d)!.slice(1).map(Number) as [number, number];
 
+describe('renderDiagram sizing', () => {
+  // The "after" of a redesign can hold far more than the "before"; one shared height left the before half empty.
+  it('lets a state set its own size in a layout', () => {
+    const def = DiagramSchema.parse({
+      ...minimal(),
+      states: ['before', 'after'],
+      size: { wide: { w: 960, h: 400 }, narrow: { w: 360, h: 600 }, states: { after: { narrow: { w: 360, h: 800 } } } },
+    });
+    const size = (layout: 'wide' | 'narrow', state: string) => {
+      const m = renderDiagram(def, { layout, lang: 'en', state, published: none });
+      return [m.width, m.height];
+    };
+    expect(size('narrow', 'before')).toEqual([360, 600]);
+    expect(size('narrow', 'after')).toEqual([360, 800]);
+    expect(size('wide', 'after')).toEqual([960, 400]);
+  });
+
+  it('rejects a size for a state the diagram does not declare', () => {
+    const def = DiagramSchema.parse({
+      ...minimal(),
+      states: ['before', 'after'],
+      size: { wide: { w: 960, h: 400 }, narrow: { w: 360, h: 600 }, states: { during: { wide: { w: 960, h: 500 } } } },
+    });
+    expect(() => renderDiagram(def, { layout: 'wide', lang: 'en', state: 'after', published: none })).toThrow(/during/);
+  });
+
+  // A short note squeezed between boxes: greedy wrapping at the layout width kept it on one long line.
+  it("lets a note narrow its own wrap in one layout", () => {
+    const note = {
+      id: 'outbox',
+      target: 'apis',
+      text: { en: 'report requests via outbox', pt: 'x' },
+      wide: { x: 20, y: 20, wrap: 16 },
+      narrow: { x: 20, y: 20 },
+    };
+    const lines = (layout: 'wide' | 'narrow') =>
+      renderDiagram(minimal({ notes: [note] }), { layout, lang: 'en', published: none }).notes[0]!.lines;
+    expect(lines('wide')).toEqual(['report requests', 'via outbox']);
+    expect(lines('narrow')).toEqual(['report requests via outbox']);
+  });
+});
+
 describe('renderDiagram groups', () => {
   it('draws a group as a frame with its name in the top-left corner, under the boxes', () => {
     const model = renderDiagram(minimal({ groups: [frame] }), { layout: 'wide', lang: 'en', published: none });
@@ -271,6 +313,16 @@ describe('renderDiagram groups', () => {
       renderDiagram(def, { layout: 'narrow', lang: 'pt', state, published: none }).strokes.filter((s) => s.kind === 'frame');
     expect(frames('before')).toHaveLength(0);
     expect(frames('after')).toHaveLength(1);
+  });
+
+  // On a phone the one-line name ran into the arrows that cross the frame's top edge.
+  it('wraps a group name where its layout asks, keeping a separator with the word before it', () => {
+    const narrow = { ...frame.narrow, wrap: 13 };
+    const model = renderDiagram(minimal({ groups: [{ ...frame, narrow }] }), { layout: 'narrow', lang: 'en', published: none });
+    const names = model.labels.filter((l) => l.kind === 'frame');
+    expect(names.map((l) => l.text)).toEqual(['.NET Aspire ·', 'Docker']);
+    expect(names[1]!.y).toBeGreaterThan(names[0]!.y);
+    expect(names[1]!.x).toBe(names[0]!.x);
   });
 
   it('rejects a group that repeats a node id, spills or cannot fit its name', () => {
