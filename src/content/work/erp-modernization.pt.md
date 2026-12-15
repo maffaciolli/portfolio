@@ -1,10 +1,10 @@
 ---
 title: "Redesenho da arquitetura de um ERP"
-summary: "Redesenhei a arquitetura do sistema inteiro: o ERP e os subsistemas saíram do .NET Framework para APIs em .NET 10, com frontend em Nuxt e eventos no Kafka. O legado continuou em operação durante toda a migração."
+summary: "Redesenhei a arquitetura do sistema inteiro: o ERP e os subsistemas saíram do .NET Framework para APIs em .NET 10, com frontend em Nuxt, eventos no Kafka e testes automatizados, que antes não existiam. O legado continuou em operação durante toda a migração."
 kind: full
 order: 1
 period: "2024–2026"
-stack: [.NET 10, FastEndpoints, .NET Aspire, Kafka, Nuxt, Vue, SQL Server]
+stack: [.NET 10, FastEndpoints, .NET Aspire, Kafka, Nuxt, Vue, SQL Server, xUnit, Testcontainers, Vitest, Playwright, Azure DevOps]
 experience: conecta
 bullets: [conecta-architecture, conecta-legacy, conecta-apis, conecta-frontend, conecta-invoice-perf]
 diagram: erp-modernization
@@ -12,9 +12,11 @@ diagram: erp-modernization
 
 ## Contexto
 
-Na Conecta, o ERP, os subsistemas e o login unificado rodavam em versões diferentes do .NET Framework: 4.8, 4.5 e 4.0. O frontend usava jQuery e Vue 2. Os sistemas trocavam dados de duas formas: gravando no mesmo banco SQL Server e chamando uns aos outros diretamente.
+Na Conecta, o ERP, os subsistemas e o login unificado rodavam em versões diferentes do .NET Framework: 4.8, 4.5 e 4.0. O frontend usava jQuery e Vue 2. O Vue 2 e o .NET Framework 4.5 já não recebiam atualizações, e os sistemas dependiam de Windows Server e IIS. Eles trocavam dados de duas formas: gravando no mesmo banco SQL Server e chamando uns aos outros diretamente.
 
-O código também estava desorganizado. A Clean Architecture tinha sido mal aplicada, com camadas mal distribuídas e o código dividido na horizontal. Uma única pasta reunia as interfaces de todos os módulos. A manutenção custava caro e as atualizações traziam muitos erros.
+O código também estava desorganizado. A Clean Architecture tinha sido mal aplicada, com camadas mal distribuídas e o código dividido na horizontal. Uma única pasta reunia as interfaces de todos os módulos. Não havia nenhum teste automatizado, e o deploy era feito copiando arquivos para o servidor. A manutenção custava caro e as atualizações traziam muitos erros.
+
+Um exemplo extremo do custo dessas práticas era a tela de entrada de notas fiscais. O backend enviava todos os itens da nota de uma vez, e a tela exibia a lista inteira. Uma nota com mais de 1.000 itens levava cerca de 1 minuto para abrir.
 
 ## O que eu fiz
 
@@ -25,11 +27,13 @@ Como referência técnica do time, redesenhei a arquitetura do sistema inteiro:
 - **Comunicação.** O frontend chama o login e a API do ERP. O ERP publica os pedidos de relatório no Apache Kafka com o padrão outbox, e a API de Relatórios os processa lendo os dados do SQL Server. Os crons do Hangfire chamam o ERP e também publicam no Kafka.
 - **Ambiente.** .NET Aspire e Docker orquestram as três APIs e o Kafka, no desenvolvimento e no deploy.
 - **Organização do código.** Combinei Clean Architecture com Vertical Slice para manter junto o código de cada funcionalidade. Descartei manter só a Clean Architecture porque, da forma como a aplicávamos, o código continuaria espalhado pelas camadas. Com Domain-Driven Design (DDD), passei a usar os termos do negócio no código e nos testes, que descrevem o comportamento esperado.
+- **Testes.** Antes não havia nenhum. Montei a base de testes unitários com xUnit, de integração com Testcontainers, e2e com Playwright e do frontend com Vitest. O time passou a escrever testes em toda funcionalidade nova. Eles rodam a cada pull request no Azure DevOps e bloqueiam o merge quando falham.
 
 O time de 10 desenvolvedores adotou a arquitetura. O legado continuou em operação durante toda a migração. Enquanto as telas eram migradas aos poucos, o sistema novo e o antigo usavam o mesmo SQL Server e o mesmo login.
 
 ## Resultado
 
-Com a nova arquitetura, os bugs diminuíram muito e as novas telas começaram a sair mais rápido. A experiência de desenvolvimento também melhorou muito.
-
-Um ganho que eu medi foi na tela de entrada de notas fiscais. Antes, o backend enviava todos os itens de uma vez, e a tela exibia a lista inteira. Com a paginação no servidor, a nota passou a abrir com a primeira página, e as seguintes vinham conforme a navegação. Abri em produção a mesma nota, com mais de 1.000 itens, antes e depois da mudança. O tempo até a tela ficar pronta para uso caiu de cerca de 1 minuto para 200 ms.
+- **Qualidade.** Os chamados de suporte e as correções depois de cada atualização diminuíram. Os erros passaram a aparecer nos testes, antes de chegar à produção.
+- **Entrega.** As telas novas passaram a sair mais rápido: o código de cada funcionalidade fica numa pasta só, os componentes já vêm prontos e há menos retrabalho. Com o Aspire, quem chega ao time sobe as três APIs e o Kafka com um comando e entende o código de cada funcionalidade sem se perder.
+- **Operação.** Relatórios pesados não travam mais o ERP, e nenhum pedido de relatório se perde: com o outbox, ele fica salvo mesmo se o Kafka cair e sai quando o Kafka volta. Uma tarefa agendada que falha aparece no painel do Hangfire e roda de novo sozinha. Com a carga dividida entre as APIs, o ERP aguenta mais uso. O deploy deixou de ser cópia manual de arquivos: o Azure DevOps gera as imagens Docker, e a publicação sai depois de uma aprovação. As APIs e o frontend novos usam versões que recebem atualizações, e as APIs não dependem de Windows Server nem de IIS. Nenhum cliente ficou sem sistema durante a migração.
+- **Performance.** A troca para o .NET 10 também deixou as APIs mais rápidas. Na tela de notas fiscais do Contexto, implementei paginação no backend: a nota abre com a primeira página, e as seguintes vêm conforme a navegação. Abri em produção a mesma nota, com mais de 1.000 itens, antes e depois da mudança. O tempo até a tela ficar pronta para uso caiu de cerca de 1 minuto para 200 ms.
