@@ -32,6 +32,7 @@ export const STRINGS = {
   },
 
   'section.work': { en: 'Case studies', pt: 'Estudos de caso' },
+  'section.projects': { en: 'Projects', pt: 'Projetos' },
   'section.experience': { en: 'Experience', pt: 'Experiência' },
   'section.skills': { en: 'Skills', pt: 'Competências' },
   'section.contact': { en: 'Contact', pt: 'Contato' },

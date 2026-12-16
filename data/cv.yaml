@@ -186,6 +186,23 @@ experience:
             requisitos diretamente com eles e treinando-os nas ferramentas entregues
         tags: [dotnet]
 
+# Site only for now: the PDF CV does not render projects.
+projects:
+  - name: ArchitectureGuard
+    url: https://github.com/maffaciolli/ArchitectureGuard
+    summary:
+      en: >-
+        A library for writing architecture tests in .NET. It reads the source code with Roslyn instead of compiled
+        assemblies, so a rule can tell a record from a record struct, find partial types and check file-scoped
+        namespaces, details that compiled code hides or loses. Its fluent API helps build the assertions: after each
+        call, the editor suggests only the calls that can come next.
+      pt: >-
+        Uma biblioteca para escrever testes de arquitetura em .NET. Ela lê o código-fonte com o Roslyn em vez dos
+        assemblies compilados, então uma regra distingue record de record struct, encontra tipos partial e confere
+        namespaces file-scoped, detalhes que o código compilado esconde ou perde. A fluent API ajuda a montar as
+        asserções: a cada chamada, o editor sugere só as chamadas que podem vir em seguida.
+    stack: ["C#", ".NET 10", "Roslyn", "MSBuild", "xUnit v3"]
+
 skills:
   - group: { en: Backend, pt: Backend }
     items: ["C#", ".NET", "FastEndpoints", ".NET Aspire", "Python", "Django", "FastAPI", "xUnit", "Testcontainers"]

@@ -12,6 +12,7 @@ import Cases from './home/Cases.astro';
 import Contact from './home/Contact.astro';
 import Experience from './home/Experience.astro';
 import Intro from './home/Intro.astro';
+import Projects from './home/Projects.astro';
 import Skills from './home/Skills.astro';
 
 interface Props {
@@ -19,7 +20,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const { basics } = getCv();
+const { basics, projects } = getCv();
 const groups = await getCaseGroups();
 const published = new Set(groups.map((g) => g.slug));
 ---
@@ -34,6 +35,7 @@ const published = new Set(groups.map((g) => g.slug));
       </div>
     </section>
     {groups.length > 0 && <Cases lang={lang} groups={groups} />}
+    {projects.length > 0 && <Projects lang={lang} />}
     <Experience lang={lang} />
     <Skills lang={lang} />
     <Contact lang={lang} />

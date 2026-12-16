@@ -1,5 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
 import { CvValidationError, loadCv } from '../scripts/lib/load-cv.ts';
+import { CvSchema } from '../src/data/cv-schema.ts';
 
 function issuesOf(path: string): string[] {
   try {
@@ -58,5 +61,26 @@ describe('loadCv', () => {
   it('rejects empty strings', () => {
     const issues = issuesOf('tests/fixtures/cv.missing-pt.yaml');
     expect(issues.some((i) => i.startsWith('basics.summary.pt:'))).toBe(true);
+  });
+
+  // A tailored CV copied from an older cv.yaml has no projects key.
+  it('reads a CV without projects as having none', () => {
+    expect(loadCv('tests/fixtures/cv.valid.yaml').projects).toEqual([]);
+  });
+
+  it('reads projects and holds their links to https', () => {
+    const raw = parse(readFileSync('tests/fixtures/cv.valid.yaml', 'utf8'));
+    const project = {
+      name: 'Widget',
+      url: 'https://github.com/example/widget',
+      summary: { en: 'A widget.', pt: 'Um widget.' },
+      stack: ['C#'],
+    };
+    const ok = CvSchema.safeParse({ ...raw, projects: [project] });
+    expect(ok.success && ok.data.projects).toEqual([project]);
+
+    const bad = CvSchema.safeParse({ ...raw, projects: [{ ...project, url: 'http://example.com', stack: [] }] });
+    const paths = bad.success ? [] : bad.error.issues.map((i) => i.path.join('.'));
+    expect(paths).toEqual(expect.arrayContaining(['projects.0.url', 'projects.0.stack']));
   });
 });

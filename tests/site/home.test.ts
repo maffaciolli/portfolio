@@ -123,6 +123,16 @@ describe('home', () => {
     }
   });
 
+  it.each(PAGES)('%s lists the projects from data/cv.yaml, between the case studies and the experience', (file) => {
+    const doc = page(file);
+    const project = doc.querySelector('#projects h3 a');
+    expect(project?.text.trim()).toBe('ArchitectureGuard');
+    expect(project?.getAttribute('href')).toBe('https://github.com/maffaciolli/ArchitectureGuard');
+    const ids = doc.querySelectorAll('main > section').map((s) => s.id);
+    expect(ids.indexOf('projects')).toBe(ids.indexOf('work') + 1);
+    expect(ids.indexOf('experience')).toBe(ids.indexOf('projects') + 1);
+  });
+
   it.each(PAGES)('%s lists the published case studies', (file, prefix) => {
     const work = page(file).querySelector('#work');
     const links = work?.querySelectorAll('a').map((a) => a.getAttribute('href')) ?? [];

@@ -24,6 +24,14 @@ const experience = z.strictObject({
   bullets: z.array(bullet),
 });
 
+/** A personal project, shown on the site under Projects (not in the PDF CV). */
+const project = z.strictObject({
+  name: text,
+  url: httpsUrl,
+  summary: localized,
+  stack: z.array(text).min(1),
+});
+
 const education = z.strictObject({
   institution: text,
   degree: localized,
@@ -47,6 +55,8 @@ export const CvSchema = z
       summary: localized,
     }),
     experience: z.array(experience),
+    /** In display order. Optional, so a tailored CV can leave it out. */
+    projects: z.array(project).default([]),
     skills: z.array(z.strictObject({ group: localized, items: z.array(text) })),
     education: z.array(education),
     languages: z.array(z.strictObject({ name: localized, level: localized })),
