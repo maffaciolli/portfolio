@@ -103,11 +103,20 @@ experience:
             Acelerei em 70% a entrega de telas ao reconstruir o front-end em Nuxt e Vue com componentes prontos de
             shadcn-vue e Tailwind CSS
         tags: [vue]
-      - id: conecta-legacy
+      - id: conecta-sefaz
         text:
-          en: Kept the legacy .NET Framework system running throughout the migration, with no customer offline
-          pt: Mantive o legado em .NET Framework no ar durante toda a migração, sem nenhum cliente parado
-        tags: [dotnet]
+          en: >-
+            Integrated a multi-tenant ERP with SOAP web services of the Brazilian tax authority (SEFAZ) to issue,
+            cancel and download 1,000,000+ electronic invoices a month
+          pt: >-
+            Integrei um ERP multi-tenant aos web services SOAP da SEFAZ para emitir, cancelar e baixar mais de 1
+            milhão de notas fiscais eletrônicas por mês
+        tags: [integrations, soap]
+      - id: conecta-inbound-invoice
+        text:
+          en: Built the inbound invoice flow into accounts payable, so customers no longer key in invoices by hand
+          pt: Desenvolvi o fluxo da nota de entrada até o contas a pagar, e os clientes deixaram de digitar notas
+        tags: [integrations, accounts-payable]
 
   - id: cigam
     company: CIGAM Software de Gestão
@@ -183,7 +192,7 @@ skills:
   - group: { en: Frontend, pt: Front-end }
     items: [TypeScript, JavaScript, Vue, Nuxt, Angular, Tailwind CSS, shadcn-vue, Vitest, Playwright]
   - group: { en: Data and DevOps, pt: Dados e DevOps }
-    items: ["SQL Server", "T-SQL", "Oracle", "PL/SQL", "Apache Kafka", "Docker", "Azure DevOps"]
+    items: ["SQL Server", "T-SQL", "Oracle", "PL/SQL", "Apache Kafka", "SOAP", "Docker", "Azure DevOps"]
 
 education:
   - institution: Faculdade da Serra Gaúcha

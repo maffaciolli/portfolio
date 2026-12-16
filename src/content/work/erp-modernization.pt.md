@@ -6,7 +6,7 @@ order: 1
 period: "2024–2026"
 stack: [.NET 10, FastEndpoints, .NET Aspire, Kafka, Nuxt, Vue, SQL Server, Azure Container Apps, Azure SQL, Azure Functions, Azure Blob Storage, Serilog, OpenTelemetry, Application Insights, xUnit, Testcontainers, Vitest, Playwright, Azure DevOps]
 experience: conecta
-bullets: [conecta-architecture, conecta-legacy, conecta-apis, conecta-tests, conecta-frontend]
+bullets: [conecta-architecture, conecta-apis, conecta-tests, conecta-frontend]
 diagram: erp-modernization
 ---
 
