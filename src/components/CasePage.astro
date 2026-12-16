@@ -108,9 +108,13 @@ if (data.kind === 'full' && data.diagram) {
   .case {
     padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
   }
-  .head,
   .prose {
     max-width: var(--measure);
+  }
+  /* The head holds the title and the lead, which are set larger than the prose, so it is wider than the
+     measure and the lead caps its own line length below. */
+  .head {
+    max-width: 44em;
   }
   h1 {
     font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
@@ -120,7 +124,8 @@ if (data.kind === 'full' && data.diagram) {
   }
   .lead {
     margin: 1rem 0 0;
-    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+    max-width: 33em;
+    font-size: clamp(1.25rem, 1rem + 0.5vw, 1.375rem);
     line-height: 1.45;
   }
   .meta {
@@ -172,7 +177,6 @@ if (data.kind === 'full' && data.diagram) {
   }
   .result {
     font-weight: 600;
-    font-size: 1.125rem;
   }
   .pager {
     display: grid;

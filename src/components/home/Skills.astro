@@ -27,6 +27,8 @@ const { skills } = getCv();
 
 <style>
   dl {
+    /* The measure applies to the text column, so the 11.5rem label column and its gap come on top. */
+    max-width: calc(var(--measure) + 13rem);
     display: grid;
     gap: 1.25rem;
     margin: 0;

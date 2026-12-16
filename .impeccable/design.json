@@ -21,10 +21,10 @@
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "The name on the home page, once." },
       "headline": { "displayName": "Headline", "purpose": "A case study's title." },
-      "lead": { "displayName": "Lead", "purpose": "The home intro sentence (max about 33em); case leads run clamp(1.125rem, 1rem + 0.5vw, 1.375rem)." },
+      "lead": { "displayName": "Lead", "purpose": "The home intro sentence (max about 33em); case leads run clamp(1.25rem, 1rem + 0.5vw, 1.375rem), both capped at 33em." },
       "title": { "displayName": "Title", "purpose": "Section headings in the margin column and case-prose subheads." },
       "title-sm": { "displayName": "Title Small", "purpose": "Case titles in the Work list." },
-      "body": { "displayName": "Body", "purpose": "Prose, lists and skill items at a 68ch measure; 600 for result lines and link rows, 700 for names." },
+      "body": { "displayName": "Body", "purpose": "Prose, lists and skill items at a 33em measure (about 68 characters a line); 600 for result lines and link rows, 700 for names." },
       "label": { "displayName": "Label", "purpose": "Nav, meta lines, periods, footer and the action row; tabular figures for dates." },
       "caption": { "displayName": "Caption", "purpose": "Muted diagram captions on the home page." },
       "hand-note": { "displayName": "Hand Note", "purpose": "Things jotted in pen blue: the hero stacks (1.5rem, 1.25rem at 1180px and on case pages, 1.0625rem at 560px) and the Before/After labels (1.5rem)." },
@@ -87,7 +87,7 @@
       "refersTo": "section-heading",
       "description": "The page container: hairline rule on top, heading in the left margin, content beside it at the measure. Collapses to one column at 720px.",
       "html": "<section class=\"ds-section\"><h2>Skills</h2><dl class=\"ds-section-body\"><div><dt>Backend</dt><dd>C# · .NET · Python · Django · FastAPI</dd></div><div><dt>Frontend</dt><dd>TypeScript · Vue · Nuxt · Angular</dd></div></dl></section>",
-      "css": ".ds-section { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); row-gap: 1.5rem; padding-block: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--rule, color-mix(in srgb, #1d1d1f 14%, transparent)); font-family: var(--font-text, Figtree), system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.55; color: var(--ink, #1d1d1f); } .ds-section > h2 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; } .ds-section-body { display: grid; gap: 1.25rem; max-width: 68ch; margin: 0; } .ds-section-body div { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0.25rem 1.5rem; } .ds-section-body dt { font-weight: 700; } .ds-section-body dd { margin: 0; } @media (max-width: 720px) { .ds-section { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 560px) { .ds-section-body div { grid-template-columns: minmax(0, 1fr); } }"
+      "css": ".ds-section { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr); column-gap: clamp(2rem, 5vw, 5rem); row-gap: 1.5rem; padding-block: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--rule, color-mix(in srgb, #1d1d1f 14%, transparent)); font-family: var(--font-text, Figtree), system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.55; color: var(--ink, #1d1d1f); } .ds-section > h2 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; } .ds-section-body { display: grid; gap: 1.25rem; max-width: 33em; margin: 0; } .ds-section-body div { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0.25rem 1.5rem; } .ds-section-body dt { font-weight: 700; } .ds-section-body dd { margin: 0; } @media (max-width: 720px) { .ds-section { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 560px) { .ds-section-body div { grid-template-columns: minmax(0, 1fr); } }"
     },
     {
       "name": "Experience Row",
@@ -146,7 +146,7 @@
       "Do put highlighter yellow (#ffe66d / #e9cf5c) only under measured results, as a hard-stop band, never as a block fill.",
       "Do set every word in Figtree and let weight (400 to 700) and negative tracking (down to -0.03em) carry hierarchy.",
       "Do write in Kalam, in pen blue, only what reads as handwritten annotation.",
-      "Do lay sections out as margin heading plus content at 68ch, divided by a 14% ink hairline.",
+      "Do lay sections out as margin heading plus content at the 33em measure, divided by a 14% ink hairline.",
       "Do draw any new diagram through the diagram renderer (seeded, double-pass boxes, wide and narrow layouts) so it matches the existing hand.",
       "Do keep interactive targets at least 2.75rem and use the 2px pen focus outline at a 3px offset.",
       "Do make motion state-only (0.15s ease-out) outside the diagram's draw-on, and remove it under reduced motion."

@@ -89,7 +89,7 @@ spacing:
   section-block: "clamp(3rem, 6vw, 5rem)"
   section-gutter: "clamp(2rem, 5vw, 5rem)"
   page: "90rem"
-  measure: "68ch"
+  measure: "33em"
 components:
   button-primary:
     backgroundColor: "{colors.ink}"

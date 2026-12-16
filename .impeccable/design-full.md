@@ -89,7 +89,7 @@ spacing:
   section-block: "clamp(3rem, 6vw, 5rem)"
   section-gutter: "clamp(2rem, 5vw, 5rem)"
   page: "90rem"
-  measure: "68ch"
+  measure: "33em"
 components:
   button-primary:
     backgroundColor: "{colors.ink}"
@@ -195,10 +195,10 @@ A paper-and-ink palette: two neutrals do almost all the work, a blue pen annotat
 ### Hierarchy
 - **Display** (700, clamp 2.25rem to 3.5rem, line-height 1.05, tracking -0.03em): the name on the home page, once.
 - **Headline** (700, clamp 2rem to 3rem, line-height 1.08, tracking -0.03em): a case study's title.
-- **Lead** (400, clamp 1.25rem to 1.625rem on the home intro, line-height 1.45, max about 33em; the case lead runs clamp 1.125rem to 1.375rem): the one-sentence introduction or case summary.
-- **Title** (700, 1.5rem, line-height 1.1, tracking -0.015em): section headings in the margin and case-prose subheads; 404 headings use 1.75rem at -0.02em.
+- **Lead** (400, clamp 1.25rem to 1.625rem on the home intro, line-height 1.45, max about 33em; the case lead runs clamp 1.25rem to 1.375rem, also max 33em): the one-sentence introduction or case summary.
+- **Title** (700, 1.5rem, line-height 1.1, tracking -0.015em): section headings in the margin and case-prose subheads; the 404 headings use the same size.
 - **Title Small** (700, 1.375rem, tracking -0.01em): case titles in the Work list.
-- **Body** (400, 1.0625rem, line-height 1.55, measure 68ch): prose, lists, skill items. Weight 600 marks result lines and link rows; 700 marks names in lists.
+- **Body** (400, 1.0625rem, line-height 1.55, measure 33em, about 68 characters a line): prose, lists, skill items. Weight 600 marks result lines and link rows; 700 marks names in lists.
 - **Label** (500 to 700, 0.9375rem): nav, meta lines, periods, footer, action row. Dates and periods use tabular figures.
 - **Caption** (400, 0.875rem, muted): diagram captions on the home page.
 - **Hand Note** (Kalam 400, 1.5rem, line-height 1.3; 1.25rem on narrower screens and on case pages): things jotted in pen.
@@ -214,9 +214,9 @@ A paper-and-ink palette: two neutrals do almost all the work, a blue pen annotat
 
 A single centered page up to 90rem wide with fluid side padding (clamp 1.25rem to 6rem). Headings balance their lines; paragraphs and list items use pretty wrapping.
 
-Content sections use the notebook-page grid: a margin column (minmax 9rem to 15rem) holding the heading, and a content column capped at the 68ch measure, separated by a fluid gutter (clamp 2rem to 5rem) with vertical padding of clamp 3rem to 5rem and a hairline rule on top. Inside sections, label/value rows (experience, skills) use a fixed 11.5rem first column with a 1.5rem gap.
+Content sections use the notebook-page grid: a margin column (minmax 9rem to 15rem) holding the heading, and a content column capped at the 33em measure (em, not ch: Figtree's "0" is wide, so 68ch ran to about 90 real characters), separated by a fluid gutter (clamp 2rem to 5rem) with vertical padding of clamp 3rem to 5rem and a hairline rule on top. Inside sections, label/value rows (experience, skills) use a fixed 11.5rem first column with a 1.5rem gap, and the measure applies to the text column beside it.
 
-The home hero stacks the name, the lead, the actions row and the full-width diagram; the jotted stacks note hangs in the top-right corner, rotated -3deg. Case pages keep the header and prose at the measure and let drawings run up to 60rem.
+The home hero stacks the name, the lead, the actions row and the full-width diagram; the jotted stacks note hangs in the top-right corner, rotated -3deg. Case pages keep the prose at the measure, give the header a wider box (44em) for the title while the lead caps itself at 33em, and let drawings run up to 60rem.
 
 Spacing steps in use: 0.25, 0.5, 0.75, 1.25, 1.5, 1.75 and 2.75rem, plus the fluid section and gutter values. Interactive targets are at least 2.75rem tall.
 
@@ -286,7 +286,7 @@ Ink on paper, compact and confident.
 - **Do** put highlighter yellow (#ffe66d / #e9cf5c) only under measured results, as a hard-stop band, never as a block fill.
 - **Do** set every word in Figtree and let weight (400 to 700) and negative tracking (down to -0.03em) carry hierarchy.
 - **Do** write in Kalam, in pen blue, only what reads as handwritten annotation.
-- **Do** lay sections out as margin heading plus content at 68ch, divided by a 14% ink hairline.
+- **Do** lay sections out as margin heading plus content at the 33em measure, divided by a 14% ink hairline.
 - **Do** draw any new diagram through the diagram renderer (seeded, double-pass boxes, wide and narrow layouts) so it matches the existing hand.
 - **Do** keep interactive targets at least 2.75rem and use the 2px pen focus outline at a 3px offset.
 - **Do** make motion state-only (0.15s ease-out) outside the diagram's draw-on, and remove it under reduced motion.

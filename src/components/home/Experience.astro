@@ -32,6 +32,8 @@ const { experience } = localize(getCv(), lang, null);
 
 <style>
   ol {
+    /* The measure applies to the text column, so the 11.5rem period column and its gap come on top. */
+    max-width: calc(var(--measure) + 13rem);
     margin: 0;
     padding: 0;
     list-style: none;

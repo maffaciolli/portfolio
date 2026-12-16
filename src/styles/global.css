@@ -18,7 +18,10 @@
 
   --pad: clamp(1.25rem, 6.67vw, 6rem);
   --page: 90rem;
-  --measure: 68ch;
+  /* Body-text line length. It is in em, not ch: Figtree's "0" is about a third wider than its average
+     letter, so 68ch ran to roughly 90 real characters a line. 33em is about 68 characters of running
+     prose at the body size, and it resolves against the element that uses it. */
+  --measure: 33em;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
