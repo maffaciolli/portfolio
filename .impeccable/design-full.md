@@ -189,6 +189,7 @@ A paper-and-ink palette: two neutrals do almost all the work, a blue pen annotat
 
 **Body Font:** Figtree (with system-ui, sans-serif), weights 400, 500, 600, 700, exposed as `--font-text`.
 **Hand Font:** Kalam (with cursive), weights 400 and 700, exposed as `--font-hand`.
+**Code Font:** JetBrains Mono (with monospace), weight 400, exposed as `--font-mono`. Loaded only on pages that show code (`Base` prop `mono`), so the home page never pays for it.
 
 **Character:** A friendly, open grotesque does all the setting with weight and tight tracking for hierarchy; a felt-pen handwriting face supplies the notebook's human layer. The pairing reads as typed notes with a pen in the margin.
 
@@ -203,6 +204,7 @@ A paper-and-ink palette: two neutrals do almost all the work, a blue pen annotat
 - **Caption** (400, 0.875rem, muted): diagram captions on the home page. The work-in-progress note beside the header wordmark uses the same size at 500.
 - **Hand Note** (Kalam 400, 1.5rem, line-height 1.3; 1.25rem on narrower screens and on case pages): things jotted in pen.
 - **Hand Label** (Kalam 700): diagram node titles; node details and notes use Kalam 400. Diagram text sizes are viewBox units that scale with the drawing: wide title 30, detail and frame label 22, note 24 (out of a 1248- or 1120-wide viewBox); narrow title 22, detail and frame label 20, note 21 (out of a 360-wide viewBox). The narrow drawing is capped at 26rem wide, so its handwriting lands at about 15 to 17 px on a 320 px phone and stops growing at about 23 to 25 px from 480 px up, near the wide layout's 22 to 30 px on a desktop.
+- **Code** (JetBrains Mono 400, 0.875rem in blocks and 0.85em inline, line-height 1.6): code on project pages. Ink on paper: no box and no fill, a hairline on the left of a block, and only comments change color (muted). The Shiki theme `paper` in astro.config.mjs writes `var(--ink)` and `var(--muted)`, so the dark theme follows on its own. A long line scrolls inside its block.
 - **Hand Display** (Kalam 400, clamp 4.5rem to 8rem, line-height 1): the 404 numeral, rotated -4deg.
 
 ### Named Rules
@@ -216,7 +218,7 @@ A single centered page up to 90rem wide with fluid side padding (clamp 1.25rem t
 
 Content sections use the notebook-page grid: a margin column (minmax 9rem to 15rem) holding the heading, and a content column capped at the 33em measure (em, not ch: Figtree's "0" is wide, so 68ch ran to about 90 real characters), separated by a fluid gutter (clamp 2rem to 5rem) with vertical padding of clamp 3rem to 5rem and a hairline rule on top. Inside sections, label/value rows (experience, skills) use a fixed 11.5rem first column with a 1.5rem gap, and the measure applies to the text column beside it.
 
-The home hero stacks the name, the lead, the actions row and the full-width diagram; the jotted stacks note hangs in the top-right corner, rotated -3deg. Case pages keep the prose at the measure, give the header a wider box (44em) for the title while the lead caps itself at 33em, and let drawings run up to 60rem.
+The home hero stacks the name, the lead, the actions row and the full-width diagram; the jotted stacks note hangs in the top-right corner, rotated -3deg. Case pages keep the prose at the measure, give the header a wider box (44em) for the title while the lead caps itself at 33em, and let drawings run up to 60rem. Project pages (`/projects/<id>`) use the same head and measure, with "Personal project · status" as the meta line, a link to the repository named after the project under the stack and again at the end, one captioned drawing before "Current state", and no pager.
 
 Spacing steps in use: 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75 and 2.75rem, plus the fluid section and gutter values. Interactive targets are at least 2.75rem tall.
 
@@ -267,6 +269,7 @@ Ink on paper, compact and confident.
 - Experience: ruled rows (hairline under each), period in muted tabular figures, company in 700 and role in muted.
 - Skills: definition rows, group in 700, items joined with middle dots.
 - Work: full cases as an ordered list 2.75rem apart (title, muted meta, summary, highlighted result); short cases below a dashed rule as title-plus-meta lines.
+- Projects: set like the full cases (title, muted stack line, summary). The title opens the project page when there is one, the repository otherwise.
 
 ### Contact address
 - The e-mail set large (700, clamp 1.5rem to 3rem, tracking -0.025em) with a 2px pen-blue underline; the text turns pen blue on hover.

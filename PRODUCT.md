@@ -32,6 +32,7 @@ Eight years building ERP, point-of-sale and fiscal software for retail, cinema a
 ## Capabilities and Constraints
 
 - Home: identity (name, title, stacks, short summary), case studies, experience and skills sourced from `data/cv.yaml`, contact (mailto, LinkedIn, GitHub), CV download in EN and PT (public version without phone).
+- Projects (home section, from `projects` in `data/cv.yaml`, site only): personal projects, starting with ArchitectureGuard. A project with a page in `src/content/projects` gets `/projects/<id>`: context, what he built, current state, one code sample and one diagram, linking the repository.
 - Case study pages at `/work/<slug>`: context, what he did (decisions and trade-offs), result and how it was measured. Three full case studies carry a generic before/after architecture diagram with no internal names; two short ones are text only.
 - Case studies: ERP modernization (Conecta Softwares), SPED ECD 1 h → 8 min (CIGAM), security audit (VendaBem), card-payment (TEF) integration moved from backend to front-end (VendaBem), keeping modules stable through an acquisition (Prodaly → CIGAM).
 - Cloudflare Web Analytics. No contact form, no blog in v1.

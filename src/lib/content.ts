@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import type { DiagramDef } from '../diagrams/schema.ts';
 import { getCv } from './cv.ts';
+import { groupProjectPages, type ProjectPage } from './projects.ts';
 import { ContentError, checkRefs, groupCases, type CaseGroup } from './work.ts';
 
 /** Case diagrams by id. The file name must match the id declared inside it. */
@@ -22,4 +23,14 @@ export async function getCaseGroups(): Promise<CaseGroup[]> {
   const issues = groups.flatMap((group) => checkRefs(group, cv, diagramIds));
   if (issues.length > 0) throw new ContentError(issues);
   return groups;
+}
+
+/** Project pages (both languages, each tied to a project in data/cv.yaml), in the order of data/cv.yaml. */
+export async function getProjectPages(): Promise<ProjectPage[]> {
+  const entries = await getCollection('projects');
+  return groupProjectPages(
+    entries.map((entry) => ({ id: entry.id, data: entry.data, html: entry.rendered?.html })),
+    getCv().projects,
+    await getDiagrams(),
+  );
 }
