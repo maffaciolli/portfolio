@@ -11,9 +11,11 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  /** Loads the code face (JetBrains Mono), for pages that show code. */
+  mono?: boolean;
 }
 
-const { lang, path, title, description, noindex = false } = Astro.props;
+const { lang, path, title, description, noindex = false, mono = false } = Astro.props;
 const canonical = SITE + localePath(lang, path);
 const ogImage = `${SITE}/og/${lang}.png`;
 ---
@@ -58,6 +60,8 @@ const ogImage = `${SITE}/og/${lang}.png`;
         { weight: 700, style: 'normal', subset: 'latin' },
       ]}
     />
+    {/* Only pages with code need the mono face. A <slot> in <head> would stop Astro injecting the page's CSS. */}
+    {mono && <Font cssVariable="--font-mono" />}
   </head>
   <body>
     <a class="skip" href="#main">{t(lang, 'a11y.skip')}</a>

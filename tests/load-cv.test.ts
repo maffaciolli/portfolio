@@ -71,6 +71,7 @@ describe('loadCv', () => {
   it('reads projects and holds their links to https', () => {
     const raw = parse(readFileSync('tests/fixtures/cv.valid.yaml', 'utf8'));
     const project = {
+      id: 'widget',
       name: 'Widget',
       url: 'https://github.com/example/widget',
       summary: { en: 'A widget.', pt: 'Um widget.' },
@@ -82,5 +83,10 @@ describe('loadCv', () => {
     const bad = CvSchema.safeParse({ ...raw, projects: [{ ...project, url: 'http://example.com', stack: [] }] });
     const paths = bad.success ? [] : bad.error.issues.map((i) => i.path.join('.'));
     expect(paths).toEqual(expect.arrayContaining(['projects.0.url', 'projects.0.stack']));
+
+    const twice = CvSchema.safeParse({ ...raw, projects: [project, { ...project, name: 'Other' }] });
+    expect(twice.success ? [] : twice.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`)).toContain(
+      'projects.1.id: duplicate project id "widget"',
+    );
   });
 });

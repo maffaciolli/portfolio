@@ -3,6 +3,17 @@ import sitemap from '@astrojs/sitemap';
 import vue from '@astrojs/vue';
 import { SITE } from './src/i18n/paths.ts';
 
+/** A Shiki theme with two colors, both the site's own: ink for code, muted for comments. */
+const PAPER_CODE = {
+  name: 'paper',
+  type: 'light',
+  colors: { 'editor.foreground': 'var(--ink)', 'editor.background': 'transparent' },
+  tokenColors: [
+    { settings: { foreground: 'var(--ink)' } },
+    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: 'var(--muted)' } },
+  ],
+};
+
 // SITE_OUT_DIR and CONTENT_DIR exist for the fixture build (npm run test:site)
 // and the local draft preview (npm run preview:drafts). Production uses the defaults.
 export default defineConfig({
@@ -16,6 +27,11 @@ export default defineConfig({
     locales: ['en', 'pt'],
     defaultLocale: 'en',
     routing: { prefixDefaultLocale: false },
+  },
+  markdown: {
+    // Code is ink on paper: no colors but the comments, which go muted. The values are the site's own
+    // custom properties, so the dark theme follows without a second Shiki theme.
+    shikiConfig: { theme: PAPER_CODE },
   },
   integrations: [
     vue(),
@@ -33,6 +49,15 @@ export default defineConfig({
       styles: ['normal'],
       subsets: ['latin', 'latin-ext'],
       fallbacks: ['sans-serif'],
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: 'JetBrains Mono',
+      cssVariable: '--font-mono',
+      weights: [400],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['monospace'],
     },
     {
       provider: fontProviders.fontsource(),

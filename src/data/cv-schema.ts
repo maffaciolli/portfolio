@@ -26,6 +26,8 @@ const experience = z.strictObject({
 
 /** A personal project, shown on the site under Projects (not in the PDF CV). */
 const project = z.strictObject({
+  /** Slug of its page, when src/content/projects has one (/projects/<id>). */
+  id: z.string().regex(/^[a-z0-9-]+$/, 'must be a lowercase slug'),
   name: text,
   url: httpsUrl,
   summary: localized,
@@ -86,6 +88,14 @@ export const CvSchema = z
         }
         bulletIds.add(b.id);
       });
+    });
+
+    const projectIds = new Set<string>();
+    cv.projects.forEach((p, i) => {
+      if (projectIds.has(p.id)) {
+        ctx.addIssue({ code: 'custom', path: ['projects', i, 'id'], message: `duplicate project id "${p.id}"` });
+      }
+      projectIds.add(p.id);
     });
   });
 

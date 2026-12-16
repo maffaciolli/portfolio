@@ -7,21 +7,32 @@ export const SECTIONS: Record<Lang, readonly [string, string, string]> = {
   pt: ['Contexto', 'O que eu fiz', 'Resultado'],
 };
 
+/** A project page tells its story in these sections, in this order. */
+export const PROJECT_SECTIONS: Record<Lang, readonly [string, string, string]> = {
+  en: ['Context', 'What I built', 'Current state'],
+  pt: ['Contexto', 'O que construí', 'Estado atual'],
+};
+
 const textOf = (html: string) => html.replace(/<[^>]+>/g, '').trim();
 
 /**
- * Splits a case's rendered Markdown into its three sections, each starting with its <h2>, so the page can
- * place the diagrams between "What I did" and "Result". Throws ContentError when the headings differ.
+ * Splits a case's (or project's) rendered Markdown into its three sections, each starting with its <h2>, so
+ * the page can place the diagrams before the last one. Throws ContentError when the headings differ.
  */
-export function splitSections(html: string, lang: Lang, slug: string): [string, string, string] {
+export function splitSections(
+  html: string,
+  lang: Lang,
+  slug: string,
+  sections: Record<Lang, readonly [string, string, string]> = SECTIONS,
+): [string, string, string] {
   const where = `${slug}.${lang}`;
   const parts = html.split(/(?=<h2[\s>])/);
   const lead = parts[0]!.startsWith('<h2') ? '' : parts.shift()!;
   const issues: string[] = [];
-  if (textOf(lead) !== '') issues.push(`${where}: text before ## ${SECTIONS[lang][0]}`);
+  if (textOf(lead) !== '') issues.push(`${where}: text before ## ${sections[lang][0]}`);
   const headings = parts.map((part) => textOf(/^<h2[^>]*>([\s\S]*?)<\/h2>/.exec(part)?.[1] ?? ''));
-  if (headings.join('|') !== SECTIONS[lang].join('|')) {
-    issues.push(`${where}: sections must be ${SECTIONS[lang].join(', ')} (## headings, in order); found ${headings.join(', ') || 'none'}`);
+  if (headings.join('|') !== sections[lang].join('|')) {
+    issues.push(`${where}: sections must be ${sections[lang].join(', ')} (## headings, in order); found ${headings.join(', ') || 'none'}`);
   }
   if (issues.length > 0) throw new ContentError(issues);
   return parts as [string, string, string];

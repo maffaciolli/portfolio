@@ -1,0 +1,14 @@
+---
+import ProjectPage from '../../components/ProjectPage.astro';
+import { getProjectPages } from '../../lib/content.ts';
+import type { ProjectPage as Page } from '../../lib/projects.ts';
+
+// Only projects with a page in src/content/projects get a route.
+export async function getStaticPaths() {
+  return (await getProjectPages()).map((page) => ({ params: { slug: page.project.id }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: Page };
+---
+
+<ProjectPage lang="en" page={page} />

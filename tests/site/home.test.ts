@@ -123,11 +123,12 @@ describe('home', () => {
     }
   });
 
-  it.each(PAGES)('%s lists the projects from data/cv.yaml, between the case studies and the experience', (file) => {
+  it.each(PAGES)('%s lists the projects from data/cv.yaml, between the case studies and the experience', (file, prefix) => {
     const doc = page(file);
     const project = doc.querySelector('#projects h3 a');
     expect(project?.text.trim()).toBe('ArchitectureGuard');
-    expect(project?.getAttribute('href')).toBe('https://github.com/maffaciolli/ArchitectureGuard');
+    // The fixture content has a page for it, so the name opens the page rather than the repository.
+    expect(project?.getAttribute('href')).toBe(`${prefix}/projects/architecture-guard`);
     const ids = doc.querySelectorAll('main > section').map((s) => s.id);
     expect(ids.indexOf('projects')).toBe(ids.indexOf('work') + 1);
     expect(ids.indexOf('experience')).toBe(ids.indexOf('projects') + 1);

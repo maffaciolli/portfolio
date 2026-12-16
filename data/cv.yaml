@@ -188,7 +188,8 @@ experience:
 
 # Site only for now: the PDF CV does not render projects.
 projects:
-  - name: ArchitectureGuard
+  - id: architecture-guard
+    name: ArchitectureGuard
     url: https://github.com/maffaciolli/ArchitectureGuard
     summary:
       en: >-

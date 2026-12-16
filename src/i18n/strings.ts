@@ -39,6 +39,9 @@ export const STRINGS = {
   'footer.source': { en: 'Source on GitHub', pt: 'Código no GitHub' },
 
   'case.stack': { en: 'Stack', pt: 'Stack' },
+  'project.personal': { en: 'Personal project', pt: 'Projeto pessoal' },
+  // Follows the project's name ("ArchitectureGuard on GitHub"), so it never reads like the footer's link to this site's source.
+  'project.onGitHub': { en: 'on GitHub', pt: 'no GitHub' },
   'case.more': { en: 'More case studies', pt: 'Mais estudos de caso' },
   'case.prev': { en: 'Previous', pt: 'Anterior' },
   'case.next': { en: 'Next', pt: 'Próximo' },

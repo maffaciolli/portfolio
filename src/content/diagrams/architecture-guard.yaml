@@ -1,0 +1,56 @@
+# The ArchitectureGuard page: how a rule runs, from the solution on disk to the result a test asserts on.
+# Positions are in diagram units: wide is 1120 across (a case page's drawing column), narrow is 360 (a phone).
+# No highlighter: there is no measured result here.
+id: architecture-guard
+size:
+  wide: { w: 1120, h: 600 }
+  narrow: { w: 360, h: 714 }
+nodes:
+  # Wide: the load runs left to right on the first row, the rule right to left on the second.
+  - id: source
+    label: { en: Solution, pt: Solução }
+    detail: { en: ".sln · .slnx · .csproj", pt: ".sln · .slnx · .csproj" }
+    wide: { x: 24, y: 130, w: 300, h: 120 }
+    narrow: { x: 8, y: 10, w: 344, h: 76 }
+  - id: workspace
+    label: { en: MSBuildWorkspace, pt: MSBuildWorkspace }
+    detail: { en: "opens the projects", pt: "abre os projetos" }
+    wide: { x: 410, y: 130, w: 300, h: 120 }
+    narrow: { x: 8, y: 160, w: 344, h: 76 }
+  - id: model
+    label: { en: Roslyn model, pt: Modelo Roslyn }
+    detail: { en: "types · namespaces", pt: "tipos · namespaces" }
+    wide: { x: 796, y: 130, w: 300, h: 120 }
+    narrow: { x: 8, y: 306, w: 344, h: 76 }
+  - id: fluent
+    label: { en: Fluent API, pt: Fluent API }
+    detail: { en: "That · Should", pt: "That · Should" }
+    wide: { x: 796, y: 380, w: 300, h: 120 }
+    narrow: { x: 8, y: 452, w: 344, h: 76 }
+  - id: result
+    label: { en: RuleResult, pt: RuleResult }
+    detail: { en: "IsSuccessful · Failures", pt: "IsSuccessful · Failures" }
+    wide: { x: 410, y: 380, w: 300, h: 120 }
+    narrow: { x: 8, y: 628, w: 344, h: 76 }
+edges:
+  # On a phone every arrow runs down the left, leaving the right of each gap to the notes.
+  - { from: source, to: workspace, narrow: { along: 30 } }
+  - { from: workspace, to: model, narrow: { along: 30 } }
+  - { from: model, to: fluent, narrow: { along: 30 } }
+  - { from: fluent, to: result, narrow: { along: 30 } }
+notes:
+  - id: once
+    target: workspace
+    text: { en: "loads each input once", pt: "carrega cada entrada uma vez" }
+    wide: { x: 430, y: 40 }
+    narrow: { x: 56, y: 104 }
+  - id: generated
+    target: model
+    text: { en: "skips generated code", pt: "pula código gerado" }
+    wide: { x: 816, y: 40 }
+    narrow: { x: 56, y: 250 }
+  - id: next
+    target: fluent
+    text: { en: "only the valid next step shows up", pt: "só o próximo passo válido aparece" }
+    wide: { x: 700, y: 540 }
+    narrow: { x: 56, y: 546, wrap: 26 }

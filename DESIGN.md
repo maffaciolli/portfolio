@@ -67,6 +67,11 @@ typography:
   hand-label:
     fontFamily: "Kalam, cursive"
     fontWeight: 700
+  code:
+    fontFamily: "JetBrains Mono, monospace"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.6
   hand-display:
     fontFamily: "Kalam, cursive"
     fontSize: "clamp(4.5rem, 3rem + 6vw, 8rem)"
@@ -146,7 +151,7 @@ components:
 <!-- impeccable:design-map -->
 Name: maffaciolli.dev
 Colors: primary: pen #3a5bd9; secondary: mark #ffe66d; neutral: paper #fbfaf7; primary: pen-dark #9db0ff; secondary: mark-dark #e9cf5c; neutral: ink #1d1d1f; neutral: muted #5f5f66 (+6 more in the sidecar)
-Fonts: Figtree (display, headline, lead, title, title-sm, body, label, caption); Kalam (hand-note, hand-label, hand-display)
+Fonts: Figtree (display, headline, lead, title, title-sm, body, label, caption); Kalam (hand-note, hand-label, hand-display); JetBrains Mono (code)
 Spacing: xs 0.25rem, sm 0.5rem, md 0.75rem, lg 1.25rem, xl 1.5rem, 2xl 1.75rem, 3xl 2.75rem, page-pad clamp(1.25rem, 6.67vw, 6rem), section-block clamp(3rem, 6vw, 5rem) (+3 more in the frontmatter)
 Radius: focus 3px, sm 8px, md 10px, pill 999px
 North Star: "The Engineer's Notebook"

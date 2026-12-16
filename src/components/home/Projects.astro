@@ -1,6 +1,7 @@
 ---
-import type { Lang } from '../../i18n/paths.ts';
+import { localePath, type Lang } from '../../i18n/paths.ts';
 import { t } from '../../i18n/strings.ts';
+import { getProjectPages } from '../../lib/content.ts';
 import { getCv } from '../../lib/cv.ts';
 
 interface Props {
@@ -9,6 +10,10 @@ interface Props {
 
 const { lang } = Astro.props;
 const { projects } = getCv();
+// A project with a page opens it (the page links the repository); one without goes straight to its repository.
+const withPage = new Set((await getProjectPages()).map((page) => page.project.id));
+const hrefOf = (project: (typeof projects)[number]) =>
+  withPage.has(project.id) ? localePath(lang, `/projects/${project.id}`) : project.url;
 ---
 
 <section id="projects" class="section" aria-labelledby="projects-title">
@@ -18,7 +23,7 @@ const { projects } = getCv();
       projects.map((project) => (
         <li>
           <h3>
-            <a href={project.url}>{project.name}</a>
+            <a href={hrefOf(project)}>{project.name}</a>
           </h3>
           <p class="meta">{project.stack.join(' · ')}</p>
           <p>{project.summary[lang]}</p>
