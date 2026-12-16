@@ -22,11 +22,6 @@ export const STRINGS = {
     en: 'faster, safer and easier to change',
     pt: 'mais rápidos, mais seguros e mais fáceis de mudar',
   },
-  // Beside the road-works drawing in the intro while the site is unfinished; remove with UnderConstruction.astro.
-  'home.wipNote': {
-    en: 'This portfolio is still being put together. More is coming soon.',
-    pt: 'Este portfólio ainda está sendo montado. Mais conteúdo em breve.',
-  },
   'home.downloadCv': { en: 'Download CV', pt: 'Baixar CV' },
   // Names the other language's CV in that language.
   'home.otherCv': { en: 'CV em português', pt: 'CV in English' },

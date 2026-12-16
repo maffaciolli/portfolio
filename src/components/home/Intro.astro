@@ -2,7 +2,6 @@
 import { HTML_LANG, type Lang } from '../../i18n/paths.ts';
 import { t } from '../../i18n/strings.ts';
 import { getCv } from '../../lib/cv.ts';
-import UnderConstruction from './UnderConstruction.astro';
 
 interface Props {
   lang: Lang;
@@ -25,8 +24,6 @@ const fileName = (code: Lang) => `${basics.name.replaceAll(' ', '-')}-CV-${code.
   <p class="intro">
     {intro.slice(0, at)}<mark>{highlight}</mark>{intro.slice(at + highlight.length)}
   </p>
-  {/* Remove this (and the component) when the site is finished. */}
-  <UnderConstruction lang={lang} />
   <p class="actions">
     <a class="btn" href={`/cv/cv-${lang}.pdf`} download={fileName(lang)}>{t(lang, 'home.downloadCv')}</a>
     <a class="btn ghost" href={`/cv/cv-${other}.pdf`} download={fileName(other)} hreflang={HTML_LANG[other]} lang={HTML_LANG[other]}>
