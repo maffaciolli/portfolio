@@ -14,7 +14,7 @@ diagram: erp-modernization
 
 At Conecta, the ERP, its subsystems and the unified login ran on different versions of the .NET Framework: 4.8, 4.5 and 4.0. The frontend used jQuery and Vue 2. Vue 2 and .NET Framework 4.5 no longer received updates, and the systems depended on Windows Server and IIS. They exchanged data in two ways: by writing to the same SQL Server database and by calling each other directly.
 
-The code was also hard to work with. Clean Architecture had been misapplied, with poorly divided layers and code split horizontally by layer. A single folder held the interfaces for every module. There were no automated tests, and deploying meant copying files to the server. Maintenance was expensive, and updates often introduced bugs.
+The code was also hard to work with. Clean Architecture had been misapplied, with poorly divided layers and code split horizontally by layer. A single folder held the interfaces for every module. There were no automated tests, and every deploy was done by hand: files copied to a server configured by hand, with no Docker. Maintenance was expensive, and updates often introduced bugs.
 
 ## What I did
 
