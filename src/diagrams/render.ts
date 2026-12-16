@@ -40,10 +40,14 @@ export class DiagramError extends Error {
   }
 }
 
-/** Sizes in diagram units. The svg scales to its column, so these are proportions of the viewBox. */
+/**
+ * Sizes in diagram units. The svg scales to its column, so these are proportions of the viewBox. Narrow is
+ * sized for the smallest phone: at 320 px a 360-unit drawing shrinks to about 0.78, and the handwriting
+ * still lands at 15–17 px there.
+ */
 const TYPE = {
   wide: { title: 30, detail: 22, note: 24, wrap: 38, pad: 28, gap: 8, head: 12 },
-  narrow: { title: 20, detail: 17, note: 18, wrap: 30, pad: 16, gap: 6, head: 9 },
+  narrow: { title: 22, detail: 20, note: 21, wrap: 30, pad: 16, gap: 6, head: 9 },
 } as const;
 
 /**

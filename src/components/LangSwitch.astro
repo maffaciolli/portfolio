@@ -38,8 +38,18 @@ const { lang, path } = Astro.props;
     color: var(--muted);
   }
   a {
+    position: relative;
     text-decoration: none;
     padding: 0.25rem 0.125rem;
+  }
+  /*
+   * The two codes are small and side by side, so each one's hit area reaches past its letters toward 44 px,
+   * up to just short of the other's. It is invisible, so neither the header's look nor the focus ring changes.
+   */
+  a::before {
+    content: '';
+    position: absolute;
+    inset: -0.4375rem -0.5rem;
   }
   a:hover {
     color: var(--ink);

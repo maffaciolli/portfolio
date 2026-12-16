@@ -5,33 +5,34 @@
 id: home
 size:
   wide: { w: 1248, h: 470 }
-  narrow: { w: 360, h: 740 }
+  narrow: { w: 360, h: 840 }
 nodes:
   - id: screens
     label: { en: Frontend, pt: Frontend }
     detail: { en: "Nuxt · Vue · Angular", pt: "Nuxt · Vue · Angular" }
     wide: { x: 24, y: 170, w: 300, h: 140 }
-    narrow: { x: 16, y: 10, w: 328, h: 76 }
+    narrow: { x: 8, y: 10, w: 344, h: 76 }
   - id: apis
     label: { en: APIs, pt: APIs }
     detail: { en: ".NET 10 · Django · FastAPI", pt: ".NET 10 · Django · FastAPI" }
     wide: { x: 474, y: 170, w: 330, h: 140 }
-    narrow: { x: 16, y: 268, w: 328, h: 76 }
+    narrow: { x: 8, y: 268, w: 344, h: 76 }
+  # On a phone the database and Kafka are too wide to share a row: Kafka goes right, the database under it on the left.
   - id: database
     label: { en: Database, pt: Banco de dados }
     detail: { en: "SQL Server · Oracle", pt: "SQL Server · Oracle" }
     wide: { x: 924, y: 170, w: 300, h: 140 }
-    narrow: { x: 8, y: 566, w: 184, h: 76 }
+    narrow: { x: 8, y: 664, w: 212, h: 76 }
   - id: kafka
     label: { en: Kafka events, pt: Eventos Kafka }
     wide: { x: 529, y: 390, w: 240, h: 70 }
-    narrow: { x: 200, y: 566, w: 152, h: 76 }
+    narrow: { x: 192, y: 576, w: 160, h: 76 }
 edges:
   # On phones the TEF arrow runs back alongside the screen request. The two outgoing arrows
   # leave room for the security note between them, below the APIs.
-  - { from: screens, to: apis, narrow: { along: 306 } }
-  - { from: apis, to: database, narrow: { along: 46 } }
-  - { from: apis, to: kafka, narrow: { along: 314 } }
+  - { from: screens, to: apis, narrow: { along: 322 } }
+  - { from: apis, to: database, narrow: { along: 36 } }
+  - { from: apis, to: kafka, narrow: { along: 324 } }
 notes:
   # The Conecta work was a redesign of the whole system, so its note names that and carries no timing.
   - id: architecture
@@ -46,14 +47,14 @@ notes:
     text: { en: "security audit, unprompted", pt: "auditoria de segurança por iniciativa própria" }
     result: security
     wide: { x: 500, y: 6 }
-    narrow: { x: 64, y: 390 }
+    narrow: { x: 58, y: 390, wrap: 24 }
   - id: sped
     target: database
     text: { en: "SPED ECD fiscal filing", pt: "geração do SPED ECD" }
     result: sped
     mark: true
     wide: { x: 800, y: 360 }
-    narrow: { x: 8, y: 678 }
+    narrow: { x: 8, y: 764 }
   # A move, drawn as one: the pen arrow runs from the APIs back to the screens, under the request arrow.
   - id: tef
     from: apis
@@ -62,4 +63,4 @@ notes:
     case: tef-payments
     wide: { x: 170, y: 326, along: 288 }
     # On a phone the text keeps the left gap, so a short pen line ties it to the arrow in the right lane.
-    narrow: { x: 8, y: 110, along: 276, tie: true }
+    narrow: { x: 8, y: 110, along: 292, tie: true }

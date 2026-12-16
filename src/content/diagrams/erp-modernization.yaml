@@ -4,24 +4,24 @@ states: [before, after]
 # The after holds more than the before, so it has its own height.
 size:
   wide: { w: 1120, h: 412 }
-  narrow: { w: 360, h: 580 }
+  narrow: { w: 360, h: 604 }
   states:
     after:
       wide: { w: 1120, h: 1066 }
-      narrow: { w: 360, h: 1230 }
+      narrow: { w: 360, h: 1456 }
 groups:
   # What runs the system in production, along the top: one arrow from what Aspire runs leads to it.
   - id: azure
     label: { en: Azure, pt: Azure }
     in: [after]
     wide: { x: 10, y: 8, w: 1100, h: 160 }
-    narrow: { x: 8, y: 8, w: 344, h: 188 }
+    narrow: { x: 8, y: 8, w: 344, h: 296 }
   # What .NET Aspire and Docker run: the frontend, the three new APIs and Kafka. The login stayed the legacy one, outside.
   - id: aspire
     label: { en: ".NET Aspire · Docker", pt: ".NET Aspire · Docker" }
     in: [after]
     wide: { x: 360, y: 290, w: 750, h: 544 }
-    narrow: { x: 36, y: 490, w: 316, h: 420, wrap: 13 }
+    narrow: { x: 36, y: 598, w: 316, h: 506, wrap: 13 }
 nodes:
   # Before: several .NET Framework apps sharing one database and calling each other.
   - id: screens-old
@@ -29,55 +29,55 @@ nodes:
     detail: { en: "jQuery · Vue 2", pt: "jQuery · Vue 2" }
     in: [before]
     wide: { x: 410, y: 8, w: 300, h: 84 }
-    narrow: { x: 16, y: 8, w: 328, h: 64 }
+    narrow: { x: 16, y: 8, w: 328, h: 76 }
   - id: erp-old
     label: { en: ERP, pt: ERP }
     detail: { en: "Framework 4.8", pt: "Framework 4.8" }
     in: [before]
     wide: { x: 410, y: 150, w: 300, h: 100 }
-    narrow: { x: 105, y: 210, w: 150, h: 70 }
+    narrow: { x: 105, y: 222, w: 150, h: 76 }
   - id: login-old
     label: { en: Login, pt: Login }
     detail: { en: "Framework 4.0", pt: "Framework 4.0" }
     in: [before]
     wide: { x: 10, y: 150, w: 300, h: 100 }
-    narrow: { x: 8, y: 330, w: 150, h: 70 }
+    narrow: { x: 8, y: 346, w: 150, h: 76 }
   - id: subsystems
     label: { en: Subsystems, pt: Subsistemas }
     detail: { en: "Framework 4.5", pt: "Framework 4.5" }
     in: [before]
     wide: { x: 810, y: 150, w: 300, h: 100 }
-    narrow: { x: 202, y: 330, w: 150, h: 70 }
+    narrow: { x: 202, y: 346, w: 150, h: 76 }
   - id: database-old
     label: { en: SQL Server, pt: SQL Server }
     in: [before]
     wide: { x: 410, y: 320, w: 300, h: 84 }
-    narrow: { x: 105, y: 450, w: 150, h: 64 }
-  # After, Azure: in a row on desktop, two by two on a phone.
+    narrow: { x: 105, y: 474, w: 150, h: 64 }
+  # After, Azure: in a row on desktop; on a phone one per row, with Functions and Blob Storage sharing the last.
   - id: aca
     label: { en: Container Apps, pt: Container Apps }
     detail: { en: "hosts the APIs", pt: "hospeda as APIs" }
     in: [after]
     wide: { x: 38, y: 52, w: 250, h: 84 }
-    narrow: { x: 24, y: 40, w: 160, h: 60 }
+    narrow: { x: 24, y: 44, w: 312, h: 76 }
   - id: insights
     label: { en: App Insights, pt: App Insights }
     detail: { en: "logs and traces", pt: "logs e traces" }
     in: [after]
     wide: { x: 336, y: 52, w: 220, h: 84 }
-    narrow: { x: 192, y: 40, w: 144, h: 60 }
+    narrow: { x: 24, y: 128, w: 312, h: 76 }
   - id: functions
     label: { en: Functions, pt: Functions }
     detail: { en: "ERP e-mails", pt: "e-mails do ERP" }
     in: [after]
     wide: { x: 604, y: 52, w: 210, h: 84 }
-    narrow: { x: 24, y: 116, w: 160, h: 60 }
+    narrow: { x: 24, y: 212, w: 156, h: 76 }
   - id: blob
     label: { en: Blob Storage, pt: Blob Storage }
     detail: { en: files, pt: arquivos }
     in: [after]
     wide: { x: 862, y: 52, w: 220, h: 84 }
-    narrow: { x: 192, y: 116, w: 144, h: 60 }
+    narrow: { x: 188, y: 212, w: 148, h: 76 }
   # After: each new API where what it replaced stood. The subsystems became Reports and Hangfire.
   - id: screens
     label: { en: Frontend, pt: Frontend }
@@ -85,7 +85,7 @@ nodes:
     in: [after]
     # Inside the frame, under its name; on a phone narrow enough for the lines up to the login to pass on its left.
     wide: { x: 410, y: 342, w: 300, h: 84 }
-    narrow: { x: 214, y: 506, w: 122, h: 52 }
+    narrow: { x: 214, y: 614, w: 122, h: 76 }
   # The same unified login as before, now shared by the legacy system and the new one. On a phone it sits under the
   # Azure frame, on the left, where the legacy system's line comes up the edge.
   - id: login
@@ -93,50 +93,51 @@ nodes:
     detail: { en: "Framework 4.0", pt: "Framework 4.0" }
     in: [after]
     wide: { x: 10, y: 484, w: 300, h: 100 }
-    narrow: { x: 8, y: 230, w: 132, h: 60 }
+    narrow: { x: 8, y: 338, w: 148, h: 76 }
   - id: erp
     label: { en: ERP, pt: ERP }
     detail: { en: ".NET 10", pt: ".NET 10" }
     in: [after]
     wide: { x: 400, y: 494, w: 260, h: 100 }
-    narrow: { x: 208, y: 606, w: 128, h: 60 }
+    narrow: { x: 208, y: 728, w: 128, h: 76 }
   - id: hangfire
     label: { en: Hangfire, pt: Hangfire }
     detail: { en: "cron jobs", pt: "crons" }
     in: [after]
     wide: { x: 850, y: 484, w: 230, h: 76 }
-    narrow: { x: 52, y: 628, w: 108, h: 56 }
+    narrow: { x: 52, y: 750, w: 108, h: 76 }
+  # On a phone Kafka is narrow, so the outbox note fits between it and the ERP's line down to the database.
   - id: kafka
     label: { en: Kafka, pt: Kafka }
     in: [after]
     wide: { x: 850, y: 610, w: 230, h: 64 }
-    narrow: { x: 52, y: 730, w: 108, h: 50 }
+    narrow: { x: 52, y: 880, w: 84, h: 52 }
   - id: reports
     label: { en: Reports, pt: Relatórios }
     detail: { en: ".NET 10", pt: ".NET 10" }
     in: [after]
     wide: { x: 850, y: 724, w: 230, h: 80 }
-    narrow: { x: 52, y: 840, w: 118, h: 54 }
+    narrow: { x: 52, y: 1012, w: 128, h: 76 }
   - id: database
     label: { en: SQL Server, pt: SQL Server }
     detail: { en: Azure SQL, pt: Azure SQL }
     in: [after]
     wide: { x: 430, y: 864, w: 300, h: 84 }
-    narrow: { x: 176, y: 960, w: 124, h: 56 }
+    narrow: { x: 176, y: 1154, w: 128, h: 76 }
   # The old ERP and subsystems kept running during the migration.
   - id: legacy
     label: { en: Legacy, pt: Legado }
     detail: { en: "ERP, subsystems", pt: "ERP e subsistemas" }
     in: [after]
     wide: { x: 10, y: 854, w: 300, h: 100 }
-    narrow: { x: 8, y: 1060, w: 164, h: 60 }
+    narrow: { x: 8, y: 1254, w: 188, h: 76 }
   # Tests run on every pull request in Azure DevOps; a deploy goes out once someone approves it.
   - id: ci
     label: { en: Azure DevOps, pt: Azure DevOps }
     detail: { en: "tests gate the merge", pt: "testes bloqueiam o merge" }
     in: [after]
     wide: { x: 800, y: 970, w: 300, h: 84 }
-    narrow: { x: 130, y: 1150, w: 222, h: 60 }
+    narrow: { x: 94, y: 1360, w: 258, h: 76 }
 edges:
   # On a phone this runs down the left of the note about tests and deploys.
   - { from: screens-old, to: erp-old, in: [before], narrow: { along: 130 } }
@@ -157,7 +158,7 @@ edges:
   - { from: hangfire, to: erp, in: [after] }
   - { from: hangfire, to: kafka, in: [after] }
   # On a phone this runs down the right-hand lane, right of the outbox note, inside the deploy arrow's lane.
-  - { from: erp, to: database, in: [after], narrow: { along: 300 } }
+  - { from: erp, to: database, in: [after], narrow: { along: 292 } }
   - { from: reports, to: database, in: [after] }
   - { from: legacy, to: database, in: [after] }
   # On a phone this runs up the left edge, outside the frame.
@@ -170,14 +171,14 @@ notes:
     text: { en: "one database for every system", pt: "um banco para todos" }
     in: [before]
     wide: { x: 760, y: 348 }
-    narrow: { x: 16, y: 550 }
+    narrow: { x: 16, y: 572 }
   # Between the two frames on desktop; on a phone on the left, under the login, clear of the lines up to it.
   - id: load
     target: aspire
     text: { en: "separate APIs to split the load", pt: "APIs separadas para dividir a carga" }
     in: [after]
     wide: { x: 420, y: 200 }
-    narrow: { x: 30, y: 350, wrap: 12 }
+    narrow: { x: 30, y: 458, wrap: 12 }
   # What Aspire runs goes to Azure in production; on a phone the arrow runs up the right edge.
   - id: production
     from: aspire
@@ -185,26 +186,26 @@ notes:
     text: { en: "in production", pt: "em produção" }
     in: [after]
     wide: { x: 962, y: 196, along: 950, wrap: 10 }
-    narrow: { x: 226, y: 360, along: 326, wrap: 10 }
+    narrow: { x: 220, y: 468, along: 326, wrap: 10 }
   - id: outbox
     target: kafka
     text: { en: "report requests via outbox, idempotent consumers", pt: "pedidos de relatório via outbox, consumidores idempotentes" }
     in: [after]
     wide: { x: 600, y: 664, wrap: 20 }
-    narrow: { x: 186, y: 742, wrap: 12 }
+    narrow: { x: 152, y: 874, wrap: 12 }
   - id: same-db
     target: database
     text: { en: "the legacy system's database", pt: "o mesmo banco do legado" }
     in: [after]
     wide: { x: 458, y: 986 }
-    narrow: { x: 44, y: 966, wrap: 12 }
+    narrow: { x: 44, y: 1160, wrap: 12 }
   - id: same-login
     target: login
     text: { en: "the legacy system's login", pt: "o mesmo login do legado" }
     in: [after]
     wide: { x: 175, y: 634, wrap: 14 }
     # On a phone to the right of the login, above the lines that leave its bottom.
-    narrow: { x: 180, y: 234, wrap: 14 }
+    narrow: { x: 180, y: 342, wrap: 14 }
   # Before: no tests, and every deploy was done by hand on a server set up by hand, with no Docker. On desktop in the
   # top-right corner; on a phone under the frontend, right of its line down to the ERP.
   - id: no-tests
@@ -214,7 +215,7 @@ notes:
       pt: "sem testes · deploy 100% manual em servidor configurado à mão, sem Docker"
     in: [before]
     wide: { x: 770, y: 16, wrap: 28 }
-    narrow: { x: 150, y: 84, wrap: 23 }
+    narrow: { x: 150, y: 98, wrap: 23 }
   # The pen arrow runs from the pipeline up to what Aspire and Docker run; on a phone, up the right edge. The text sits
   # between the frame and the pipeline, clear of both.
   - id: deploy
@@ -223,4 +224,4 @@ notes:
     text: { en: "deploy with approval", pt: "deploy com aprovação" }
     in: [after]
     wide: { x: 965, y: 854, along: 950, wrap: 10 }
-    narrow: { x: 220, y: 1050, along: 327, wrap: 10 }
+    narrow: { x: 212, y: 1250, along: 327, wrap: 10 }
