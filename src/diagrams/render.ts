@@ -232,7 +232,7 @@ function validate(def: DiagramDef, state: string | undefined): void {
     if (noteIds.has(note.id)) issues.push(`${def.id}: duplicate note "${note.id}"`);
     noteIds.add(note.id);
     if (!targetIds.has(note.target)) issues.push(`${def.id}: note ${note.id} points to missing node "${note.target}"`);
-    if (note.from && !nodeIds.has(note.from)) issues.push(`${def.id}: note ${note.id} starts at missing node "${note.from}"`);
+    if (note.from && !targetIds.has(note.from)) issues.push(`${def.id}: note ${note.id} starts at missing node "${note.from}"`);
   }
   if (issues.length > 0) throw new DiagramError(issues);
 }
@@ -335,7 +335,8 @@ export function renderDiagram(def: DiagramDef, opts: RenderOptions): DiagramMode
   const notes: NoteModel[] = [];
   for (const note of def.notes) {
     const target = boxes.get(note.target) ?? frames.get(note.target);
-    const origin = note.from ? boxes.get(note.from) : undefined;
+    // A move can start at a frame too, e.g. telemetry leaving everything Aspire runs.
+    const origin = note.from ? (boxes.get(note.from) ?? frames.get(note.from)) : undefined;
     if (!shown(note.in) || !target || (note.from && !origin)) continue;
     const result = note.result ? RESULTS[note.result] : undefined;
     const { x, y, along, tie, wrap: narrower } = note[layout];
