@@ -209,12 +209,10 @@ projects:
     summary:
       en: >-
         An implementation of the Glicko-2 rating system in .NET, written step by step from Mark Glickman's paper and
-        checked against its worked example. A calculation allocates nothing on the heap, and input too extreme for
-        a double throws instead of returning a wrong rating.
+        checked against its worked example. A calculation allocates nothing on the heap.
       pt: >-
         Uma implementação do sistema de rating Glicko-2 em .NET, escrita passo a passo a partir do artigo de Mark
-        Glickman e conferida com o exemplo resolvido dele. Um cálculo não aloca nada no heap, e uma entrada extrema
-        demais para um double lança exceção em vez de devolver um rating errado.
+        Glickman e conferida com o exemplo resolvido dele. Um cálculo não aloca nada no heap.
     stack: ["C#", ".NET 10", "xUnit", "FsCheck", "BenchmarkDotNet"]
 
 skills:
