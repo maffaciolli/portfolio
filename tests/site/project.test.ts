@@ -52,7 +52,18 @@ describe('project page', () => {
     );
   });
 
-  // Ink on paper: the Shiki theme writes the site's own colors, so the dark theme follows without a second theme.
+  // The Shiki theme writes the site's own custom properties, so the dark theme follows without a second theme.
+  it('colors C# with the --code-* tokens and leaves names in ink', () => {
+    const code = parse(page(PAGES[0][0]).querySelector('main pre')!.innerHTML);
+    const colorOf = (text: string) => code.querySelectorAll('span[style]').find((s) => s.text.trim() === text)?.getAttribute('style');
+    expect(colorOf('public')).toBe('color:var(--code-keyword)');
+    expect(colorOf('var')).toBe('color:var(--code-keyword)');
+    expect(colorOf('FromSolution')).toBe('color:var(--code-function)');
+    expect(colorOf('"Fixture.slnx"')).toBe('color:var(--code-string)');
+    // Shiki merges neighbors of the same color, so the local, the operator and the receiver share one span.
+    expect(colorOf('types = Types.')).toBe('color:var(--ink)');
+  });
+
   it('sets code in ink, with the comments muted, in the mono face', () => {
     const doc = page(PAGES[0][0]);
     const pre = doc.querySelector('main pre')!;

@@ -3,13 +3,22 @@ import sitemap from '@astrojs/sitemap';
 import vue from '@astrojs/vue';
 import { SITE } from './src/i18n/paths.ts';
 
-/** A Shiki theme with two colors, both the site's own: ink for code, muted for comments. */
+/**
+ * A Shiki theme whose colors are the site's own custom properties (src/styles/global.css), so the dark theme
+ * follows without a second Shiki theme: C# keywords, types, method names and strings in the --code-* colors,
+ * comments muted, everything else ink.
+ */
 const PAPER_CODE = {
   name: 'paper',
   type: 'light',
   colors: { 'editor.foreground': 'var(--ink)', 'editor.background': 'transparent' },
   tokenColors: [
     { settings: { foreground: 'var(--ink)' } },
+    { scope: ['keyword', 'storage.type', 'storage.modifier'], settings: { foreground: 'var(--code-keyword)' } },
+    { scope: ['keyword.operator'], settings: { foreground: 'var(--ink)' } },
+    { scope: ['entity.name.type', 'support.type'], settings: { foreground: 'var(--code-type)' } },
+    { scope: ['entity.name.function'], settings: { foreground: 'var(--code-function)' } },
+    { scope: ['string'], settings: { foreground: 'var(--code-string)' } },
     { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: 'var(--muted)' } },
   ],
 };
