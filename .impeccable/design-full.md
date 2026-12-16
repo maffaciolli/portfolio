@@ -178,6 +178,9 @@ A paper-and-ink palette: two neutrals do almost all the work, a blue pen annotat
 - **Hairline Rule** (rule / rule-dark): ink at 14% over the paper. Section dividers, experience row separators, footer and pager top borders; dashed before the short-case list.
 - **On-Mark Ink** (on-mark): dark ink used on the highlighter wherever the band sits behind the full glyph (diagram notes in both themes, every highlight in dark).
 
+### Code
+- **Syntax colors** (code-keyword #0000ff / #569cd6, code-type #1a7590 / #4ec9b0, code-function #74531f / #dcdcaa, code-string #a31515 / #d69d85, light / dark): Visual Studio's C# colors, darkened where needed to reach 4.5:1 on each paper. They live only inside code blocks; prose, links and drawings never use them, so the pen keeps its blue to itself.
+
 ### Named Rules
 **The Highlighter Rule.** Yellow goes only under a measured result (or a text selection). If the phrase has no number or concrete outcome behind it, it does not get highlighted.
 
@@ -204,7 +207,7 @@ A paper-and-ink palette: two neutrals do almost all the work, a blue pen annotat
 - **Caption** (400, 0.875rem, muted): diagram captions on the home page. The work-in-progress note beside the header wordmark uses the same size at 500.
 - **Hand Note** (Kalam 400, 1.5rem, line-height 1.3; 1.25rem on narrower screens and on case pages): things jotted in pen.
 - **Hand Label** (Kalam 700): diagram node titles; node details and notes use Kalam 400. Diagram text sizes are viewBox units that scale with the drawing: wide title 30, detail and frame label 22, note 24 (out of a 1248- or 1120-wide viewBox); narrow title 22, detail and frame label 20, note 21 (out of a 360-wide viewBox). The narrow drawing is capped at 26rem wide, so its handwriting lands at about 15 to 17 px on a 320 px phone and stops growing at about 23 to 25 px from 480 px up, near the wide layout's 22 to 30 px on a desktop.
-- **Code** (JetBrains Mono 400, 0.875rem in blocks and 0.85em inline, line-height 1.6): code on project pages. Ink on paper: no box and no fill, a hairline on the left of a block, and only comments change color (muted). The Shiki theme `paper` in astro.config.mjs writes `var(--ink)` and `var(--muted)`, so the dark theme follows on its own. A long line scrolls inside its block.
+- **Code** (JetBrains Mono 400, 0.875rem in blocks and 0.85em inline, line-height 1.6): code on project pages. No box and no fill, a hairline on the left of a block. C# is colored like Visual Studio, from code-only tokens (`--code-keyword`, `--code-type`, `--code-function`, `--code-string`, each at least 4.5:1 on both papers); comments are muted and names, operators and punctuation stay ink. The Shiki theme `paper` in astro.config.mjs writes those custom properties, so the dark theme follows on its own. A long line scrolls inside its block.
 - **Hand Display** (Kalam 400, clamp 4.5rem to 8rem, line-height 1): the 404 numeral, rotated -4deg.
 
 ### Named Rules

@@ -15,6 +15,14 @@ colors:
   pen-dark: "#9db0ff"
   mark-dark: "#e9cf5c"
   rule-dark: "color-mix(in srgb, #ecebe6 14%, transparent)"
+  code-keyword: "#0000ff"
+  code-type: "#1a7590"
+  code-function: "#74531f"
+  code-string: "#a31515"
+  code-keyword-dark: "#569cd6"
+  code-type-dark: "#4ec9b0"
+  code-function-dark: "#dcdcaa"
+  code-string-dark: "#d69d85"
 typography:
   display:
     fontFamily: "Figtree, system-ui, sans-serif"
@@ -150,7 +158,7 @@ components:
 
 <!-- impeccable:design-map -->
 Name: maffaciolli.dev
-Colors: primary: pen #3a5bd9; secondary: mark #ffe66d; neutral: paper #fbfaf7; primary: pen-dark #9db0ff; secondary: mark-dark #e9cf5c; neutral: ink #1d1d1f; neutral: muted #5f5f66 (+6 more in the sidecar)
+Colors: primary: pen #3a5bd9; secondary: mark #ffe66d; neutral: paper #fbfaf7; primary: pen-dark #9db0ff; secondary: mark-dark #e9cf5c; neutral: ink #1d1d1f; neutral: muted #5f5f66 (+6 more in the sidecar); code-keyword, code-type, code-function, code-string (C# syntax, code blocks only)
 Fonts: Figtree (display, headline, lead, title, title-sm, body, label, caption); Kalam (hand-note, hand-label, hand-display); JetBrains Mono (code)
 Spacing: xs 0.25rem, sm 0.5rem, md 0.75rem, lg 1.25rem, xl 1.5rem, 2xl 1.75rem, 3xl 2.75rem, page-pad clamp(1.25rem, 6.67vw, 6rem), section-block clamp(3rem, 6vw, 5rem) (+3 more in the frontmatter)
 Radius: focus 3px, sm 8px, md 10px, pill 999px

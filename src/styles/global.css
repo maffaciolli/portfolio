@@ -15,6 +15,12 @@
   /* Text on the highlighter: the page ink in light, where the band sits low; dark ink on the full band in dark. */
   --mark-ink: var(--ink);
   --rule: color-mix(in srgb, var(--ink) 14%, transparent);
+  /* C# syntax colors, Visual Studio's, darkened where needed to reach 4.5:1 on each paper. Code only:
+     comments stay muted, names and punctuation stay ink. */
+  --code-keyword: #0000ff;
+  --code-type: #1a7590;
+  --code-function: #74531f;
+  --code-string: #a31515;
 
   --pad: clamp(1.25rem, 6.67vw, 6rem);
   --page: 90rem;
@@ -35,6 +41,10 @@
     --mark: #e9cf5c;
     --mark-band: 8%;
     --mark-ink: var(--on-mark);
+    --code-keyword: #569cd6;
+    --code-type: #4ec9b0;
+    --code-function: #dcdcaa;
+    --code-string: #d69d85;
   }
 }
 
@@ -47,6 +57,10 @@
   --mark: #e9cf5c;
   --mark-band: 8%;
   --mark-ink: var(--on-mark);
+  --code-keyword: #569cd6;
+  --code-type: #4ec9b0;
+  --code-function: #dcdcaa;
+  --code-string: #d69d85;
 }
 
 *,
