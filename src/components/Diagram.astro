@@ -28,12 +28,14 @@ const firstPass = (m: DiagramModel, ref: string) =>
 const order = (ref: string) => `--i:${nodeOrder.get(ref) ?? 0}`;
 // Unique per svg on the page: a case page draws the same diagram in two states, each in two layouts.
 const highlighter = (layout: string) => `hl-${def.id}-${state ?? 'all'}-${layout}`;
+// The figcaption names both layouts' svgs, so a screen reader hears the caption once instead of once per label.
+const captionId = `cap-${def.id}-${state ?? 'all'}`;
 ---
 
 <figure class="diagram">
   {
     views.map(({ layout, model }) => (
-      <svg class={layout} viewBox={`0 0 ${model.width} ${model.height}`} role="group" aria-label={caption}>
+      <svg class={layout} viewBox={`0 0 ${model.width} ${model.height}`} role="group" aria-labelledby={captionId}>
         <defs>
           {/* The highlighter: a flood the size of each rendered line's box, painted under the text. */}
           <filter id={highlighter(layout)} x="-0.02" y="-0.04" width="1.04" height="1.08" color-interpolation-filters="sRGB">
@@ -111,7 +113,7 @@ const highlighter = (layout: string) => `hl-${def.id}-${state ?? 'all'}-${layout
       </svg>
     ))
   }
-  <figcaption>{caption}</figcaption>
+  <figcaption id={captionId}>{caption}</figcaption>
 </figure>
 
 <style>

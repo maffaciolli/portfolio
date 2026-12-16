@@ -1,22 +1,43 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 const props = defineProps<{ label: string }>();
 
 // The server renders "not pressed"; once hydrated the button reflects the theme actually in use.
 const dark = ref(false);
 
+const systemDark = () => matchMedia('(prefers-color-scheme: dark)');
+const chosen = () => document.documentElement.dataset.theme;
+
+// With no choice on the page the CSS follows the system, so the button has to follow it too.
+function sync() {
+  const theme = chosen();
+  dark.value = theme ? theme === 'dark' : systemDark().matches;
+}
+
+// A stored choice pins the theme: only a page that follows the system reacts to the system changing.
+function onSystemChange() {
+  if (!chosen()) sync();
+}
+
 onMounted(() => {
-  const chosen = document.documentElement.dataset.theme;
-  dark.value = chosen ? chosen === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  sync();
+  systemDark().addEventListener('change', onSystemChange);
 });
 
+onBeforeUnmount(() => systemDark().removeEventListener('change', onSystemChange));
+
 function toggle() {
-  dark.value = !dark.value;
-  const theme = dark.value ? 'dark' : 'light';
-  document.documentElement.dataset.theme = theme;
+  const next = dark.value ? 'light' : 'dark';
+  dark.value = next === 'dark';
+  const root = document.documentElement;
+  // Landing on the theme the system already uses hands control back to the system instead of pinning it.
+  const followSystem = next === (systemDark().matches ? 'dark' : 'light');
+  if (followSystem) delete root.dataset.theme;
+  else root.dataset.theme = next;
   try {
-    localStorage.setItem('theme', theme);
+    if (followSystem) localStorage.removeItem('theme');
+    else localStorage.setItem('theme', next);
   } catch {
     // Private mode or storage disabled: the choice lasts for this page only.
   }
