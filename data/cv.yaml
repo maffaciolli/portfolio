@@ -203,6 +203,19 @@ projects:
         namespaces file-scoped, detalhes que o código compilado esconde ou perde. A fluent API ajuda a montar as
         asserções: a cada chamada, o editor sugere só as chamadas que podem vir em seguida.
     stack: ["C#", ".NET 10", "Roslyn", "MSBuild", "xUnit v3"]
+  - id: glicko2
+    name: Glicko2.NET
+    url: https://github.com/maffaciolli/Glicko2.NET
+    summary:
+      en: >-
+        An implementation of the Glicko-2 rating system in .NET, written step by step from Mark Glickman's paper and
+        checked against its worked example. A calculation allocates nothing on the heap, and input too extreme for
+        a double throws instead of returning a wrong rating.
+      pt: >-
+        Uma implementação do sistema de rating Glicko-2 em .NET, escrita passo a passo a partir do artigo de Mark
+        Glickman e conferida com o exemplo resolvido dele. Um cálculo não aloca nada no heap, e uma entrada extrema
+        demais para um double lança exceção em vez de devolver um rating errado.
+    stack: ["C#", ".NET 10", "xUnit", "FsCheck", "BenchmarkDotNet"]
 
 skills:
   - group: { en: Backend, pt: Backend }

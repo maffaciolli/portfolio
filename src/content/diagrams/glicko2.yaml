@@ -1,0 +1,56 @@
+# The Glicko2.NET page: one rating period, from the player's rating and games to the new rating.
+# Same grid as architecture-guard.yaml: wide is 1120 across, narrow is 360 (a phone).
+# No highlighter: there is no measured result here.
+id: glicko2
+size:
+  wide: { w: 1120, h: 600 }
+  narrow: { w: 360, h: 714 }
+nodes:
+  # Wide: the steps run left to right on the first row, then right to left on the second.
+  - id: period
+    label: { en: Rating period, pt: Período de rating }
+    detail: { en: "rating + games", pt: "rating + jogos" }
+    wide: { x: 24, y: 130, w: 300, h: 120 }
+    narrow: { x: 8, y: 10, w: 344, h: 76 }
+  - id: scale
+    label: { en: Glicko-2 scale, pt: Escala Glicko-2 }
+    detail: { en: "÷ 173.7178", pt: "÷ 173,7178" }
+    wide: { x: 410, y: 130, w: 300, h: 120 }
+    narrow: { x: 8, y: 160, w: 344, h: 76 }
+  - id: expected
+    label: { en: Expected scores, pt: Placares esperados }
+    detail: { en: "variance · improvement", pt: "variância · melhora" }
+    wide: { x: 796, y: 130, w: 300, h: 120 }
+    narrow: { x: 8, y: 306, w: 344, h: 76 }
+  - id: volatility
+    label: { en: Volatility, pt: Volatilidade }
+    detail: { en: "Illinois, to 1e-10", pt: "Illinois, até 1e-10" }
+    wide: { x: 796, y: 380, w: 300, h: 120 }
+    narrow: { x: 8, y: 452, w: 344, h: 76 }
+  - id: result
+    label: { en: New rating, pt: Novo rating }
+    detail: { en: "new RD and volatility", pt: "novo RD e volatilidade" }
+    wide: { x: 410, y: 380, w: 300, h: 120 }
+    narrow: { x: 8, y: 628, w: 344, h: 76 }
+edges:
+  # On a phone every arrow runs down the left, leaving the right of each gap to the notes.
+  - { from: period, to: scale, narrow: { along: 30 } }
+  - { from: scale, to: expected, narrow: { along: 30 } }
+  - { from: expected, to: volatility, narrow: { along: 30 } }
+  - { from: volatility, to: result, narrow: { along: 30 } }
+notes:
+  - id: idle
+    target: period
+    text: { en: "no games: only the RD grows", pt: "sem jogos: só o RD cresce" }
+    wide: { x: 44, y: 40 }
+    narrow: { x: 56, y: 104 }
+  - id: apart
+    target: expected
+    text: { en: "E and 1 - E kept apart", pt: "E e 1 - E separados" }
+    wide: { x: 816, y: 40 }
+    narrow: { x: 56, y: 396 }
+  - id: finite
+    target: result
+    text: { en: "throws if not finite", pt: "lança exceção se não for finito" }
+    wide: { x: 430, y: 540 }
+    narrow: { x: 56, y: 546, wrap: 26 }
