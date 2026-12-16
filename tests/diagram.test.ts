@@ -307,6 +307,34 @@ describe('renderDiagram groups', () => {
     expect(x).toBeLessThan(640);
   });
 
+  // Telemetry leaves everything Aspire runs, not one API, so its arrow starts at the frame.
+  it('starts a move note at a group, leaving its edge along the lane', () => {
+    const base = minimal();
+    const sink = {
+      id: 'sink',
+      label: { en: 'Logs', pt: 'Logs' },
+      wide: { x: 380, y: 20, w: 200, h: 80 },
+      narrow: { x: 60, y: 20, w: 240, h: 80 },
+    };
+    const note = {
+      id: 'telemetry',
+      from: 'stack',
+      target: 'sink',
+      text: { en: 'logs', pt: 'logs' },
+      wide: { x: 600, y: 110, along: 480 },
+      narrow: { x: 20, y: 150 },
+    };
+    const def = DiagramSchema.parse({ ...base, nodes: [...base.nodes, sink], groups: [frame], notes: [note] });
+    const leader = renderDiagram(def, { layout: 'wide', lang: 'en', published: none }).strokes.find(
+      (s) => s.kind === 'leader' && s.ref === 'note:telemetry',
+    )!;
+    const [x0, y0] = /^M\s*(-?[\d.]+)[\s,]+(-?[\d.]+)/.exec(leader.d)!.slice(1).map(Number);
+    // Leaves the frame's top edge (y = 150 minus the gap) at the lane and lands under the box (y = 100 plus the gap).
+    expect(Math.abs(x0! - 480)).toBeLessThan(8);
+    expect(Math.abs(y0! - 142)).toBeLessThan(8);
+    expect(Math.abs(lastPoint(leader.d)[1] - 108)).toBeLessThan(8);
+  });
+
   it('shows a group only in its states', () => {
     const def = DiagramSchema.parse({ ...minimal(), states: ['before', 'after'], groups: [{ ...frame, in: ['after'] }] });
     const frames = (state: string) =>
