@@ -5,7 +5,8 @@
 id: home
 size:
   wide: { w: 1248, h: 470 }
-  narrow: { w: 360, h: 840 }
+  # Narrow ends 8 units under the SPED note's second line, the same margin the wide layout keeps.
+  narrow: { w: 360, h: 828 }
 nodes:
   - id: screens
     label: { en: Frontend, pt: Frontend }

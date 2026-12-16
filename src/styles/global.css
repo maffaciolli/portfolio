@@ -90,9 +90,11 @@ h3 {
   text-wrap: balance;
 }
 
+/* Running text and captions avoid a lone word on their last line. */
 p,
 li,
-dd {
+dd,
+figcaption {
   text-wrap: pretty;
 }
 

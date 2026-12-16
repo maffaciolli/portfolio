@@ -147,7 +147,7 @@ components:
 
 **Creative North Star: "The Engineer's Notebook"**
 
-The site is a page torn from a working engineer's notebook. Smooth near-white paper, near-black ink, set text in a clean humanist sans, and one hand-drawn system diagram in which the real before/after numbers are written in blue pen and run over with a yellow highlighter. The register is familiar and restrained with one strong idea: everything set is quiet and orderly, so the one thing drawn by hand carries the story. Dark mode is the same notebook on graphite paper with chalk-white ink; the theme follows the system unless the visitor's toggle stored a choice, applied before first paint.
+The site is a page torn from a working engineer's notebook. Smooth near-white paper, near-black ink, set text in a clean humanist sans, and one hand-drawn system diagram in which the real before/after numbers are written in blue pen and run over with a yellow highlighter. The register is familiar and restrained with one strong idea: everything set is quiet and orderly, so the one thing drawn by hand carries the story. Dark mode is the same notebook on graphite paper with chalk-white ink; the theme follows the system until the visitor picks the other theme with the toggle (the choice is stored and applied before first paint), and picking the system's theme again clears the choice.
 
 Density is calm and editorial. Sections read like notebook pages: a hairline rule across the page, the section heading in the left margin, the content beside it at a reading measure. There are no cards, no shadows and no decorative fills; structure comes from rules, the margin column, weight and the muted ink. Motion is a single authored moment: the pen draws the diagram once on load, in system order, and the annotations are written in after it. Everything else only changes state, quickly.
 
@@ -200,9 +200,9 @@ A paper-and-ink palette: two neutrals do almost all the work, a blue pen annotat
 - **Title Small** (700, 1.375rem, tracking -0.01em): case titles in the Work list.
 - **Body** (400, 1.0625rem, line-height 1.55, measure 33em, about 68 characters a line): prose, lists, skill items. Weight 600 marks result lines and link rows; 700 marks names in lists.
 - **Label** (500 to 700, 0.9375rem): nav, meta lines, periods, footer, action row. Dates and periods use tabular figures.
-- **Caption** (400, 0.875rem, muted): diagram captions on the home page.
+- **Caption** (400, 0.875rem, muted): diagram captions on the home page. The work-in-progress note beside the header wordmark uses the same size at 500.
 - **Hand Note** (Kalam 400, 1.5rem, line-height 1.3; 1.25rem on narrower screens and on case pages): things jotted in pen.
-- **Hand Label** (Kalam 700): diagram node titles; node details and notes use Kalam 400. Diagram text sizes are viewBox units (wide: title 30, detail 22, note 24; narrow: 20, 17, 18) that scale with the drawing.
+- **Hand Label** (Kalam 700): diagram node titles; node details and notes use Kalam 400. Diagram text sizes are viewBox units that scale with the drawing: wide title 30, detail and frame label 22, note 24 (out of a 1248- or 1120-wide viewBox); narrow title 22, detail and frame label 20, note 21 (out of a 360-wide viewBox). The narrow drawing is capped at 26rem wide, so its handwriting lands at about 15 to 17 px on a 320 px phone and stops growing at about 23 to 25 px from 480 px up, near the wide layout's 22 to 30 px on a desktop.
 - **Hand Display** (Kalam 400, clamp 4.5rem to 8rem, line-height 1): the 404 numeral, rotated -4deg.
 
 ### Named Rules
@@ -212,18 +212,19 @@ A paper-and-ink palette: two neutrals do almost all the work, a blue pen annotat
 
 ## Layout
 
-A single centered page up to 90rem wide with fluid side padding (clamp 1.25rem to 6rem). Headings balance their lines; paragraphs and list items use pretty wrapping.
+A single centered page up to 90rem wide with fluid side padding (clamp 1.25rem to 6rem). Headings balance their lines; paragraphs, list items, definitions and figure captions use pretty wrapping, so none ends on a lone word.
 
 Content sections use the notebook-page grid: a margin column (minmax 9rem to 15rem) holding the heading, and a content column capped at the 33em measure (em, not ch: Figtree's "0" is wide, so 68ch ran to about 90 real characters), separated by a fluid gutter (clamp 2rem to 5rem) with vertical padding of clamp 3rem to 5rem and a hairline rule on top. Inside sections, label/value rows (experience, skills) use a fixed 11.5rem first column with a 1.5rem gap, and the measure applies to the text column beside it.
 
 The home hero stacks the name, the lead, the actions row and the full-width diagram; the jotted stacks note hangs in the top-right corner, rotated -3deg. Case pages keep the prose at the measure, give the header a wider box (44em) for the title while the lead caps itself at 33em, and let drawings run up to 60rem.
 
-Spacing steps in use: 0.25, 0.5, 0.75, 1.25, 1.5, 1.75 and 2.75rem, plus the fluid section and gutter values. Interactive targets are at least 2.75rem tall.
+Spacing steps in use: 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75 and 2.75rem, plus the fluid section and gutter values. Interactive targets are at least 2.75rem tall.
 
 Responsive behavior:
 - At 1180px and below, the stacks note drops into the flow above the name, left-aligned and rotated -1.5deg.
-- At 720px and below, sections collapse to one column, the header's section links hide (language switch and theme toggle stay), and every diagram swaps to its vertical narrow layout.
-- At 560px and below, the hero tightens so at least half of the vertical diagram shows in the first viewport, label/value rows stack, and the case pager stacks.
+- At 720px and below, sections collapse to one column, the header's section links hide (language switch and theme toggle stay), and every diagram swaps to its vertical narrow layout, at most 26rem wide and left-aligned with the text (on case pages, under its Before/After label).
+- At 560px and below, the header's padding drops to 1rem and the hero tightens (no top padding, 0.5rem between the stacks, the name and the intro, the actions 1rem under the intro, the drawing 0.5rem under the links) so at least half of the vertical diagram shows in the first viewport at 390×844; label/value rows stack, and the case pager stacks.
+- When the header runs out of room (a phone, or large text) the work-in-progress note drops under the wordmark, and under very large text the nav wraps onto its own line instead of pushing the page sideways.
 
 **The Margin Heading Rule.** A section's heading lives in the left margin, beside its content, under a hairline rule. Don't center section headings or put them above full-width content on wide screens.
 
@@ -256,8 +257,9 @@ Ink on paper, compact and confident.
 - A before → after timing inside a highlighted result never breaks across lines (`~1 h → ~8 min` stays whole on a phone); the label before it wraps freely.
 
 ### Navigation
-- Header: the domain wordmark at weight 700 on the left; section links in muted ink at 0.9375rem/500, 1.75rem apart, turning ink and underlined on hover; then the EN / PT switch (current language ink and 700, the other muted) and the theme toggle.
-- Theme toggle: a 2.75rem circular hit area with a 20px half-filled circle icon in muted ink, turning ink on hover; the icon rotates 180deg when dark is on (0.3s, out-expo).
+- Header: the domain wordmark at weight 700 on the left, with a quiet work-in-progress note beside it: muted ink at 0.875rem/500, no pill, fill, border or dot. Section links in muted ink at 0.9375rem/500, 1.75rem apart, turning ink and underlined on hover; then the EN / PT switch (current language ink and 700, the other muted) and the theme toggle.
+- Language switch: each code's hit area reaches past its letters by 0.4375rem above and below and 0.5rem to each side (about 37 × 45 px), stopping short of the other code's. It is an invisible pseudo-element, so neither the look nor the focus ring changes.
+- Theme toggle: a 2.75rem circular hit area with a 20px half-filled circle icon in muted ink, turning ink on hover; the icon rotates 180deg when dark is on (0.3s, out-expo). It follows the system, including a system change while the page is open, until the visitor picks the other theme; that choice is stored and pins the theme. Picking the theme the system already uses clears the stored choice and hands control back to the system. Its pressed state means dark.
 - Mobile (720px and below): section links hide; wordmark, language switch and toggle remain.
 - Case pager: previous and next titles in two columns under a rule, direction label in muted, title underlined on hover.
 
@@ -278,6 +280,7 @@ Ink on paper, compact and confident.
 - **Hover / Focus on a linked note:** the target box retraces in pen and lifts 5px up-left, the leader thickens (0.2s, out-expo). No JavaScript.
 - **Reduced motion:** every animation and transition in the diagram is off; the drawing is simply there.
 - On case pages, a diagram with Before/After states is drawn once per state, each labeled from above in Kalam pen blue.
+- **Accessible name:** each layout's svg is a group named by the figure's caption through aria-labelledby, so the caption names the drawing once and the linked annotations inside stay reachable by keyboard and screen reader. It is not role="img", which would hide those links.
 
 ## Do's and Don'ts
 

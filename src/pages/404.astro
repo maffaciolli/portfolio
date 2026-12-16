@@ -38,7 +38,9 @@ import Base from '../layouts/Base.astro';
     min-height: 100dvh;
     padding-block: 1.5rem 4rem;
   }
+  /* Only the wordmark is the link: a grid item stretches across its row by default, which made the empty space beside it clickable. */
   .brand {
+    justify-self: start;
     font-size: 0.9375rem;
     font-weight: 700;
     text-decoration: none;
@@ -71,5 +73,11 @@ import Base from '../layouts/Base.astro';
   section a {
     justify-self: start;
     font-weight: 600;
+  }
+  /* The wordmark sits where the site header puts it on a phone. */
+  @media (max-width: 560px) {
+    .not-found {
+      padding-top: 1rem;
+    }
   }
 </style>

@@ -48,4 +48,10 @@ const published = new Set(groups.map((g) => g.slug));
   .drawing {
     margin-top: clamp(1.25rem, 4vw, 3rem);
   }
+  /* On phones the links above already carry 0.5rem of padding under their text, which counts as space here. */
+  @media (max-width: 560px) {
+    .drawing {
+      margin-top: 0.5rem;
+    }
+  }
 </style>

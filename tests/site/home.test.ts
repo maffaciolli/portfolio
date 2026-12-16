@@ -102,10 +102,12 @@ describe('home', () => {
     expect(withoutMedia(css, /\(prefers-reduced-motion:\s*no-preference\)/)).not.toMatch(motion);
   });
 
-  it('swaps to the vertical drawing at 720px and below', () => {
+  // The vertical drawing scales with its column, so without a cap a small tablet would set its handwriting at 35 px.
+  it('swaps to the vertical drawing at 720px and below, capped in width', () => {
     const phone = mediaBlock(cssOf(page('index.html')), /\((?:max-width:\s*720px|width\s*<=\s*720px)\)/).replace(/\s+/g, '');
-    expect(phone).toMatch(/\.wide[^{]*\{display:none/);
-    expect(phone).toMatch(/\.narrow[^{]*\{display:block/);
+    expect(phone).toMatch(/\.wide[^{]*\{[^}]*display:none/);
+    expect(phone).toMatch(/\.narrow[^{]*\{[^}]*display:block/);
+    expect(phone).toMatch(/\.narrow[^{]*\{[^}]*max-width:26rem/);
   });
 
   // A line's highlighter painted after the line above it covers that line's descenders ("entry" read "entru").

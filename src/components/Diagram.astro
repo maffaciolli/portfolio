@@ -134,8 +134,14 @@ const captionId = `cap-${def.id}-${state ?? 'all'}`;
     .wide {
       display: none;
     }
+    /*
+     * The narrow layout is drawn for a phone and scales with its column, so on a small tablet it would set
+     * the handwriting at 35 px and run the drawing past 1400 px. Capped at 26rem it stops growing at about
+     * the size the wide layout's text has on a desktop, and below 416 px nothing changes.
+     */
     .narrow {
       display: block;
+      max-width: 26rem;
     }
   }
 

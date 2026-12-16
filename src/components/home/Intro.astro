@@ -69,11 +69,17 @@ const fileName = (code: Lang) => `${basics.name.replaceAll(' ', '-')}-CV-${code.
     font-size: 0.9375rem;
     font-weight: 600;
   }
+  /*
+   * The extra space between the buttons and the links belongs to the last button, so when the links wrap
+   * onto their own row they start flush with the buttons instead of half a rem in.
+   */
+  .actions .ghost {
+    margin-right: 0.5rem;
+  }
   .links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.25rem;
-    margin-left: 0.5rem;
   }
   .links a {
     padding-block: 0.5rem;
@@ -106,11 +112,22 @@ const fileName = (code: Lang) => `${basics.name.replaceAll(' ', '-')}-CV-${code.
       transform-origin: left center;
     }
   }
-  /* Phones: a tighter top, so at least half of the vertical diagram shows in the first viewport. */
+  /*
+   * Phones: a tighter hero, so at least half of the vertical diagram shows in the first viewport. The steps
+   * shrink but keep their order: the actions still sit twice as far from the intro as the intro from the
+   * name, and the header's own padding is the space above the stacks.
+   */
   @media (max-width: 560px) {
     .intro-block {
-      gap: 1rem;
-      padding-top: 0.5rem;
+      gap: 0.5rem;
+      padding-top: 0;
+    }
+    .actions {
+      gap: 0.5rem 0.75rem;
+    }
+    /* The links always wrap under the buttons here, and the spare half rem would push the second button down at 360 px. */
+    .actions .ghost {
+      margin-right: 0;
     }
     .stacks {
       font-size: 1.0625rem;
@@ -120,9 +137,6 @@ const fileName = (code: Lang) => `${basics.name.replaceAll(' ', '-')}-CV-${code.
     }
     .stacks .join {
       display: inline;
-    }
-    .links {
-      margin-left: 0;
     }
   }
 </style>
