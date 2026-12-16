@@ -4,7 +4,7 @@ states: [before, after]
 # The after holds more than the before, so it has its own height.
 size:
   wide: { w: 1120, h: 412 }
-  narrow: { w: 360, h: 540 }
+  narrow: { w: 360, h: 580 }
   states:
     after:
       wide: { w: 1120, h: 1066 }
@@ -35,24 +35,24 @@ nodes:
     detail: { en: "Framework 4.8", pt: "Framework 4.8" }
     in: [before]
     wide: { x: 410, y: 150, w: 300, h: 100 }
-    narrow: { x: 105, y: 170, w: 150, h: 70 }
+    narrow: { x: 105, y: 210, w: 150, h: 70 }
   - id: login-old
     label: { en: Login, pt: Login }
     detail: { en: "Framework 4.0", pt: "Framework 4.0" }
     in: [before]
     wide: { x: 10, y: 150, w: 300, h: 100 }
-    narrow: { x: 8, y: 290, w: 150, h: 70 }
+    narrow: { x: 8, y: 330, w: 150, h: 70 }
   - id: subsystems
     label: { en: Subsystems, pt: Subsistemas }
     detail: { en: "Framework 4.5", pt: "Framework 4.5" }
     in: [before]
     wide: { x: 810, y: 150, w: 300, h: 100 }
-    narrow: { x: 202, y: 290, w: 150, h: 70 }
+    narrow: { x: 202, y: 330, w: 150, h: 70 }
   - id: database-old
     label: { en: SQL Server, pt: SQL Server }
     in: [before]
     wide: { x: 410, y: 320, w: 300, h: 84 }
-    narrow: { x: 105, y: 410, w: 150, h: 64 }
+    narrow: { x: 105, y: 450, w: 150, h: 64 }
   # After, Azure: in a row on desktop, two by two on a phone.
   - id: aca
     label: { en: Container Apps, pt: Container Apps }
@@ -170,7 +170,7 @@ notes:
     text: { en: "one database for every system", pt: "um banco para todos" }
     in: [before]
     wide: { x: 760, y: 348 }
-    narrow: { x: 16, y: 510 }
+    narrow: { x: 16, y: 550 }
   # Between the two frames on desktop; on a phone on the left, under the login, clear of the lines up to it.
   - id: load
     target: aspire
@@ -205,13 +205,16 @@ notes:
     wide: { x: 175, y: 634, wrap: 14 }
     # On a phone to the right of the login, above the lines that leave its bottom.
     narrow: { x: 180, y: 234, wrap: 14 }
-  # Before: no tests, and a deploy meant copying files to the server.
+  # Before: no tests, and every deploy was done by hand on a server set up by hand, with no Docker. On desktop in the
+  # top-right corner; on a phone under the frontend, right of its line down to the ERP.
   - id: no-tests
     target: erp-old
-    text: { en: "no tests · deploys by copying files", pt: "sem testes · deploy copiando arquivos" }
+    text:
+      en: "no tests · 100% manual deploys to a hand-configured server, no Docker"
+      pt: "sem testes · deploy 100% manual em servidor configurado à mão, sem Docker"
     in: [before]
-    wide: { x: 790, y: 30, wrap: 20 }
-    narrow: { x: 160, y: 84, wrap: 20 }
+    wide: { x: 770, y: 16, wrap: 28 }
+    narrow: { x: 150, y: 84, wrap: 23 }
   # The pen arrow runs from the pipeline up to what Aspire and Docker run; on a phone, up the right edge. The text sits
   # between the frame and the pipeline, clear of both.
   - id: deploy
