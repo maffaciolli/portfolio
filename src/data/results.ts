@@ -20,7 +20,7 @@ export type Result = ResultBase &
 export const RESULTS: Record<ResultId, Result> = {
   sped: {
     case: 'sped-ecd',
-    bullet: 'cigam-sped-perf',
+    bullet: 'prodaly-sped-perf',
     label: { en: 'SPED ECD fiscal filing', pt: 'geração do SPED ECD' },
     kind: 'timing',
     before: { en: '~1 h', pt: '~1 h' },

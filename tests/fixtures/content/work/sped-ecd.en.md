@@ -5,8 +5,8 @@ kind: full
 order: 2
 period: "2021–2024"
 stack: [Oracle, SQL Server]
-experience: cigam
-bullets: [cigam-sped-perf]
+experience: prodaly
+bullets: [prodaly-sped-perf]
 result: sped
 diagram: sped-ecd
 ---

@@ -124,15 +124,6 @@ experience:
     start: 2021-11
     end: 2024-05
     bullets:
-      - id: cigam-sped-perf
-        text:
-          en: >-
-            Reduced SPED ECD (Brazilian digital accounting filing) generation from ~1 h to ~8 min by tuning
-            Oracle PL/SQL and SQL Server T-SQL queries and procedures
-          pt: >-
-            Reduzi o tempo de geração do SPED ECD de ~1 h para ~8 min otimizando queries e procedures em Oracle
-            PL/SQL e SQL Server T-SQL com alto volume de dados
-        tags: [performance, sql]
       - id: cigam-tax-law
         text:
           en: >-
@@ -163,10 +154,20 @@ experience:
 
   - id: prodaly
     company: Prodaly
-    role: { en: Junior Software Engineer, pt: Desenvolvedor de Software Júnior }
-    start: 2019-01
+    role: { en: Software Engineering Intern → Junior Software Engineer, pt: Estagiário → Desenvolvedor de Software Júnior }
+    start: 2018-06
     end: 2021-06
     bullets:
+      # Done as an intern (2018), on Prodaly's ERP, the system later sold to CIGAM (see cigam-transition).
+      - id: prodaly-sped-perf
+        text:
+          en: >-
+            Reduced SPED ECD (Brazilian digital accounting filing) generation from ~1 h to ~8 min by tuning
+            Oracle PL/SQL and SQL Server T-SQL queries and procedures
+          pt: >-
+            Reduzi o tempo de geração do SPED ECD de ~1 h para ~8 min otimizando queries e procedures em Oracle
+            PL/SQL e SQL Server T-SQL com alto volume de dados
+        tags: [performance, sql]
       - id: prodaly-portal
         text:
           en: >-
