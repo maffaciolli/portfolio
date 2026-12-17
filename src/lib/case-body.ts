@@ -37,3 +37,9 @@ export function splitSections(
   if (issues.length > 0) throw new ContentError(issues);
   return parts as [string, string, string];
 }
+
+/** Splits one section from splitSections into its <h2> and the rest, so the heading can sit in the margin. */
+export function splitHeading(section: string): [string, string] {
+  const end = section.indexOf('</h2>') + '</h2>'.length;
+  return [section.slice(0, end), section.slice(end)];
+}
