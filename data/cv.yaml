@@ -39,10 +39,10 @@ experience:
         text:
           en: >-
             Found and fixed dozens of flaws in 200+ endpoints: SQL injection, insecure direct object references
-            (IDOR), plaintext password storage and missing role-based authorization
+            (IDOR), path traversal, plaintext password storage and missing role-based authorization
           pt: >-
             Encontrei e corrigi dezenas de falhas em mais de 200 endpoints: SQL injection, acesso a dados alheios
-            por ID (IDOR), senhas armazenadas em texto puro e falta de autorização por perfil
+            por ID (IDOR), path traversal, senhas armazenadas em texto puro e falta de autorização por perfil
         tags: [security, python]
       - id: vendabem-tef
         text:
