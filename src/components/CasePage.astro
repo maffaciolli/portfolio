@@ -1,4 +1,5 @@
 ---
+import { linkText, linkTools, toolList } from '../data/tools.ts';
 import type { DiagramDef } from '../diagrams/schema.ts';
 import { localePath, type Lang } from '../i18n/paths.ts';
 import { t, type StringKey } from '../i18n/strings.ts';
@@ -25,7 +26,7 @@ const path = `/work/${slug}`;
 
 const cv = getCv();
 const company = cv.experience.find((e) => e.id === data.experience)!.company;
-const [context, work, resultSection] = splitSections(entry.html ?? '', lang, slug);
+const [context, work, resultSection] = splitSections(linkTools(entry.html ?? ''), lang, slug);
 const story = [context, work].map(splitHeading);
 // The measured result opens the Result section, right under its heading.
 const [resultHeading, resultBody] = splitHeading(resultSection);
@@ -53,9 +54,9 @@ if (data.kind === 'full' && data.diagram) {
     <article class="case">
       <header class="head">
         <h1>{data.title}</h1>
-        <p class="lead">{data.summary}</p>
+        <p class="lead" set:html={linkText(data.summary)} />
         <p class="meta tnum">{company} · {data.period}</p>
-        <p class="stack"><span class="visually-hidden">{t(lang, 'case.stack')}: </span>{data.stack.join(' · ')}</p>
+        <p class="stack tools"><span class="visually-hidden">{t(lang, 'case.stack')}: </span><Fragment set:html={toolList(data.stack)} /></p>
       </header>
 
       {

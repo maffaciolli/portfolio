@@ -1,4 +1,5 @@
 ---
+import { NEW_TAB } from '../../data/tools.ts';
 import type { Lang } from '../../i18n/paths.ts';
 import { t } from '../../i18n/strings.ts';
 import { getCv } from '../../lib/cv.ts';
@@ -16,8 +17,8 @@ const { basics } = getCv();
   <div class="section-body">
     <a class="email" href={`mailto:${basics.email}`}>{basics.email}</a>
     <p class="links">
-      <a href={basics.links.linkedin}>LinkedIn</a>
-      <a href={basics.links.github}>GitHub</a>
+      <a href={basics.links.linkedin} {...NEW_TAB}>LinkedIn</a>
+      <a href={basics.links.github} {...NEW_TAB}>GitHub</a>
     </p>
     <p class="where">{basics.location[lang]}</p>
   </div>

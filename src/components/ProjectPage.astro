@@ -1,4 +1,5 @@
 ---
+import { NEW_TAB, linkText, linkTools, toolList } from '../data/tools.ts';
 import type { Lang } from '../i18n/paths.ts';
 import { t } from '../i18n/strings.ts';
 import Base from '../layouts/Base.astro';
@@ -22,7 +23,7 @@ const path = `/projects/${project.id}`;
 const summary = project.summary[lang];
 
 // Set like a case page: the story, then the drawing, then where the project stands.
-const [context, built, state] = splitSections(html ?? '', lang, project.id, PROJECT_SECTIONS);
+const [context, built, state] = splitSections(linkTools(html ?? ''), lang, project.id, PROJECT_SECTIONS);
 const story = [context, built].map(splitHeading);
 const [stateHeading, stateBody] = splitHeading(state);
 const diagram = data.diagram ? (await getDiagrams()).get(data.diagram)! : undefined;
@@ -36,10 +37,10 @@ const published = new Set(groups.map((g) => g.slug));
     <article class="project">
       <header class="head">
         <h1>{project.name}</h1>
-        <p class="lead">{summary}</p>
+        <p class="lead" set:html={linkText(summary)} />
         <p class="meta">{t(lang, 'project.personal')} · {data.status}</p>
-        <p class="stack"><span class="visually-hidden">{t(lang, 'case.stack')}: </span>{project.stack.join(' · ')}</p>
-        <p class="source"><a href={project.url}>{project.name} {t(lang, 'project.onGitHub')}</a></p>
+        <p class="stack tools"><span class="visually-hidden">{t(lang, 'case.stack')}: </span><Fragment set:html={toolList(project.stack)} /></p>
+        <p class="source"><a href={project.url} {...NEW_TAB}>{project.name} {t(lang, 'project.onGitHub')}</a></p>
       </header>
 
       {
@@ -65,7 +66,7 @@ const published = new Set(groups.map((g) => g.slug));
       </section>
     </article>
 
-    <p class="end"><a href={project.url}>{project.name} {t(lang, 'project.onGitHub')}</a></p>
+    <p class="end"><a href={project.url} {...NEW_TAB}>{project.name} {t(lang, 'project.onGitHub')}</a></p>
   </main>
   <SiteFooter lang={lang} />
 </Base>

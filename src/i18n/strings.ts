@@ -3,6 +3,8 @@ import type { Lang } from './paths.ts';
 /** Interface text. Facts (name, roles, numbers) come from data/cv.yaml and src/data/results.ts, not from here. */
 export const STRINGS = {
   'a11y.skip': { en: 'Skip to content', pt: 'Pular para o conteúdo' },
+  // Read after the name of every link that opens in a new tab (aria-describedby="new-tab").
+  'a11y.newTab': { en: 'Opens in a new tab', pt: 'Abre em uma nova aba' },
   'nav.label': { en: 'Main', pt: 'Principal' },
   'nav.work': { en: 'Work', pt: 'Casos' },
   'nav.experience': { en: 'Experience', pt: 'Experiência' },

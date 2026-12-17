@@ -1,4 +1,5 @@
 ---
+import { NEW_TAB } from '../data/tools.ts';
 import type { Lang } from '../i18n/paths.ts';
 import { t } from '../i18n/strings.ts';
 import { getCv } from '../lib/cv.ts';
@@ -13,7 +14,7 @@ const { name } = getCv().basics;
 
 <footer class="site-footer page">
   <p>{name}</p>
-  <a href="https://github.com/maffaciolli/portfolio">{t(lang, 'footer.source')}</a>
+  <a href="https://github.com/maffaciolli/portfolio" {...NEW_TAB}>{t(lang, 'footer.source')}</a>
 </footer>
 
 <style>

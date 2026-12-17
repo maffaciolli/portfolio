@@ -1,4 +1,5 @@
 ---
+import { linkText } from '../../data/tools.ts';
 import { localePath, type Lang } from '../../i18n/paths.ts';
 import { t } from '../../i18n/strings.ts';
 import { getCv } from '../../lib/cv.ts';
@@ -39,7 +40,7 @@ const short = groups.filter((g) => g.en.data.kind === 'short').map(view);
               <p class="meta tnum">
                 {c.company} · {c.data.period}
               </p>
-              <p>{c.data.summary}</p>
+              <p set:html={linkText(c.data.summary)} />
               {c.data.result && (
                 <p class="result">
                   <ResultMark id={c.data.result} lang={lang} />

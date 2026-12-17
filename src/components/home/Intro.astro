@@ -1,4 +1,5 @@
 ---
+import { NEW_TAB, toolList } from '../../data/tools.ts';
 import { HTML_LANG, type Lang } from '../../i18n/paths.ts';
 import { t } from '../../i18n/strings.ts';
 import { getCv } from '../../lib/cv.ts';
@@ -31,13 +32,13 @@ const fileName = (code: Lang) => `${basics.name.replaceAll(' ', '-')}-CV-${code.
     </a>
     <span class="links">
       <a href={`mailto:${basics.email}`}>{basics.email}</a>
-      <a href={basics.links.linkedin}>LinkedIn</a>
-      <a href={basics.links.github}>GitHub</a>
+      <a href={basics.links.linkedin} {...NEW_TAB}>LinkedIn</a>
+      <a href={basics.links.github} {...NEW_TAB}>GitHub</a>
     </span>
   </p>
-  <p class="stacks">
+  <p class="stacks tools">
     <span class="visually-hidden">{t(lang, 'home.stacks')}: </span>
-    {basics.stacks.slice(0, 2).join(' · ')}<br /><span class="join" aria-hidden="true"> · </span>{basics.stacks.slice(2).join(' · ')}
+    <Fragment set:html={toolList(basics.stacks.slice(0, 2))} /><br /><span class="join" aria-hidden="true"> · </span><Fragment set:html={toolList(basics.stacks.slice(2))} />
   </p>
 </div>
 

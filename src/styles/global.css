@@ -138,6 +138,32 @@ a:hover {
   text-decoration-color: currentColor;
 }
 
+/*
+ * The tools in a stack or skills line read as plain text until hover or focus underlines one. Each has an
+ * invisible hit area 2.75rem tall; it sits under the line's text, so on a wrapped line it never takes a click
+ * from the word above or below.
+ */
+.tools {
+  isolation: isolate;
+}
+
+.tools a {
+  position: relative;
+  text-decoration-color: transparent;
+}
+
+.tools a:hover,
+.tools a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.tools a::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc((1lh - 2.75rem) / 2) 0;
+}
+
 :focus-visible {
   outline: 2px solid var(--pen);
   outline-offset: 3px;
