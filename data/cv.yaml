@@ -47,11 +47,11 @@ experience:
       - id: vendabem-tef
         text:
           en: >-
-            Cut card-payment (TEF) support tickets 80% by refactoring the CliSiTef integration and moving terminal
-            communication to the frontend, also reducing stuck transactions and server load
+            Cut card-payment (TEF) support tickets 80% by moving CliSiTef terminal communication to the frontend in a
+            TypeScript library, now reused by 2 point-of-sale systems and a self-service kiosk
           pt: >-
-            Reduzi em 80% os chamados de pagamento com cartão (TEF) ao refatorar a integração via CliSiTef e levar
-            ao front-end a comunicação com o terminal, aliviando também o servidor
+            Reduzi em 80% os chamados de pagamento com cartão (TEF) ao levar ao front-end a comunicação com o
+            terminal via CliSiTef, numa biblioteca TypeScript hoje reutilizada por 2 PDVs e um totem
         tags: [payments, performance]
       - id: vendabem-stack
         text:
