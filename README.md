@@ -34,9 +34,9 @@ file without a phone.
 The site deploys only from CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). Never run `wrangler deploy` or
 `wrangler versions upload` locally.
 
-- `site` runs on every push and pull request: typecheck, tests, build, `npm run verify` (no private files, no internal
-  link to nowhere, no phone number) and the site tests on fixture content. It uploads `dist/site/` and `dist/cv/` as
-  artifacts.
+- `site` runs on pushes to `main` and on pull requests: typecheck, tests, build, `npm run verify` (no private files,
+  no internal link to nowhere) and the site tests on fixture content. It uploads `dist/site/` and `dist/cv/` as
+  artifacts. The phone check in `npm run verify` needs `private/contact.yaml`, so it runs only locally.
 - `deploy` runs on pushes to `main` and publishes that artifact with `wrangler deploy`: the Worker
   `maffaciolli-site` on `maffaciolli.dev`, with `www.maffaciolli.dev` redirecting to it.
 - `preview` runs on pull requests from this repository and uploads a preview version at

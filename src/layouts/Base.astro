@@ -28,6 +28,7 @@ const ogImage = `${SITE}/og/${lang}.png`;
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {noindex && <meta name="robots" content="noindex" />}
     {/* A page kept out of search (the 404) has no address of its own to declare. */}
     {!noindex && <link rel="canonical" href={canonical} />}
