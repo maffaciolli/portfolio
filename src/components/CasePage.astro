@@ -3,7 +3,7 @@ import type { DiagramDef } from '../diagrams/schema.ts';
 import { localePath, type Lang } from '../i18n/paths.ts';
 import { t, type StringKey } from '../i18n/strings.ts';
 import Base from '../layouts/Base.astro';
-import { splitSections } from '../lib/case-body.ts';
+import { splitHeading, splitSections } from '../lib/case-body.ts';
 import { getCaseGroups, getDiagrams } from '../lib/content.ts';
 import { getCv } from '../lib/cv.ts';
 import { ContentError, neighbors, type CaseGroup } from '../lib/work.ts';
@@ -26,8 +26,9 @@ const path = `/work/${slug}`;
 const cv = getCv();
 const company = cv.experience.find((e) => e.id === data.experience)!.company;
 const [context, work, resultSection] = splitSections(entry.html ?? '', lang, slug);
+const story = [context, work].map(splitHeading);
 // The measured result opens the Result section, right under its heading.
-const headingEnd = resultSection.indexOf('</h2>') + '</h2>'.length;
+const [resultHeading, resultBody] = splitHeading(resultSection);
 
 const groups = await getCaseGroups();
 const published = new Set(groups.map((g) => g.slug));
@@ -57,7 +58,14 @@ if (data.kind === 'full' && data.diagram) {
         <p class="stack"><span class="visually-hidden">{t(lang, 'case.stack')}: </span>{data.stack.join(' · ')}</p>
       </header>
 
-      <div class="prose" set:html={context + work} />
+      {
+        story.map(([heading, body]) => (
+          <section class="section">
+            <Fragment set:html={heading} />
+            <div class="section-body prose" set:html={body} />
+          </section>
+        ))
+      }
 
       {
         drawings.length > 0 && (
@@ -69,17 +77,19 @@ if (data.kind === 'full' && data.diagram) {
         )
       }
 
-      <div class="prose">
-        <Fragment set:html={resultSection.slice(0, headingEnd)} />
-        {
-          data.result && (
-            <p class="result">
-              <ResultMark id={data.result} lang={lang} />
-            </p>
-          )
-        }
-        <Fragment set:html={resultSection.slice(headingEnd)} />
-      </div>
+      <section class="section">
+        <Fragment set:html={resultHeading} />
+        <div class="section-body prose">
+          {
+            data.result && (
+              <p class="result">
+                <ResultMark id={data.result} lang={lang} />
+              </p>
+            )
+          }
+          <Fragment set:html={resultBody} />
+        </div>
+      </section>
     </article>
 
     {
@@ -108,8 +118,10 @@ if (data.kind === 'full' && data.diagram) {
   .case {
     padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
   }
-  .prose {
-    max-width: var(--measure);
+  /* The home's notebook sections, set closer together: a case reads as one story. */
+  .section {
+    margin-top: 2.75rem;
+    padding-block: 1.75rem 0;
   }
   /* The head holds the title and the lead, which are set larger than the prose, so it is wider than the
      measure and the lead caps its own line length below. */
@@ -140,16 +152,14 @@ if (data.kind === 'full' && data.diagram) {
     font-size: 1.25rem;
     color: var(--pen);
   }
-  .prose :global(h2) {
-    margin-top: 2.75rem;
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-  }
   .prose :global(p),
   .prose :global(ul),
   .prose :global(ol) {
     margin: 1rem 0 0;
+  }
+  /* The body's first line sits level with the heading beside it. */
+  .prose > :global(:first-child) {
+    margin-top: 0;
   }
   .prose :global(li + li) {
     margin-top: 0.375rem;
@@ -174,6 +184,23 @@ if (data.kind === 'full' && data.diagram) {
     font-family: var(--font-hand), cursive;
     font-size: 1.5rem;
     color: var(--pen);
+  }
+  /* On a wide screen the label moves into the margin, like a section's heading, and the drawing takes the
+     content column. Narrower, that column would shrink the handwriting, so the drawing keeps the full width. */
+  @media (min-width: 1200px) {
+    .drawings {
+      max-width: none;
+    }
+    .drawings :global(figure.diagram) {
+      display: grid;
+      grid-template-columns: var(--margin-col) minmax(0, 1fr);
+      column-gap: var(--margin-gap);
+      align-items: start;
+    }
+    .drawings :global(figcaption) {
+      grid-area: 1 / 1;
+      margin: 0;
+    }
   }
   .result {
     font-weight: 600;

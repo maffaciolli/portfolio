@@ -28,6 +28,10 @@
      letter, so 68ch ran to roughly 90 real characters a line. 33em is about 68 characters of running
      prose at the body size, and it resolves against the element that uses it. */
   --measure: 33em;
+  /* The notebook margin: the column a section's heading sits in and the gutter beside it. Shared so a case
+     page's drawings line up with its sections. */
+  --margin-col: minmax(9rem, 15rem);
+  --margin-gap: clamp(2rem, 5vw, 5rem);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -231,8 +235,8 @@ time,
 /* Sections read like notebook pages: the heading sits in the margin, the content beside it. */
 .section {
   display: grid;
-  grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr);
-  column-gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: var(--margin-col) minmax(0, 1fr);
+  column-gap: var(--margin-gap);
   row-gap: 1.5rem;
   padding-block: clamp(3rem, 6vw, 5rem);
   border-top: 1px solid var(--rule);
