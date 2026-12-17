@@ -81,8 +81,10 @@ const fileName = (code: Lang) => `${basics.name.replaceAll(' ', '-')}-CV-${code.
     flex-wrap: wrap;
     gap: 0.5rem 1.25rem;
   }
+  /* The email breaks under very large text instead of widening the hero past the screen, as in Contact. */
   .links a {
     padding-block: 0.5rem;
+    overflow-wrap: anywhere;
   }
   /* The stacks, jotted in the corner in pen. */
   .stacks {

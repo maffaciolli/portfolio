@@ -108,6 +108,15 @@ h3 {
   text-wrap: balance;
 }
 
+/* One long word (ArchitectureGuard, ReadOnlySpan<MatchResult>) breaks under very large text instead of pushing
+   the page sideways. At normal sizes every word fits its line, so nothing breaks. Code blocks scroll instead. */
+h1,
+h2,
+h3,
+:not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
 /* Running text and captions avoid a lone word on their last line. */
 p,
 li,
