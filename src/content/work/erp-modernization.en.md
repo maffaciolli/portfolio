@@ -2,7 +2,7 @@
 title: "Redesigning the architecture of an ERP"
 summary: "I redesigned the architecture of the whole system: the ERP and its subsystems moved from the .NET Framework to .NET 10 APIs, with a Nuxt frontend, Kafka events and automated tests, which hadn't existed before. The legacy system kept running throughout the migration."
 kind: full
-order: 1
+order: 2
 period: "2024–2026"
 stack: [.NET 10, FastEndpoints, .NET Aspire, Kafka, Nuxt, Vue, SQL Server, Azure Container Apps, Azure SQL, Azure Functions, Azure Blob Storage, Serilog, OpenTelemetry, Application Insights, xUnit, Testcontainers, Vitest, Playwright, Azure DevOps]
 experience: conecta

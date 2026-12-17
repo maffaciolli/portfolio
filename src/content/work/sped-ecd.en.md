@@ -2,7 +2,7 @@
 title: "Cutting SPED ECD generation from ~1 h to ~8 min"
 summary: "Generating the SPED ECD, Brazil's digital accounting filing, took about an hour on a test database and 48 hours at the customer with the most data. I moved the calculations from loops in the .NET application into the database and added indexes: it dropped to ~8 min on the test database and to about 10 hours at that customer, and the file stayed the same."
 kind: full
-order: 2
+order: 3
 period: "2018–2019"
 stack: [.NET, WinForms, Oracle, PL/SQL, SQL Server, T-SQL]
 experience: prodaly
