@@ -1,0 +1,95 @@
+id: acquisition-transition
+states: [before, after]
+# Who kept the Accounting, Fixed Assets and LALUR modules, at Prodaly and then at CIGAM. Generic names only (NDA).
+# Desktop: the people on the left, the modules and the customers on the right; the analyst (before) or the CIGAM
+# team and support (after) along the top, the notes above them; in the after, two notes under me and the modules.
+# Phone: one box per row, except the team and support side by side; the arrows down the column run along x 300.
+size:
+  wide: { w: 1000, h: 500 }
+  narrow: { w: 360, h: 672 }
+  states:
+    before: { wide: { w: 1000, h: 410 } }
+nodes:
+  - id: analyst
+    label: { en: "Systems analyst", pt: "Analista de sistemas" }
+    detail: { en: "Prodaly · task analysis", pt: "Prodaly · análise das tarefas" }
+    in: [before]
+    wide: { x: 10, y: 100, w: 350, h: 100 }
+    narrow: { x: 16, y: 104, w: 328, h: 76 }
+  - id: team
+    label: { en: "CIGAM team", pt: "Time CIGAM" }
+    detail: { en: "7 people", pt: "7 pessoas" }
+    in: [after]
+    wide: { x: 10, y: 100, w: 290, h: 100 }
+    narrow: { x: 16, y: 104, w: 160, h: 76 }
+  - id: support
+    label: { en: Support, pt: Suporte }
+    detail: { en: "& consultants", pt: "e consultores" }
+    in: [after]
+    wide: { x: 380, y: 100, w: 260, h: 100 }
+    narrow: { x: 184, y: 104, w: 160, h: 76 }
+  - id: me-old
+    label: { en: "Me · developer", pt: "Eu · desenvolvedor" }
+    detail: { en: "Prodaly · development", pt: "Prodaly · desenvolvimento" }
+    in: [before]
+    wide: { x: 10, y: 290, w: 350, h: 100 }
+    narrow: { x: 16, y: 260, w: 328, h: 76 }
+  - id: me
+    label: { en: "Me · point of contact", pt: "Eu · ponto focal" }
+    detail: { en: "CIGAM · analysis and code", pt: "CIGAM · análise e código" }
+    in: [after]
+    wide: { x: 10, y: 290, w: 350, h: 100 }
+    narrow: { x: 16, y: 260, w: 328, h: 76 }
+  - id: modules
+    label: { en: "ERP modules", pt: "Módulos do ERP" }
+    detail: { en: "accounting · assets · LALUR", pt: "contábil · patrimônio · LALUR" }
+    wide: { x: 640, y: 290, w: 350, h: 100 }
+    narrow: { x: 16, y: 424, w: 328, h: 76 }
+  - id: customers
+    label: { en: Customers, pt: Clientes }
+    detail: { en: "90%+ use these modules", pt: "90%+ usam esses módulos" }
+    wide: { x: 690, y: 100, w: 300, h: 100 }
+    narrow: { x: 16, y: 580, w: 328, h: 76 }
+edges:
+  - { from: analyst, to: me-old, in: [before] }
+  - { from: me-old, to: modules, in: [before], narrow: { along: 300 } }
+  - { from: me, to: team, in: [after], wide: { along: 155 }, narrow: { along: 96 } }
+  - { from: me, to: support, in: [after], narrow: { along: 264 } }
+  - { from: me, to: modules, in: [after], narrow: { along: 300 } }
+  - { from: modules, to: customers, narrow: { along: 300 } }
+notes:
+  # Above the analyst on both layouts.
+  - id: analyst-left
+    target: analyst
+    text: { en: "left for another company after the acquisition", pt: "foi para outra empresa após a aquisição" }
+    in: [before]
+    wide: { x: 10, y: 10, wrap: 30 }
+    narrow: { x: 16, y: 8, wrap: 30 }
+  # Above the team and above support, side by side on both layouts.
+  - id: team-learned
+    target: team
+    text: { en: "learned the system from me", pt: "aprendeu o sistema comigo" }
+    in: [after]
+    wide: { x: 10, y: 10, wrap: 26 }
+    narrow: { x: 16, y: 8, wrap: 15 }
+  - id: task-forces
+    target: support
+    text: { en: "task forces on the eve of legal filings", pt: "forças-tarefa na véspera da entrega legal" }
+    in: [after]
+    wide: { x: 380, y: 10, wrap: 26 }
+    narrow: { x: 184, y: 8, wrap: 15 }
+  # Under me on desktop; on a phone between me and the modules, left of the arrow.
+  - id: only-one
+    target: me
+    text: { en: "the only one who knew the code end to end", pt: "o único que conhecia o código de ponta a ponta" }
+    in: [after]
+    wide: { x: 10, y: 420, wrap: 30 }
+    narrow: { x: 16, y: 352, wrap: 26 }
+  # Under the modules on desktop; on a phone between the modules and the customers, left of the arrow.
+  - id: on-time
+    target: modules
+    text: { en: "6 tax-law changes, none late", pt: "6 entregas legais, nenhuma atrasou" }
+    mark: true
+    in: [after]
+    wide: { x: 640, y: 420, wrap: 26 }
+    narrow: { x: 16, y: 516, wrap: 24 }
