@@ -1,6 +1,6 @@
 ---
 import type { CaseSlug } from '../data/cases.ts';
-import { renderDiagram, type DiagramModel } from '../diagrams/render.ts';
+import { NOTE_EM, renderDiagram, type DiagramModel } from '../diagrams/render.ts';
 import type { DiagramDef } from '../diagrams/schema.ts';
 import type { Lang } from '../i18n/paths.ts';
 
@@ -94,6 +94,10 @@ const captionId = `cap-${def.id}-${state ?? 'all'}`;
               )}
               {n.href ? (
                 <a href={n.href} data-target={n.target}>
+                  {/* One line of handwriting can be 20 px tall: an invisible band through it makes a full-size target. */}
+                  {n.lines.length === 1 && (
+                    <path class="hit" d={`M${n.x} ${n.baselines[0]! - n.size * 0.3}h${n.lines[0]!.length * n.size * NOTE_EM}`} />
+                  )}
                   {n.lines.map((line, j) => (
                     <text class="note-text" x={n.x} y={n.baselines[j]} font-size={n.size}>
                       {line}
@@ -219,6 +223,13 @@ const captionId = `cap-${def.id}-${state ?? 'all'}`;
   a {
     cursor: pointer;
   }
+  /* Paints nothing; vector-effect keeps the band 2.75rem tall at any scale. The pen never draws it. */
+  .note path.hit {
+    stroke: transparent;
+    stroke-width: 2.75rem;
+    stroke-linecap: butt;
+    vector-effect: non-scaling-stroke;
+  }
 
   /* The one authored moment: the pen draws the system once, in order, then the notes land. */
   @keyframes draw {
@@ -249,7 +260,7 @@ const captionId = `cap-${def.id}-${state ?? 'all'}`;
   @media (prefers-reduced-motion: no-preference) {
     .boxes path,
     .edges path,
-    .note path:not(.hl) {
+    .note path:not(.hl, .hit) {
       stroke-dasharray: 1 1;
       animation: draw 0.8s var(--ease-out-expo) backwards;
     }
