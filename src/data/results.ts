@@ -29,7 +29,7 @@ export const RESULTS: Record<ResultId, Result> = {
   security: {
     case: 'security-audit',
     bullet: 'vendabem-security',
-    label: { en: 'security audit, unprompted', pt: 'auditoria de segurança por iniciativa própria' },
+    label: { en: 'security audit', pt: 'auditoria de segurança' },
     kind: 'list',
     items: {
       en: ['SQL injection', 'IDOR', 'plaintext password storage', 'missing role-based authorization'],

@@ -45,7 +45,7 @@ notes:
     narrow: { x: 8, y: 184 }
   - id: security
     target: apis
-    text: { en: "security audit, unprompted", pt: "auditoria de segurança por iniciativa própria" }
+    text: { en: "security audit", pt: "auditoria de segurança" }
     result: security
     wide: { x: 500, y: 6 }
     narrow: { x: 58, y: 390, wrap: 24 }
