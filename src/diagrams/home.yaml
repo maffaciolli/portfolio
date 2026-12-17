@@ -1,5 +1,5 @@
 # The home page diagram: the kind of system I work on, and where each result happened.
-# A composite of the systems at VendaBem, Conecta and CIGAM, not one company's architecture (NDA:
+# A composite of the systems at VendaBem, Conecta, CIGAM and Prodaly, not one company's architecture (NDA:
 # only stack names, no internals). Numbers come from src/data/results.ts, never from here.
 # Positions are in diagram units: wide is 1248 across (the column at 1440 px), narrow is 360 (a phone).
 id: home

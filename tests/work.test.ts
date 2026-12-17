@@ -4,7 +4,7 @@ import { ContentError, WorkSchema, checkRefs, groupCases, neighbors, type WorkDa
 
 const sped: WorkData = WorkSchema.parse({
   title: 'SPED', summary: 'S', kind: 'full', order: 2, period: '2021–2024', stack: ['Oracle'],
-  experience: 'cigam', bullets: ['cigam-sped-perf'], result: 'sped', diagram: 'sped-ecd',
+  experience: 'prodaly', bullets: ['prodaly-sped-perf'], result: 'sped', diagram: 'sped-ecd',
 });
 const tef: WorkData = WorkSchema.parse({
   title: 'TEF', summary: 'T', kind: 'short', order: 4, period: '2026', stack: ['Python'],
