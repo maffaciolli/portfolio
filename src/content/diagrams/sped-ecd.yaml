@@ -1,0 +1,77 @@
+id: sped-ecd
+states: [before, after]
+# The SPED ECD generation, before and after moving the calculations into the database. Generic names only (NDA).
+# Desktop: the ERP, the file and the PVA along the top; the database under the ERP, the Receita under the PVA.
+# Phone: one box per row, the database on top; the notes sit on the left, the arrows run along x 260.
+size:
+  wide: { w: 1000, h: 390 }
+  narrow: { w: 360, h: 700 }
+nodes:
+  - id: erp-old
+    label: { en: "ERP · WinForms", pt: "ERP · WinForms" }
+    detail: { en: "loops · math in memory", pt: "loops · cálculo em memória" }
+    in: [before]
+    wide: { x: 10, y: 20, w: 330, h: 100 }
+    narrow: { x: 16, y: 196, w: 328, h: 76 }
+  - id: erp
+    label: { en: "ERP · WinForms", pt: "ERP · WinForms" }
+    detail: { en: "only writes the file", pt: "só grava o arquivo" }
+    in: [after]
+    wide: { x: 10, y: 20, w: 330, h: 100 }
+    narrow: { x: 16, y: 196, w: 328, h: 76 }
+  - id: db-old
+    label: { en: "Oracle · SQL Server", pt: "Oracle · SQL Server" }
+    detail: { en: "no indexes", pt: "sem índices" }
+    in: [before]
+    wide: { x: 10, y: 270, w: 330, h: 100 }
+    narrow: { x: 16, y: 8, w: 328, h: 76 }
+  - id: db
+    label: { en: "Oracle · SQL Server", pt: "Oracle · SQL Server" }
+    detail: { en: "procedures · indexes", pt: "procedures · índices" }
+    in: [after]
+    wide: { x: 10, y: 270, w: 330, h: 100 }
+    narrow: { x: 16, y: 8, w: 328, h: 76 }
+  - id: file
+    label: { en: "ECD file", pt: "Arquivo da ECD" }
+    wide: { x: 420, y: 20, w: 250, h: 100 }
+    narrow: { x: 16, y: 312, w: 328, h: 64 }
+  - id: pva
+    label: { en: PVA, pt: PVA }
+    detail: { en: "official validator", pt: "validador oficial" }
+    wide: { x: 736, y: 20, w: 254, h: 100 }
+    narrow: { x: 16, y: 496, w: 328, h: 76 }
+  - id: receita
+    label: { en: "Receita Federal", pt: "Receita Federal" }
+    detail: { en: "receives the ECD", pt: "recebe a ECD" }
+    wide: { x: 736, y: 270, w: 254, h: 100 }
+    narrow: { x: 16, y: 612, w: 328, h: 76 }
+edges:
+  - { from: erp-old, to: db-old, in: [before], narrow: { along: 260 } }
+  - { from: erp-old, to: file, in: [before], narrow: { along: 260 } }
+  - { from: erp, to: db, in: [after], narrow: { along: 260 } }
+  - { from: erp, to: file, in: [after], narrow: { along: 260 } }
+  - { from: file, to: pva, narrow: { along: 260 } }
+  - { from: pva, to: receita }
+notes:
+  # Beside the database on desktop; on a phone between the database and the ERP, left of the arrow.
+  - id: queries
+    target: db-old
+    text: { en: "many small queries, one per loop iteration", pt: "muitas consultas pequenas, uma por volta do loop" }
+    in: [before]
+    wide: { x: 380, y: 290, wrap: 24 }
+    narrow: { x: 16, y: 100, wrap: 20 }
+  - id: sped
+    target: db
+    text: { en: "SPED ECD fiscal filing", pt: "geração do SPED ECD" }
+    result: sped
+    mark: true
+    in: [after]
+    wide: { x: 380, y: 290, wrap: 24 }
+    narrow: { x: 16, y: 100, wrap: 20 }
+  # Under the file on desktop; on a phone between the file and the PVA, left of the arrow.
+  - id: same-file
+    target: file
+    text: { en: "the same file as before, validated by the PVA", pt: "o mesmo arquivo de antes, validado no PVA" }
+    in: [after]
+    wide: { x: 420, y: 150, wrap: 24 }
+    narrow: { x: 16, y: 392, wrap: 20 }
