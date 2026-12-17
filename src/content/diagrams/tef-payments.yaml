@@ -1,0 +1,88 @@
+id: tef-payments
+states: [before, after]
+# Card payments (TEF) at VendaBem, before and after moving terminal communication to the front-end. Generic names
+# only (NDA). Desktop: the POS, the middle box and the PIN pad along the top, SiTef under the middle box; the notes
+# under the POS and the PIN pad. Phone: the POS, the middle box, then the PIN pad and SiTef side by side; the
+# middle box's arrows run along x 150 (PIN pad) and x 300 (SiTef).
+size:
+  wide: { w: 1000, h: 390 }
+  narrow: { w: 360, h: 460 }
+  states:
+    before: { narrow: { w: 360, h: 600 } }
+nodes:
+  - id: pos-old
+    label: { en: POS systems, pt: PDVs }
+    detail: { en: "own TEF per project", pt: "um TEF por projeto" }
+    in: [before]
+    wide: { x: 10, y: 20, w: 240, h: 100 }
+    narrow: { x: 16, y: 8, w: 328, h: 76 }
+  - id: pos
+    label: { en: "POS · kiosk", pt: "PDVs · totem" }
+    detail: { en: "TypeScript library", pt: "lib TypeScript" }
+    in: [after]
+    wide: { x: 10, y: 20, w: 240, h: 100 }
+    narrow: { x: 16, y: 8, w: 328, h: 76 }
+  - id: backend
+    label: { en: Backend, pt: Backend }
+    detail: { en: "CliSiTef on the server", pt: "CliSiTef no servidor" }
+    in: [before]
+    wide: { x: 300, y: 20, w: 300, h: 100 }
+    narrow: { x: 16, y: 200, w: 328, h: 76 }
+  - id: agent
+    label: { en: AgenteCliSiTef, pt: AgenteCliSiTef }
+    detail: { en: "on the cashier's machine", pt: "na máquina do caixa" }
+    in: [after]
+    wide: { x: 300, y: 20, w: 300, h: 100 }
+    narrow: { x: 16, y: 200, w: 328, h: 76 }
+  - id: pinpad-old
+    label: { en: PIN pad, pt: Pinpad }
+    detail: { en: networked, pt: pela rede }
+    in: [before]
+    wide: { x: 650, y: 20, w: 340, h: 100 }
+    narrow: { x: 16, y: 370, w: 160, h: 76 }
+  - id: pinpad
+    label: { en: PIN pad, pt: Pinpad }
+    detail: { en: USB-connected, pt: ligado no USB }
+    in: [after]
+    wide: { x: 650, y: 20, w: 340, h: 100 }
+    narrow: { x: 16, y: 370, w: 160, h: 76 }
+  - id: sitef
+    label: { en: SiTef, pt: SiTef }
+    wide: { x: 300, y: 280, w: 300, h: 90 }
+    narrow: { x: 184, y: 370, w: 160, h: 76 }
+edges:
+  - { from: pos-old, to: backend, in: [before], narrow: { along: 300 } }
+  - { from: backend, to: pinpad-old, in: [before], narrow: { along: 150 } }
+  - { from: backend, to: sitef, in: [before], narrow: { along: 300 } }
+  - { from: pos, to: agent, in: [after], narrow: { along: 300 } }
+  - { from: agent, to: pinpad, in: [after], narrow: { along: 150 } }
+  - { from: agent, to: sitef, in: [after], narrow: { along: 300 } }
+notes:
+  # Under the POS on both layouts; on a phone left of the arrow to the middle box.
+  - id: loop
+    target: pos-old
+    text: { en: "called the backend in a loop until the transaction ended", pt: "chamava o backend em loop até a transação terminar" }
+    in: [before]
+    wide: { x: 20, y: 160, wrap: 20 }
+    narrow: { x: 16, y: 100, wrap: 24 }
+  - id: backend-result
+    target: pos
+    text: { en: "the backend only records the sale's result", pt: "o backend só registra o resultado da venda" }
+    in: [after]
+    wide: { x: 20, y: 160, wrap: 20 }
+    narrow: { x: 16, y: 100, wrap: 24 }
+  # Under the PIN pad on desktop; on a phone under the PIN pad, left of SiTef.
+  - id: shared-pinpad
+    target: pinpad-old
+    text: { en: "one machine could use another's PIN pad", pt: "uma máquina podia usar o pinpad de outra" }
+    in: [before]
+    wide: { x: 660, y: 160, wrap: 26 }
+    narrow: { x: 16, y: 456, wrap: 14 }
+  # Beside the agent on desktop; on a phone between the agent and the PIN pad, left of its arrow.
+  - id: tickets
+    target: agent
+    text: { en: "TEF support tickets: −80%", pt: "chamados de TEF: −80%" }
+    mark: true
+    in: [after]
+    wide: { x: 660, y: 170, wrap: 26 }
+    narrow: { x: 16, y: 292, wrap: 12 }
