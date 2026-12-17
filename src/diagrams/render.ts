@@ -56,7 +56,7 @@ const TYPE = {
  * spills; leader anchors use the typical one. Nothing that must hug the text (the highlighter) uses either.
  */
 const FIT_EM = 0.5;
-const NOTE_EM = 0.44;
+export const NOTE_EM = 0.44;
 const LINE = 1.25;
 
 // roughjs ships CommonJS (module.exports = rough) with types that declare an ES default export, so under

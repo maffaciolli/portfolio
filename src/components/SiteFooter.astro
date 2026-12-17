@@ -30,4 +30,13 @@ const { name } = getCv().basics;
   p {
     margin: 0;
   }
+  /* An invisible hit area 2.75rem tall around the link's one line, so neither the footer nor the focus ring changes. */
+  a {
+    position: relative;
+  }
+  a::before {
+    content: '';
+    position: absolute;
+    inset: calc((1lh - 2.75rem) / 2) 0;
+  }
 </style>
