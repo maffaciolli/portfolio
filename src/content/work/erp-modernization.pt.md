@@ -2,7 +2,7 @@
 title: "Redesenho da arquitetura de um ERP"
 summary: "Redesenhei a arquitetura do sistema inteiro: o ERP e os subsistemas saíram do .NET Framework para APIs em .NET 10, com frontend em Nuxt, eventos no Kafka e testes automatizados, que antes não existiam. O legado continuou em operação durante toda a migração."
 kind: full
-order: 2
+order: 3
 period: "2024–2026"
 stack: [.NET 10, FastEndpoints, .NET Aspire, Kafka, Nuxt, Vue, SQL Server, Azure Container Apps, Azure SQL, Azure Functions, Azure Blob Storage, Serilog, OpenTelemetry, Application Insights, xUnit, Testcontainers, Vitest, Playwright, Azure DevOps]
 experience: conecta
