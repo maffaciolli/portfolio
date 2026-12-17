@@ -28,7 +28,7 @@ function minimal(extra: Partial<Record<'notes' | 'edges' | 'groups', unknown[]>>
 const securityNote = {
   id: 'security',
   target: 'apis',
-  text: { en: 'security audit, unprompted', pt: 'auditoria de segurança por iniciativa própria' },
+  text: { en: 'security audit', pt: 'auditoria de segurança' },
   result: 'security',
   wide: { x: 300, y: 40 },
   narrow: { x: 20, y: 20 },
