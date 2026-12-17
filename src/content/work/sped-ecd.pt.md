@@ -2,7 +2,7 @@
 title: "Geração do SPED ECD de ~1 h para ~8 min"
 summary: "Gerar o SPED ECD, a escrituração contábil digital, levava cerca de uma hora numa base de teste e 48 horas no cliente com o maior volume de dados. Levei os cálculos dos loops da aplicação .NET para o banco e criei índices: caiu para ~8 min na base de teste e para cerca de 10 horas nesse cliente, e o arquivo continuou o mesmo."
 kind: full
-order: 2
+order: 3
 period: "2018–2019"
 stack: [.NET, WinForms, Oracle, PL/SQL, SQL Server, T-SQL]
 experience: prodaly
